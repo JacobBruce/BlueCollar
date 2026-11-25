@@ -1,0 +1,727 @@
+{
+	"Struct": "ChoiceCard",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "ChoiceCard_Call",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Sink_Today13",
+				"Comment": "Blue Collar plumbing request",
+				"ChoiceCardType": "Common",
+				"DefaultSelect": "Negative",
+				"TitleStrId": "Plumbing Request",
+				"MessageStrId": "My kitchen sink is leaking all over the floor. Could you come and fix it this afternoon at 1 PM?",
+				"ConditionId": "None",
+				"AudioId": "None",
+				"ColorId": "None",
+				"PositiveAnswerStrId": "Take the job",
+				"PositiveAnswerConditionId": "None",
+				"NegativeTitleStrId": "Turn it down",
+				"NegativeAnswerConditionId": "None",
+				"PositiveChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Take the job",
+						"ResultStrId": "You booked the repair for this afternoon at 1 PM.",
+						"AnswerStrId": "I can be there this afternoon at 1 PM.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_Accept_Sink_Today13"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				],
+				"NegativeChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Turn it down",
+						"ResultStrId": "The client will find someone else.",
+						"AnswerStrId": "Sorry, I can't make it.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_DeclineJob"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ChoiceCard_Call",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Sink_Today16",
+				"Comment": "Blue Collar plumbing request",
+				"ChoiceCardType": "Common",
+				"DefaultSelect": "Negative",
+				"TitleStrId": "Plumbing Request",
+				"MessageStrId": "My kitchen sink is leaking all over the floor. Could you come and fix it this afternoon at 4 PM?",
+				"ConditionId": "None",
+				"AudioId": "None",
+				"ColorId": "None",
+				"PositiveAnswerStrId": "Take the job",
+				"PositiveAnswerConditionId": "None",
+				"NegativeTitleStrId": "Turn it down",
+				"NegativeAnswerConditionId": "None",
+				"PositiveChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Take the job",
+						"ResultStrId": "You booked the repair for this afternoon at 4 PM.",
+						"AnswerStrId": "I can be there this afternoon at 4 PM.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_Accept_Sink_Today16"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				],
+				"NegativeChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Turn it down",
+						"ResultStrId": "The client will find someone else.",
+						"AnswerStrId": "Sorry, I can't make it.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_DeclineJob"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ChoiceCard_Call",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Sink_Tomorrow09",
+				"Comment": "Blue Collar plumbing request",
+				"ChoiceCardType": "Common",
+				"DefaultSelect": "Negative",
+				"TitleStrId": "Plumbing Request",
+				"MessageStrId": "My kitchen sink is leaking all over the floor. Could you come and fix it tomorrow morning at 9 AM?",
+				"ConditionId": "None",
+				"AudioId": "None",
+				"ColorId": "None",
+				"PositiveAnswerStrId": "Take the job",
+				"PositiveAnswerConditionId": "None",
+				"NegativeTitleStrId": "Turn it down",
+				"NegativeAnswerConditionId": "None",
+				"PositiveChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Take the job",
+						"ResultStrId": "You booked the repair for tomorrow morning at 9 AM.",
+						"AnswerStrId": "I can be there tomorrow morning at 9 AM.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_Accept_Sink_Tomorrow09"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				],
+				"NegativeChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Turn it down",
+						"ResultStrId": "The client will find someone else.",
+						"AnswerStrId": "Sorry, I can't make it.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_DeclineJob"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ChoiceCard_Call",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Sink_Tomorrow12",
+				"Comment": "Blue Collar plumbing request",
+				"ChoiceCardType": "Common",
+				"DefaultSelect": "Negative",
+				"TitleStrId": "Plumbing Request",
+				"MessageStrId": "My kitchen sink is leaking all over the floor. Could you come and fix it tomorrow at noon?",
+				"ConditionId": "None",
+				"AudioId": "None",
+				"ColorId": "None",
+				"PositiveAnswerStrId": "Take the job",
+				"PositiveAnswerConditionId": "None",
+				"NegativeTitleStrId": "Turn it down",
+				"NegativeAnswerConditionId": "None",
+				"PositiveChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Take the job",
+						"ResultStrId": "You booked the repair for tomorrow at noon.",
+						"AnswerStrId": "I can be there tomorrow at noon.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_Accept_Sink_Tomorrow12"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				],
+				"NegativeChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Turn it down",
+						"ResultStrId": "The client will find someone else.",
+						"AnswerStrId": "Sorry, I can't make it.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_DeclineJob"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ChoiceCard_Call",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Sink_Tomorrow15",
+				"Comment": "Blue Collar plumbing request",
+				"ChoiceCardType": "Common",
+				"DefaultSelect": "Negative",
+				"TitleStrId": "Plumbing Request",
+				"MessageStrId": "My kitchen sink is leaking all over the floor. Could you come and fix it tomorrow afternoon at 3 PM?",
+				"ConditionId": "None",
+				"AudioId": "None",
+				"ColorId": "None",
+				"PositiveAnswerStrId": "Take the job",
+				"PositiveAnswerConditionId": "None",
+				"NegativeTitleStrId": "Turn it down",
+				"NegativeAnswerConditionId": "None",
+				"PositiveChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Take the job",
+						"ResultStrId": "You booked the repair for tomorrow afternoon at 3 PM.",
+						"AnswerStrId": "I can be there tomorrow afternoon at 3 PM.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_Accept_Sink_Tomorrow15"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				],
+				"NegativeChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Turn it down",
+						"ResultStrId": "The client will find someone else.",
+						"AnswerStrId": "Sorry, I can't make it.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_DeclineJob"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ChoiceCard_Call",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Washstand_Today13",
+				"Comment": "Blue Collar plumbing request",
+				"ChoiceCardType": "Common",
+				"DefaultSelect": "Negative",
+				"TitleStrId": "Plumbing Request",
+				"MessageStrId": "The bathroom tap will not stop running. Could you come and fix it this afternoon at 1 PM?",
+				"ConditionId": "None",
+				"AudioId": "None",
+				"ColorId": "None",
+				"PositiveAnswerStrId": "Take the job",
+				"PositiveAnswerConditionId": "None",
+				"NegativeTitleStrId": "Turn it down",
+				"NegativeAnswerConditionId": "None",
+				"PositiveChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Take the job",
+						"ResultStrId": "You booked the repair for this afternoon at 1 PM.",
+						"AnswerStrId": "I can be there this afternoon at 1 PM.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_Accept_Washstand_Today13"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				],
+				"NegativeChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Turn it down",
+						"ResultStrId": "The client will find someone else.",
+						"AnswerStrId": "Sorry, I can't make it.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_DeclineJob"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ChoiceCard_Call",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Washstand_Today16",
+				"Comment": "Blue Collar plumbing request",
+				"ChoiceCardType": "Common",
+				"DefaultSelect": "Negative",
+				"TitleStrId": "Plumbing Request",
+				"MessageStrId": "The bathroom tap will not stop running. Could you come and fix it this afternoon at 4 PM?",
+				"ConditionId": "None",
+				"AudioId": "None",
+				"ColorId": "None",
+				"PositiveAnswerStrId": "Take the job",
+				"PositiveAnswerConditionId": "None",
+				"NegativeTitleStrId": "Turn it down",
+				"NegativeAnswerConditionId": "None",
+				"PositiveChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Take the job",
+						"ResultStrId": "You booked the repair for this afternoon at 4 PM.",
+						"AnswerStrId": "I can be there this afternoon at 4 PM.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_Accept_Washstand_Today16"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				],
+				"NegativeChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Turn it down",
+						"ResultStrId": "The client will find someone else.",
+						"AnswerStrId": "Sorry, I can't make it.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_DeclineJob"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ChoiceCard_Call",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Washstand_Tomorrow09",
+				"Comment": "Blue Collar plumbing request",
+				"ChoiceCardType": "Common",
+				"DefaultSelect": "Negative",
+				"TitleStrId": "Plumbing Request",
+				"MessageStrId": "The bathroom tap will not stop running. Could you come and fix it tomorrow morning at 9 AM?",
+				"ConditionId": "None",
+				"AudioId": "None",
+				"ColorId": "None",
+				"PositiveAnswerStrId": "Take the job",
+				"PositiveAnswerConditionId": "None",
+				"NegativeTitleStrId": "Turn it down",
+				"NegativeAnswerConditionId": "None",
+				"PositiveChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Take the job",
+						"ResultStrId": "You booked the repair for tomorrow morning at 9 AM.",
+						"AnswerStrId": "I can be there tomorrow morning at 9 AM.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_Accept_Washstand_Tomorrow09"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				],
+				"NegativeChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Turn it down",
+						"ResultStrId": "The client will find someone else.",
+						"AnswerStrId": "Sorry, I can't make it.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_DeclineJob"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ChoiceCard_Call",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Washstand_Tomorrow12",
+				"Comment": "Blue Collar plumbing request",
+				"ChoiceCardType": "Common",
+				"DefaultSelect": "Negative",
+				"TitleStrId": "Plumbing Request",
+				"MessageStrId": "The bathroom tap will not stop running. Could you come and fix it tomorrow at noon?",
+				"ConditionId": "None",
+				"AudioId": "None",
+				"ColorId": "None",
+				"PositiveAnswerStrId": "Take the job",
+				"PositiveAnswerConditionId": "None",
+				"NegativeTitleStrId": "Turn it down",
+				"NegativeAnswerConditionId": "None",
+				"PositiveChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Take the job",
+						"ResultStrId": "You booked the repair for tomorrow at noon.",
+						"AnswerStrId": "I can be there tomorrow at noon.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_Accept_Washstand_Tomorrow12"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				],
+				"NegativeChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Turn it down",
+						"ResultStrId": "The client will find someone else.",
+						"AnswerStrId": "Sorry, I can't make it.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_DeclineJob"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ChoiceCard_Call",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Washstand_Tomorrow15",
+				"Comment": "Blue Collar plumbing request",
+				"ChoiceCardType": "Common",
+				"DefaultSelect": "Negative",
+				"TitleStrId": "Plumbing Request",
+				"MessageStrId": "The bathroom tap will not stop running. Could you come and fix it tomorrow afternoon at 3 PM?",
+				"ConditionId": "None",
+				"AudioId": "None",
+				"ColorId": "None",
+				"PositiveAnswerStrId": "Take the job",
+				"PositiveAnswerConditionId": "None",
+				"NegativeTitleStrId": "Turn it down",
+				"NegativeAnswerConditionId": "None",
+				"PositiveChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Take the job",
+						"ResultStrId": "You booked the repair for tomorrow afternoon at 3 PM.",
+						"AnswerStrId": "I can be there tomorrow afternoon at 3 PM.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_Accept_Washstand_Tomorrow15"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				],
+				"NegativeChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Turn it down",
+						"ResultStrId": "The client will find someone else.",
+						"AnswerStrId": "Sorry, I can't make it.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_DeclineJob"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ChoiceCard_Call",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Toilet_Today13",
+				"Comment": "Blue Collar plumbing request",
+				"ChoiceCardType": "Common",
+				"DefaultSelect": "Negative",
+				"TitleStrId": "Plumbing Request",
+				"MessageStrId": "Our toilet is broken and water is going everywhere. Could you come and fix it this afternoon at 1 PM?",
+				"ConditionId": "None",
+				"AudioId": "None",
+				"ColorId": "None",
+				"PositiveAnswerStrId": "Take the job",
+				"PositiveAnswerConditionId": "None",
+				"NegativeTitleStrId": "Turn it down",
+				"NegativeAnswerConditionId": "None",
+				"PositiveChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Take the job",
+						"ResultStrId": "You booked the repair for this afternoon at 1 PM.",
+						"AnswerStrId": "I can be there this afternoon at 1 PM.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_Accept_Toilet_Today13"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				],
+				"NegativeChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Turn it down",
+						"ResultStrId": "The client will find someone else.",
+						"AnswerStrId": "Sorry, I can't make it.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_DeclineJob"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ChoiceCard_Call",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Toilet_Today16",
+				"Comment": "Blue Collar plumbing request",
+				"ChoiceCardType": "Common",
+				"DefaultSelect": "Negative",
+				"TitleStrId": "Plumbing Request",
+				"MessageStrId": "Our toilet is broken and water is going everywhere. Could you come and fix it this afternoon at 4 PM?",
+				"ConditionId": "None",
+				"AudioId": "None",
+				"ColorId": "None",
+				"PositiveAnswerStrId": "Take the job",
+				"PositiveAnswerConditionId": "None",
+				"NegativeTitleStrId": "Turn it down",
+				"NegativeAnswerConditionId": "None",
+				"PositiveChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Take the job",
+						"ResultStrId": "You booked the repair for this afternoon at 4 PM.",
+						"AnswerStrId": "I can be there this afternoon at 4 PM.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_Accept_Toilet_Today16"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				],
+				"NegativeChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Turn it down",
+						"ResultStrId": "The client will find someone else.",
+						"AnswerStrId": "Sorry, I can't make it.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_DeclineJob"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ChoiceCard_Call",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Toilet_Tomorrow09",
+				"Comment": "Blue Collar plumbing request",
+				"ChoiceCardType": "Common",
+				"DefaultSelect": "Negative",
+				"TitleStrId": "Plumbing Request",
+				"MessageStrId": "Our toilet is broken and water is going everywhere. Could you come and fix it tomorrow morning at 9 AM?",
+				"ConditionId": "None",
+				"AudioId": "None",
+				"ColorId": "None",
+				"PositiveAnswerStrId": "Take the job",
+				"PositiveAnswerConditionId": "None",
+				"NegativeTitleStrId": "Turn it down",
+				"NegativeAnswerConditionId": "None",
+				"PositiveChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Take the job",
+						"ResultStrId": "You booked the repair for tomorrow morning at 9 AM.",
+						"AnswerStrId": "I can be there tomorrow morning at 9 AM.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_Accept_Toilet_Tomorrow09"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				],
+				"NegativeChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Turn it down",
+						"ResultStrId": "The client will find someone else.",
+						"AnswerStrId": "Sorry, I can't make it.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_DeclineJob"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ChoiceCard_Call",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Toilet_Tomorrow12",
+				"Comment": "Blue Collar plumbing request",
+				"ChoiceCardType": "Common",
+				"DefaultSelect": "Negative",
+				"TitleStrId": "Plumbing Request",
+				"MessageStrId": "Our toilet is broken and water is going everywhere. Could you come and fix it tomorrow at noon?",
+				"ConditionId": "None",
+				"AudioId": "None",
+				"ColorId": "None",
+				"PositiveAnswerStrId": "Take the job",
+				"PositiveAnswerConditionId": "None",
+				"NegativeTitleStrId": "Turn it down",
+				"NegativeAnswerConditionId": "None",
+				"PositiveChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Take the job",
+						"ResultStrId": "You booked the repair for tomorrow at noon.",
+						"AnswerStrId": "I can be there tomorrow at noon.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_Accept_Toilet_Tomorrow12"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				],
+				"NegativeChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Turn it down",
+						"ResultStrId": "The client will find someone else.",
+						"AnswerStrId": "Sorry, I can't make it.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_DeclineJob"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ChoiceCard_Call",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Toilet_Tomorrow15",
+				"Comment": "Blue Collar plumbing request",
+				"ChoiceCardType": "Common",
+				"DefaultSelect": "Negative",
+				"TitleStrId": "Plumbing Request",
+				"MessageStrId": "Our toilet is broken and water is going everywhere. Could you come and fix it tomorrow afternoon at 3 PM?",
+				"ConditionId": "None",
+				"AudioId": "None",
+				"ColorId": "None",
+				"PositiveAnswerStrId": "Take the job",
+				"PositiveAnswerConditionId": "None",
+				"NegativeTitleStrId": "Turn it down",
+				"NegativeAnswerConditionId": "None",
+				"PositiveChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Take the job",
+						"ResultStrId": "You booked the repair for tomorrow afternoon at 3 PM.",
+						"AnswerStrId": "I can be there tomorrow afternoon at 3 PM.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_Accept_Toilet_Tomorrow15"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				],
+				"NegativeChoiceCardAnswers": [
+					{
+						"ListKey": "1",
+						"TitleStrId": "Turn it down",
+						"ResultStrId": "The client will find someone else.",
+						"AnswerStrId": "Sorry, I can't make it.",
+						"ConditionId": "None",
+						"FinishScriptIds": [
+							"BC_Script_DeclineJob"
+						],
+						"Ratio": 1,
+						"ColorId": "None"
+					}
+				]
+			},
+			"Enabled": true
+		}
+	]
+}

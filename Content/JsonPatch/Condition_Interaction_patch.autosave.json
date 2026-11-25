@@ -1,0 +1,193 @@
+{
+	"Struct": "Condition",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "Condition_Interaction",
+			"Value": {
+				"Id": "BC_C_NotPlumbingCertified",
+				"Comment": "Not yet a certified plumbing worker",
+				"AndConditionsList": [
+					{
+						"Conditions": [
+							{
+								"BaseObject": "Self",
+								"Command": "Buff",
+								"CompareType": "NotEqual",
+								"UseHand": "Default",
+								"S1": "BC_Buff_PlumbingCertified",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0
+							}
+						]
+					}
+				],
+				"OrConditionsList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Condition_Interaction",
+			"Value": {
+				"Id": "BC_C_PlumbingExamReady",
+				"Comment": "Studied enough to sit the plumbing exam",
+				"AndConditionsList": [
+					{
+						"Conditions": [
+							{
+								"BaseObject": "Self",
+								"Command": "Buff",
+								"CompareType": "Equal",
+								"UseHand": "Default",
+								"S1": "BC_Buff_PlumbingExamReady",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0
+							},
+							{
+								"BaseObject": "Self",
+								"Command": "Buff",
+								"CompareType": "NotEqual",
+								"UseHand": "Default",
+								"S1": "BC_Buff_PlumbingCertified",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0
+							}
+						]
+					}
+				],
+				"OrConditionsList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Condition_Interaction",
+			"Value": {
+				"Id": "BC_C_NotElectricalCertified",
+				"Comment": "Not yet a certified electrical worker",
+				"AndConditionsList": [
+					{
+						"Conditions": [
+							{
+								"BaseObject": "Self",
+								"Command": "Buff",
+								"CompareType": "NotEqual",
+								"UseHand": "Default",
+								"S1": "BC_Buff_ElectricalCertified",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0
+							}
+						]
+					}
+				],
+				"OrConditionsList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Condition_Interaction",
+			"Value": {
+				"Id": "BC_C_ElectricalExamReady",
+				"Comment": "Studied enough to sit the electrical exam",
+				"AndConditionsList": [
+					{
+						"Conditions": [
+							{
+								"BaseObject": "Self",
+								"Command": "Buff",
+								"CompareType": "Equal",
+								"UseHand": "Default",
+								"S1": "BC_Buff_ElectricalExamReady",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0
+							},
+							{
+								"BaseObject": "Self",
+								"Command": "Buff",
+								"CompareType": "NotEqual",
+								"UseHand": "Default",
+								"S1": "BC_Buff_ElectricalCertified",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0
+							}
+						]
+					}
+				],
+				"OrConditionsList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Condition_Interaction",
+			"Value": {
+				"Id": "BC_C_PlumbingCallsOff",
+				"Comment": "Certified plumber who is not taking calls",
+				"AndConditionsList": [
+					{
+						"Conditions": [
+							{
+								"BaseObject": "Self",
+								"Command": "Buff",
+								"CompareType": "Equal",
+								"UseHand": "Default",
+								"S1": "BC_Buff_PlumbingCertified",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0
+							},
+							{
+								"BaseObject": "Self",
+								"Command": "Buff",
+								"CompareType": "NotEqual",
+								"UseHand": "Default",
+								"S1": "BC_Buff_TakingPlumbingCalls",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0
+							}
+						]
+					}
+				],
+				"OrConditionsList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Condition_Interaction",
+			"Value": {
+				"Id": "BC_C_PlumbingCallsOn",
+				"Comment": "Plumber who is taking calls",
+				"AndConditionsList": [
+					{
+						"Conditions": [
+							{
+								"BaseObject": "Self",
+								"Command": "Buff",
+								"CompareType": "Equal",
+								"UseHand": "Default",
+								"S1": "BC_Buff_TakingPlumbingCalls",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0
+							}
+						]
+					}
+				],
+				"OrConditionsList": []
+			},
+			"Enabled": true
+		}
+	]
+}

@@ -1,0 +1,202 @@
+{
+	"Struct": "MobileCall",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "MobileCall",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Sink_Today13",
+				"Comment": "Blue Collar plumbing request",
+				"CallType": "Event",
+				"ChoiceCardId": "BC_Call_Plumbing_Sink_Today13",
+				"ConditionId": "None",
+				"CallerTagTextId": ""
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "MobileCall",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Sink_Today16",
+				"Comment": "Blue Collar plumbing request",
+				"CallType": "Event",
+				"ChoiceCardId": "BC_Call_Plumbing_Sink_Today16",
+				"ConditionId": "None",
+				"CallerTagTextId": ""
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "MobileCall",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Sink_Tomorrow09",
+				"Comment": "Blue Collar plumbing request",
+				"CallType": "Event",
+				"ChoiceCardId": "BC_Call_Plumbing_Sink_Tomorrow09",
+				"ConditionId": "None",
+				"CallerTagTextId": ""
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "MobileCall",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Sink_Tomorrow12",
+				"Comment": "Blue Collar plumbing request",
+				"CallType": "Event",
+				"ChoiceCardId": "BC_Call_Plumbing_Sink_Tomorrow12",
+				"ConditionId": "None",
+				"CallerTagTextId": ""
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "MobileCall",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Sink_Tomorrow15",
+				"Comment": "Blue Collar plumbing request",
+				"CallType": "Event",
+				"ChoiceCardId": "BC_Call_Plumbing_Sink_Tomorrow15",
+				"ConditionId": "None",
+				"CallerTagTextId": ""
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "MobileCall",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Washstand_Today13",
+				"Comment": "Blue Collar plumbing request",
+				"CallType": "Event",
+				"ChoiceCardId": "BC_Call_Plumbing_Washstand_Today13",
+				"ConditionId": "None",
+				"CallerTagTextId": ""
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "MobileCall",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Washstand_Today16",
+				"Comment": "Blue Collar plumbing request",
+				"CallType": "Event",
+				"ChoiceCardId": "BC_Call_Plumbing_Washstand_Today16",
+				"ConditionId": "None",
+				"CallerTagTextId": ""
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "MobileCall",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Washstand_Tomorrow09",
+				"Comment": "Blue Collar plumbing request",
+				"CallType": "Event",
+				"ChoiceCardId": "BC_Call_Plumbing_Washstand_Tomorrow09",
+				"ConditionId": "None",
+				"CallerTagTextId": ""
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "MobileCall",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Washstand_Tomorrow12",
+				"Comment": "Blue Collar plumbing request",
+				"CallType": "Event",
+				"ChoiceCardId": "BC_Call_Plumbing_Washstand_Tomorrow12",
+				"ConditionId": "None",
+				"CallerTagTextId": ""
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "MobileCall",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Washstand_Tomorrow15",
+				"Comment": "Blue Collar plumbing request",
+				"CallType": "Event",
+				"ChoiceCardId": "BC_Call_Plumbing_Washstand_Tomorrow15",
+				"ConditionId": "None",
+				"CallerTagTextId": ""
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "MobileCall",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Toilet_Today13",
+				"Comment": "Blue Collar plumbing request",
+				"CallType": "Event",
+				"ChoiceCardId": "BC_Call_Plumbing_Toilet_Today13",
+				"ConditionId": "None",
+				"CallerTagTextId": ""
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "MobileCall",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Toilet_Today16",
+				"Comment": "Blue Collar plumbing request",
+				"CallType": "Event",
+				"ChoiceCardId": "BC_Call_Plumbing_Toilet_Today16",
+				"ConditionId": "None",
+				"CallerTagTextId": ""
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "MobileCall",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Toilet_Tomorrow09",
+				"Comment": "Blue Collar plumbing request",
+				"CallType": "Event",
+				"ChoiceCardId": "BC_Call_Plumbing_Toilet_Tomorrow09",
+				"ConditionId": "None",
+				"CallerTagTextId": ""
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "MobileCall",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Toilet_Tomorrow12",
+				"Comment": "Blue Collar plumbing request",
+				"CallType": "Event",
+				"ChoiceCardId": "BC_Call_Plumbing_Toilet_Tomorrow12",
+				"ConditionId": "None",
+				"CallerTagTextId": ""
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "MobileCall",
+			"Value": {
+				"Id": "BC_Call_Plumbing_Toilet_Tomorrow15",
+				"Comment": "Blue Collar plumbing request",
+				"CallType": "Event",
+				"ChoiceCardId": "BC_Call_Plumbing_Toilet_Tomorrow15",
+				"ConditionId": "None",
+				"CallerTagTextId": ""
+			},
+			"Enabled": true
+		}
+	]
+}

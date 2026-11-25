@@ -1,0 +1,529 @@
+{
+	"Struct": "SocialEventTemplate",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "SocialEventTemplate",
+			"Value": {
+				"Id": "BC_Event_PlumbingSink",
+				"Comment": "Blue Collar plumbing call-out",
+				"EventType": "SocialEvent",
+				"EventCategory": "Date",
+				"DisplayInfo": {
+					"NameTextId": "Plumbing Job",
+					"DescTextId": "Repair the leaking kitchen sink",
+					"Icon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_Visitor.Action_Visitor'",
+					"Thumbnail": "/Script/Engine.Texture2D'/Game/UI/Icon/SocialEvent/SocialEvent_Image_Party.SocialEvent_Image_Party'"
+				},
+				"ConditionInfo": {
+					"ConditionId": "None",
+					"DimmedToolTipTextId": ""
+				},
+				"DurationHour": 2,
+				"ScheduleInfoId": "BC_Event_PlumbingSink",
+				"RoleInfos": [
+					{
+						"ListKey": "Role1",
+						"RoleId": "BC_Role_Client",
+						"NameTextId": "Client",
+						"RoleDescTextId": "",
+						"bShowRoleName": true,
+						"PickType": "RelatedOnly",
+						"RequiredRole": true,
+						"IsFixedRole": true,
+						"MinRoleNum": 1,
+						"MaxRoleNum": 1,
+						"PickNum": 1,
+						"IsHostRole": true,
+						"IsPossessCharacterRole": false,
+						"ArrivedInteractionBagId": "None",
+						"RoleConditionId": "None",
+						"ActivityInfo": {
+							"AutonomyPickRatio": 0.3,
+							"RecommendedActivitys": [],
+							"BannedActivitys": [
+								"Event_Sleeping",
+								"Event_Bathing"
+							],
+							"DressCodeInfo": {
+								"DressCodeType": "Everyday",
+								"DefaultColorId": "None",
+								"ColorCode": "",
+								"OverrideCostumeId": "None"
+							}
+						},
+						"CreateScriptInfos": [],
+						"ArrivedScriptInfos": [],
+						"StartScriptInfos": [],
+						"CancelScriptInfos": [],
+						"FinishScriptInfos": []
+					},
+					{
+						"ListKey": "Role2",
+						"RoleId": "BC_Role_Plumber",
+						"NameTextId": "Plumber",
+						"RoleDescTextId": "Repair the leaking kitchen sink",
+						"bShowRoleName": true,
+						"PickType": "RelatedOnly",
+						"RequiredRole": true,
+						"IsFixedRole": true,
+						"MinRoleNum": 1,
+						"MaxRoleNum": 1,
+						"PickNum": 1,
+						"IsHostRole": false,
+						"IsPossessCharacterRole": true,
+						"ArrivedInteractionBagId": "None",
+						"RoleConditionId": "None",
+						"ActivityInfo": {
+							"AutonomyPickRatio": 0.3,
+							"RecommendedActivitys": [],
+							"BannedActivitys": [
+								"Event_Sleeping",
+								"Event_Bathing"
+							],
+							"DressCodeInfo": {
+								"DressCodeType": "Everyday",
+								"DefaultColorId": "None",
+								"ColorCode": "",
+								"OverrideCostumeId": "None"
+							}
+						},
+						"CreateScriptInfos": [],
+						"ArrivedScriptInfos": [
+							{
+								"ScriptId": "BC_Script_PlumberArrived",
+								"ScriptTargetRoleId": "BC_Role_Plumber"
+							}
+						],
+						"StartScriptInfos": [],
+						"CancelScriptInfos": [
+							{
+								"ScriptId": "BC_Script_PlumbingVisitEnded",
+								"ScriptTargetRoleId": "BC_Role_Plumber"
+							}
+						],
+						"FinishScriptInfos": [
+							{
+								"ScriptId": "BC_Script_PlumbingVisitEnded",
+								"ScriptTargetRoleId": "BC_Role_Plumber"
+							}
+						]
+					}
+				],
+				"SpawnObjectInfos": [],
+				"IsFixedOverrideTimeline": false,
+				"bAutoGrantDoorPrivilege": true,
+				"bHideUI": false,
+				"IsRepeatable": false,
+				"RepeatReminderMessageId": "None",
+				"RepeatDisbandMessageId": "None",
+				"SocialEventType": "Normal",
+				"AutoScenarioPlayMinute": -1,
+				"PresetObjectCategory": "None",
+				"FailConditionId": "None",
+				"GuideMainTextId": "Repair the leaking kitchen sink",
+				"GuideSubTextId": "Finish the repair before the visit ends to get paid.",
+				"ActionInfos": [
+					{
+						"ActionId": "BC_Repair",
+						"VisibleConditions": [],
+						"InteractionBagId": "Object_SinkBowl01_Repair",
+						"InteractionTargetInfo": {
+							"TargetType": "Object",
+							"TargetId": "SinkBowl01",
+							"TargetTag": "SinkBowl_Check"
+						},
+						"bCanPlayAll": false,
+						"EvnetTargetInfo": {
+							"RoleId": "BC_Role_Plumber",
+							"TargetType": "Role",
+							"TargetRoleOption": "Any",
+							"ActionPlayCount": 1,
+							"FinishOption": "OneFinish"
+						},
+						"ActionDelayMinute": 0
+					}
+				],
+				"RecommendSiteInfos": [
+					{
+						"MapName": "Gangnam_Map",
+						"SiteIds": [
+							"Home"
+						],
+						"SitePresetId": "None"
+					},
+					{
+						"MapName": "RedCity_Map",
+						"SiteIds": [
+							"Home"
+						],
+						"SitePresetId": "None"
+					}
+				],
+				"ArrivedRoomPurposeId": "None",
+				"Moods": [],
+				"bGhostAvailable": false,
+				"DisableAutonomyDuringScenario": false,
+				"UIVisibleInfo": {
+					"HideEventUI": false,
+					"VisibleScenarioPlayButton": true,
+					"VisibleScenarioResetButton": true,
+					"VisibleActionPlayButton": true,
+					"VisibleEventStopButton": true
+				},
+				"LoadingScreenUIType": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "SocialEventTemplate",
+			"Value": {
+				"Id": "BC_Event_PlumbingWashstand",
+				"Comment": "Blue Collar plumbing call-out",
+				"EventType": "SocialEvent",
+				"EventCategory": "Date",
+				"DisplayInfo": {
+					"NameTextId": "Plumbing Job",
+					"DescTextId": "Repair the running bathroom tap",
+					"Icon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_Visitor.Action_Visitor'",
+					"Thumbnail": "/Script/Engine.Texture2D'/Game/UI/Icon/SocialEvent/SocialEvent_Image_Party.SocialEvent_Image_Party'"
+				},
+				"ConditionInfo": {
+					"ConditionId": "None",
+					"DimmedToolTipTextId": ""
+				},
+				"DurationHour": 2,
+				"ScheduleInfoId": "BC_Event_PlumbingWashstand",
+				"RoleInfos": [
+					{
+						"ListKey": "Role1",
+						"RoleId": "BC_Role_Client",
+						"NameTextId": "Client",
+						"RoleDescTextId": "",
+						"bShowRoleName": true,
+						"PickType": "RelatedOnly",
+						"RequiredRole": true,
+						"IsFixedRole": true,
+						"MinRoleNum": 1,
+						"MaxRoleNum": 1,
+						"PickNum": 1,
+						"IsHostRole": true,
+						"IsPossessCharacterRole": false,
+						"ArrivedInteractionBagId": "None",
+						"RoleConditionId": "None",
+						"ActivityInfo": {
+							"AutonomyPickRatio": 0.3,
+							"RecommendedActivitys": [],
+							"BannedActivitys": [
+								"Event_Sleeping",
+								"Event_Bathing"
+							],
+							"DressCodeInfo": {
+								"DressCodeType": "Everyday",
+								"DefaultColorId": "None",
+								"ColorCode": "",
+								"OverrideCostumeId": "None"
+							}
+						},
+						"CreateScriptInfos": [],
+						"ArrivedScriptInfos": [],
+						"StartScriptInfos": [],
+						"CancelScriptInfos": [],
+						"FinishScriptInfos": []
+					},
+					{
+						"ListKey": "Role2",
+						"RoleId": "BC_Role_Plumber",
+						"NameTextId": "Plumber",
+						"RoleDescTextId": "Repair the running bathroom tap",
+						"bShowRoleName": true,
+						"PickType": "RelatedOnly",
+						"RequiredRole": true,
+						"IsFixedRole": true,
+						"MinRoleNum": 1,
+						"MaxRoleNum": 1,
+						"PickNum": 1,
+						"IsHostRole": false,
+						"IsPossessCharacterRole": true,
+						"ArrivedInteractionBagId": "None",
+						"RoleConditionId": "None",
+						"ActivityInfo": {
+							"AutonomyPickRatio": 0.3,
+							"RecommendedActivitys": [],
+							"BannedActivitys": [
+								"Event_Sleeping",
+								"Event_Bathing"
+							],
+							"DressCodeInfo": {
+								"DressCodeType": "Everyday",
+								"DefaultColorId": "None",
+								"ColorCode": "",
+								"OverrideCostumeId": "None"
+							}
+						},
+						"CreateScriptInfos": [],
+						"ArrivedScriptInfos": [
+							{
+								"ScriptId": "BC_Script_PlumberArrived",
+								"ScriptTargetRoleId": "BC_Role_Plumber"
+							}
+						],
+						"StartScriptInfos": [],
+						"CancelScriptInfos": [
+							{
+								"ScriptId": "BC_Script_PlumbingVisitEnded",
+								"ScriptTargetRoleId": "BC_Role_Plumber"
+							}
+						],
+						"FinishScriptInfos": [
+							{
+								"ScriptId": "BC_Script_PlumbingVisitEnded",
+								"ScriptTargetRoleId": "BC_Role_Plumber"
+							}
+						]
+					}
+				],
+				"SpawnObjectInfos": [],
+				"IsFixedOverrideTimeline": false,
+				"bAutoGrantDoorPrivilege": true,
+				"bHideUI": false,
+				"IsRepeatable": false,
+				"RepeatReminderMessageId": "None",
+				"RepeatDisbandMessageId": "None",
+				"SocialEventType": "Normal",
+				"AutoScenarioPlayMinute": -1,
+				"PresetObjectCategory": "None",
+				"FailConditionId": "None",
+				"GuideMainTextId": "Repair the running bathroom tap",
+				"GuideSubTextId": "Finish the repair before the visit ends to get paid.",
+				"ActionInfos": [
+					{
+						"ActionId": "BC_Repair",
+						"VisibleConditions": [],
+						"InteractionBagId": "Object_Washstand01_Repair",
+						"InteractionTargetInfo": {
+							"TargetType": "Object",
+							"TargetId": "Washstand01",
+							"TargetTag": "Washstand_Check"
+						},
+						"bCanPlayAll": false,
+						"EvnetTargetInfo": {
+							"RoleId": "BC_Role_Plumber",
+							"TargetType": "Role",
+							"TargetRoleOption": "Any",
+							"ActionPlayCount": 1,
+							"FinishOption": "OneFinish"
+						},
+						"ActionDelayMinute": 0
+					}
+				],
+				"RecommendSiteInfos": [
+					{
+						"MapName": "Gangnam_Map",
+						"SiteIds": [
+							"Home"
+						],
+						"SitePresetId": "None"
+					},
+					{
+						"MapName": "RedCity_Map",
+						"SiteIds": [
+							"Home"
+						],
+						"SitePresetId": "None"
+					}
+				],
+				"ArrivedRoomPurposeId": "None",
+				"Moods": [],
+				"bGhostAvailable": false,
+				"DisableAutonomyDuringScenario": false,
+				"UIVisibleInfo": {
+					"HideEventUI": false,
+					"VisibleScenarioPlayButton": true,
+					"VisibleScenarioResetButton": true,
+					"VisibleActionPlayButton": true,
+					"VisibleEventStopButton": true
+				},
+				"LoadingScreenUIType": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "SocialEventTemplate",
+			"Value": {
+				"Id": "BC_Event_PlumbingToilet",
+				"Comment": "Blue Collar plumbing call-out",
+				"EventType": "SocialEvent",
+				"EventCategory": "Date",
+				"DisplayInfo": {
+					"NameTextId": "Plumbing Job",
+					"DescTextId": "Repair the broken toilet",
+					"Icon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_Visitor.Action_Visitor'",
+					"Thumbnail": "/Script/Engine.Texture2D'/Game/UI/Icon/SocialEvent/SocialEvent_Image_Party.SocialEvent_Image_Party'"
+				},
+				"ConditionInfo": {
+					"ConditionId": "None",
+					"DimmedToolTipTextId": ""
+				},
+				"DurationHour": 3,
+				"ScheduleInfoId": "BC_Event_PlumbingToilet",
+				"RoleInfos": [
+					{
+						"ListKey": "Role1",
+						"RoleId": "BC_Role_Client",
+						"NameTextId": "Client",
+						"RoleDescTextId": "",
+						"bShowRoleName": true,
+						"PickType": "RelatedOnly",
+						"RequiredRole": true,
+						"IsFixedRole": true,
+						"MinRoleNum": 1,
+						"MaxRoleNum": 1,
+						"PickNum": 1,
+						"IsHostRole": true,
+						"IsPossessCharacterRole": false,
+						"ArrivedInteractionBagId": "None",
+						"RoleConditionId": "None",
+						"ActivityInfo": {
+							"AutonomyPickRatio": 0.3,
+							"RecommendedActivitys": [],
+							"BannedActivitys": [
+								"Event_Sleeping",
+								"Event_Bathing"
+							],
+							"DressCodeInfo": {
+								"DressCodeType": "Everyday",
+								"DefaultColorId": "None",
+								"ColorCode": "",
+								"OverrideCostumeId": "None"
+							}
+						},
+						"CreateScriptInfos": [],
+						"ArrivedScriptInfos": [],
+						"StartScriptInfos": [],
+						"CancelScriptInfos": [],
+						"FinishScriptInfos": []
+					},
+					{
+						"ListKey": "Role2",
+						"RoleId": "BC_Role_Plumber",
+						"NameTextId": "Plumber",
+						"RoleDescTextId": "Repair the broken toilet",
+						"bShowRoleName": true,
+						"PickType": "RelatedOnly",
+						"RequiredRole": true,
+						"IsFixedRole": true,
+						"MinRoleNum": 1,
+						"MaxRoleNum": 1,
+						"PickNum": 1,
+						"IsHostRole": false,
+						"IsPossessCharacterRole": true,
+						"ArrivedInteractionBagId": "None",
+						"RoleConditionId": "None",
+						"ActivityInfo": {
+							"AutonomyPickRatio": 0.3,
+							"RecommendedActivitys": [],
+							"BannedActivitys": [
+								"Event_Sleeping",
+								"Event_Bathing"
+							],
+							"DressCodeInfo": {
+								"DressCodeType": "Everyday",
+								"DefaultColorId": "None",
+								"ColorCode": "",
+								"OverrideCostumeId": "None"
+							}
+						},
+						"CreateScriptInfos": [],
+						"ArrivedScriptInfos": [
+							{
+								"ScriptId": "BC_Script_PlumberArrived",
+								"ScriptTargetRoleId": "BC_Role_Plumber"
+							}
+						],
+						"StartScriptInfos": [],
+						"CancelScriptInfos": [
+							{
+								"ScriptId": "BC_Script_PlumbingVisitEnded",
+								"ScriptTargetRoleId": "BC_Role_Plumber"
+							}
+						],
+						"FinishScriptInfos": [
+							{
+								"ScriptId": "BC_Script_PlumbingVisitEnded",
+								"ScriptTargetRoleId": "BC_Role_Plumber"
+							}
+						]
+					}
+				],
+				"SpawnObjectInfos": [],
+				"IsFixedOverrideTimeline": false,
+				"bAutoGrantDoorPrivilege": true,
+				"bHideUI": false,
+				"IsRepeatable": false,
+				"RepeatReminderMessageId": "None",
+				"RepeatDisbandMessageId": "None",
+				"SocialEventType": "Normal",
+				"AutoScenarioPlayMinute": -1,
+				"PresetObjectCategory": "None",
+				"FailConditionId": "None",
+				"GuideMainTextId": "Repair the broken toilet",
+				"GuideSubTextId": "Finish the repair before the visit ends to get paid.",
+				"ActionInfos": [
+					{
+						"ActionId": "BC_Repair",
+						"VisibleConditions": [],
+						"InteractionBagId": "Object_Toilet01_Repair",
+						"InteractionTargetInfo": {
+							"TargetType": "Object",
+							"TargetId": "Toilet01",
+							"TargetTag": "Toilet_Check"
+						},
+						"bCanPlayAll": false,
+						"EvnetTargetInfo": {
+							"RoleId": "BC_Role_Plumber",
+							"TargetType": "Role",
+							"TargetRoleOption": "Any",
+							"ActionPlayCount": 1,
+							"FinishOption": "OneFinish"
+						},
+						"ActionDelayMinute": 0
+					}
+				],
+				"RecommendSiteInfos": [
+					{
+						"MapName": "Gangnam_Map",
+						"SiteIds": [
+							"Home"
+						],
+						"SitePresetId": "None"
+					},
+					{
+						"MapName": "RedCity_Map",
+						"SiteIds": [
+							"Home"
+						],
+						"SitePresetId": "None"
+					}
+				],
+				"ArrivedRoomPurposeId": "None",
+				"Moods": [],
+				"bGhostAvailable": false,
+				"DisableAutonomyDuringScenario": false,
+				"UIVisibleInfo": {
+					"HideEventUI": false,
+					"VisibleScenarioPlayButton": true,
+					"VisibleScenarioResetButton": true,
+					"VisibleActionPlayButton": true,
+					"VisibleEventStopButton": true
+				},
+				"LoadingScreenUIType": "None"
+			},
+			"Enabled": true
+		}
+	]
+}

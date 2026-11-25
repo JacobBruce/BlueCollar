@@ -1,0 +1,52 @@
+{
+	"Struct": "ScheduleInfo",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "ScheduleInfo",
+			"Value": {
+				"Id": "BC_Event_PlumbingSink",
+				"Comment": "Blue Collar plumbing visit",
+				"Icon": "/Script/Engine.Texture2D'/Game/UI/Common/Tex/Shape/Common_Alarm_001.Common_Alarm_001'",
+				"TitleText": "Plumbing Job",
+				"DescText": "Repair the leaking kitchen sink",
+				"OverideScheduleImage": "None",
+				"bIsNeedConvertTitleText": false,
+				"bIsNeedConvertDescText": false
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ScheduleInfo",
+			"Value": {
+				"Id": "BC_Event_PlumbingWashstand",
+				"Comment": "Blue Collar plumbing visit",
+				"Icon": "/Script/Engine.Texture2D'/Game/UI/Common/Tex/Shape/Common_Alarm_001.Common_Alarm_001'",
+				"TitleText": "Plumbing Job",
+				"DescText": "Repair the running bathroom tap",
+				"OverideScheduleImage": "None",
+				"bIsNeedConvertTitleText": false,
+				"bIsNeedConvertDescText": false
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ScheduleInfo",
+			"Value": {
+				"Id": "BC_Event_PlumbingToilet",
+				"Comment": "Blue Collar plumbing visit",
+				"Icon": "/Script/Engine.Texture2D'/Game/UI/Common/Tex/Shape/Common_Alarm_001.Common_Alarm_001'",
+				"TitleText": "Plumbing Job",
+				"DescText": "Repair the broken toilet",
+				"OverideScheduleImage": "None",
+				"bIsNeedConvertTitleText": false,
+				"bIsNeedConvertDescText": false
+			},
+			"Enabled": true
+		}
+	]
+}

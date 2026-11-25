@@ -1,0 +1,385 @@
+{
+	"Struct": "Buff",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_PlumbingExamReady",
+				"Comment": "Blue Collar hidden flag: Ready for the plumbing exam",
+				"BuffBasicInfo": {
+					"IsEssential": false,
+					"Duration": 1440,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "None"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "Ready for the plumbing exam",
+					"ReasonTextId": "Ready for the plumbing exam",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_PlumbingCertified",
+				"Comment": "Blue Collar hidden flag: Certified plumber",
+				"BuffBasicInfo": {
+					"IsEssential": false,
+					"Duration": 1440,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "None"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "Certified plumber",
+					"ReasonTextId": "Certified plumber",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_ElectricalExamReady",
+				"Comment": "Blue Collar hidden flag: Ready for the electrical exam",
+				"BuffBasicInfo": {
+					"IsEssential": false,
+					"Duration": 1440,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "None"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "Ready for the electrical exam",
+					"ReasonTextId": "Ready for the electrical exam",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_ElectricalCertified",
+				"Comment": "Blue Collar hidden flag: Certified electrician",
+				"BuffBasicInfo": {
+					"IsEssential": false,
+					"Duration": 1440,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "None"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "Certified electrician",
+					"ReasonTextId": "Certified electrician",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_TakingPlumbingCalls",
+				"Comment": "Blue Collar hidden flag: Taking plumbing calls",
+				"BuffBasicInfo": {
+					"IsEssential": false,
+					"Duration": 1440,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "None"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "Taking plumbing calls",
+					"ReasonTextId": "Taking plumbing calls",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_JobAccepted",
+				"Comment": "Blue Collar hidden flag: Accepted a call-out",
+				"BuffBasicInfo": {
+					"IsEssential": false,
+					"Duration": 60,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "None"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "Accepted a call-out",
+					"ReasonTextId": "Accepted a call-out",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_JobDeclined",
+				"Comment": "Blue Collar hidden flag: Declined a call-out",
+				"BuffBasicInfo": {
+					"IsEssential": false,
+					"Duration": 60,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "None"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "Declined a call-out",
+					"ReasonTextId": "Declined a call-out",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_JobArrived",
+				"Comment": "Blue Collar hidden flag: Arrived at a call-out",
+				"BuffBasicInfo": {
+					"IsEssential": false,
+					"Duration": 60,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "None"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "Arrived at a call-out",
+					"ReasonTextId": "Arrived at a call-out",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_JobVisitEnded",
+				"Comment": "Blue Collar hidden flag: Call-out visit ended",
+				"BuffBasicInfo": {
+					"IsEssential": false,
+					"Duration": 60,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "None"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "Call-out visit ended",
+					"ReasonTextId": "Call-out visit ended",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		}
+	]
+}

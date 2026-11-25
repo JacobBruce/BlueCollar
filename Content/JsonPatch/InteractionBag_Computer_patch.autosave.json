@@ -1,0 +1,1307 @@
+{
+	"Struct": "InteractionBag",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "InteractionBag_Computer",
+			"Value": {
+				"Id": "BC_Computer_StudyPlumbing",
+				"Comment": "Blue Collar: Study for Plumbing Certificate",
+				"InteractionRewards": [
+					{
+						"StatId": "None",
+						"Reward": 0,
+						"Tier": "Invalid"
+					}
+				],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [
+					"ComputerUse"
+				],
+				"AddOnAnimId": "None",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "Group_Skill_Logic",
+				"PostureGroupId": "StandGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [
+					"DC_PC_Use_Condition",
+					"TargetNotBusinessType",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_NotPlumbingCertified"
+				],
+				"InteractionEnableConditionIds": [
+					"DC_PC_Use_Condition",
+					"TargetNotBusinessType",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_NotPlumbingCertified"
+				],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 480,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "None",
+						"Probability": 1,
+						"bSequencial": false,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "Computer_Use_Certificate_Study",
+								"Label": "A",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "None",
+						"bIsTalk": false,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo": {
+					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_Certificate_Study_DisplayCategoryTextId",
+					"DisplayTextId": "Study for Plumbing Certificate",
+					"OverrideQueueTextId": "",
+					"Icon": "None",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "None",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG": {
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": true,
+				"bForFixedDesk": false,
+				"bNonCancelable": false,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [],
+				"FinishScriptIds": [],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "Studying for a plumbing certificate",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag_Computer",
+			"Value": {
+				"Id": "BC_Computer_ObtainPlumbing",
+				"Comment": "Blue Collar: Obtain Plumbing Certificate",
+				"InteractionRewards": [
+					{
+						"StatId": "None",
+						"Reward": 0,
+						"Tier": "Invalid"
+					}
+				],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [
+					"ComputerUse"
+				],
+				"AddOnAnimId": "None",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "Group_Skill_Logic",
+				"PostureGroupId": "StandGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [
+					"DC_PC_Use_Condition",
+					"TargetNotBusinessType",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_PlumbingExamReady"
+				],
+				"InteractionEnableConditionIds": [
+					"DC_PC_Use_Condition",
+					"TargetNotBusinessType",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_PlumbingExamReady",
+					"Housework_Lv3"
+				],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 480,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "None",
+						"Probability": 1,
+						"bSequencial": false,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "Computer_Use_Certificate_Test",
+								"Label": "A",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "None",
+						"bIsTalk": false,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo": {
+					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_Certificate_Test_DisplayCategoryTextId",
+					"DisplayTextId": "Obtain Plumbing Certificate",
+					"OverrideQueueTextId": "",
+					"Icon": "None",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "None",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG": {
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": true,
+				"bForFixedDesk": false,
+				"bNonCancelable": false,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [],
+				"FinishScriptIds": [],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "Sitting the plumbing certificate exam",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag_Computer",
+			"Value": {
+				"Id": "BC_Computer_StudyElectrical",
+				"Comment": "Blue Collar: Study for Electrical Certificate",
+				"InteractionRewards": [
+					{
+						"StatId": "None",
+						"Reward": 0,
+						"Tier": "Invalid"
+					}
+				],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [
+					"ComputerUse"
+				],
+				"AddOnAnimId": "None",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "Group_Skill_Logic",
+				"PostureGroupId": "StandGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [
+					"DC_PC_Use_Condition",
+					"TargetNotBusinessType",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_NotElectricalCertified"
+				],
+				"InteractionEnableConditionIds": [
+					"DC_PC_Use_Condition",
+					"TargetNotBusinessType",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_NotElectricalCertified"
+				],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 480,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "None",
+						"Probability": 1,
+						"bSequencial": false,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "Computer_Use_Certificate_Study",
+								"Label": "A",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "None",
+						"bIsTalk": false,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo": {
+					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_Certificate_Study_DisplayCategoryTextId",
+					"DisplayTextId": "Study for Electrical Certificate",
+					"OverrideQueueTextId": "",
+					"Icon": "None",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "None",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG": {
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": true,
+				"bForFixedDesk": false,
+				"bNonCancelable": false,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [],
+				"FinishScriptIds": [],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "Studying for a electrical certificate",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag_Computer",
+			"Value": {
+				"Id": "BC_Computer_ObtainElectrical",
+				"Comment": "Blue Collar: Obtain Electrical Certificate",
+				"InteractionRewards": [
+					{
+						"StatId": "None",
+						"Reward": 0,
+						"Tier": "Invalid"
+					}
+				],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [
+					"ComputerUse"
+				],
+				"AddOnAnimId": "None",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "Group_Skill_Logic",
+				"PostureGroupId": "StandGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [
+					"DC_PC_Use_Condition",
+					"TargetNotBusinessType",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_ElectricalExamReady"
+				],
+				"InteractionEnableConditionIds": [
+					"DC_PC_Use_Condition",
+					"TargetNotBusinessType",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_ElectricalExamReady",
+					"Housework_Lv3"
+				],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 480,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "None",
+						"Probability": 1,
+						"bSequencial": false,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "Computer_Use_Certificate_Test",
+								"Label": "A",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "None",
+						"bIsTalk": false,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo": {
+					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_Certificate_Test_DisplayCategoryTextId",
+					"DisplayTextId": "Obtain Electrical Certificate",
+					"OverrideQueueTextId": "",
+					"Icon": "None",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "None",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG": {
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": true,
+				"bForFixedDesk": false,
+				"bNonCancelable": false,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [],
+				"FinishScriptIds": [],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "Sitting the electrical certificate exam",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag_Computer",
+			"Value": {
+				"Id": "BC_Computer_StartPlumbingCalls",
+				"Comment": "Blue Collar: Advertise as a Plumber",
+				"InteractionRewards": [
+					{
+						"StatId": "None",
+						"Reward": 0,
+						"Tier": "Invalid"
+					}
+				],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [
+					"ComputerUse"
+				],
+				"AddOnAnimId": "None",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "Group_Skill_Logic",
+				"PostureGroupId": "StandGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [
+					"DC_PC_Use_Condition",
+					"TargetNotBusinessType",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_PlumbingCallsOff"
+				],
+				"InteractionEnableConditionIds": [
+					"DC_PC_Use_Condition",
+					"TargetNotBusinessType",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_PlumbingCallsOff"
+				],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 480,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "None",
+						"Probability": 1,
+						"bSequencial": false,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "Computer_Use_GetLicense_Common",
+								"Label": "A",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "None",
+						"bIsTalk": false,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo": {
+					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_GetLicense_Programming_DisplayCategoryTextId",
+					"DisplayTextId": "Advertise as a Plumber",
+					"OverrideQueueTextId": "",
+					"Icon": "None",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "None",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG": {
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": true,
+				"bForFixedDesk": false,
+				"bNonCancelable": false,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [],
+				"FinishScriptIds": [],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "Advertising plumbing services",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag_Computer",
+			"Value": {
+				"Id": "BC_Computer_StopPlumbingCalls",
+				"Comment": "Blue Collar: Stop Advertising as a Plumber",
+				"InteractionRewards": [
+					{
+						"StatId": "None",
+						"Reward": 0,
+						"Tier": "Invalid"
+					}
+				],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [
+					"ComputerUse"
+				],
+				"AddOnAnimId": "None",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "Group_Skill_Logic",
+				"PostureGroupId": "StandGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [
+					"DC_PC_Use_Condition",
+					"TargetNotBusinessType",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_PlumbingCallsOn"
+				],
+				"InteractionEnableConditionIds": [
+					"DC_PC_Use_Condition",
+					"TargetNotBusinessType",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_PlumbingCallsOn"
+				],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 480,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "None",
+						"Probability": 1,
+						"bSequencial": false,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "Computer_Use_GetLicense_Common",
+								"Label": "A",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "None",
+						"bIsTalk": false,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo": {
+					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_GetLicense_Programming_DisplayCategoryTextId",
+					"DisplayTextId": "Stop Advertising as a Plumber",
+					"OverrideQueueTextId": "",
+					"Icon": "None",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "None",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG": {
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": true,
+				"bForFixedDesk": false,
+				"bNonCancelable": false,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [],
+				"FinishScriptIds": [],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "Taking down a plumbing advert",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag_Computer",
+			"Value": {
+				"Id": "BC_Laptop_StudyPlumbing",
+				"Comment": "Blue Collar: Study for Plumbing Certificate",
+				"InteractionRewards": [
+					{
+						"StatId": "None",
+						"Reward": 0,
+						"Tier": "Invalid"
+					}
+				],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [
+					"ComputerUse"
+				],
+				"AddOnAnimId": "None",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "Group_Skill_Logic",
+				"PostureGroupId": "StandGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [
+					"DC_PC_Use_Condition",
+					"Not_AllowedSite_Mid5_Lobby",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_NotPlumbingCertified"
+				],
+				"InteractionEnableConditionIds": [
+					"DC_PC_Use_Condition",
+					"Not_AllowedSite_Mid5_Lobby",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_NotPlumbingCertified"
+				],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 480,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "None",
+						"Probability": 1,
+						"bSequencial": false,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "Laptop_Use_Certificate_Study",
+								"Label": "A",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "None",
+						"bIsTalk": false,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo": {
+					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Laptop_Use_Certificate_Study_DisplayCategoryTextId",
+					"DisplayTextId": "Study for Plumbing Certificate",
+					"OverrideQueueTextId": "",
+					"Icon": "None",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "None",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG": {
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": true,
+				"bForFixedDesk": false,
+				"bNonCancelable": false,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [],
+				"FinishScriptIds": [],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "Studying for a plumbing certificate",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag_Computer",
+			"Value": {
+				"Id": "BC_Laptop_ObtainPlumbing",
+				"Comment": "Blue Collar: Obtain Plumbing Certificate",
+				"InteractionRewards": [
+					{
+						"StatId": "None",
+						"Reward": 0,
+						"Tier": "Invalid"
+					}
+				],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [
+					"ComputerUse"
+				],
+				"AddOnAnimId": "None",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "Group_Skill_Logic",
+				"PostureGroupId": "StandGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [
+					"DC_PC_Use_Condition",
+					"Not_AllowedSite_Mid5_Lobby",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_PlumbingExamReady"
+				],
+				"InteractionEnableConditionIds": [
+					"DC_PC_Use_Condition",
+					"Not_AllowedSite_Mid5_Lobby",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_PlumbingExamReady",
+					"Housework_Lv3"
+				],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 480,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "None",
+						"Probability": 1,
+						"bSequencial": false,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "Laptop_Use_Certificate_Test",
+								"Label": "A",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "None",
+						"bIsTalk": false,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo": {
+					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_Certificate_Test_DisplayCategoryTextId",
+					"DisplayTextId": "Obtain Plumbing Certificate",
+					"OverrideQueueTextId": "",
+					"Icon": "None",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "None",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG": {
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": true,
+				"bForFixedDesk": false,
+				"bNonCancelable": false,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [],
+				"FinishScriptIds": [],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "Sitting the plumbing certificate exam",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag_Computer",
+			"Value": {
+				"Id": "BC_Laptop_StudyElectrical",
+				"Comment": "Blue Collar: Study for Electrical Certificate",
+				"InteractionRewards": [
+					{
+						"StatId": "None",
+						"Reward": 0,
+						"Tier": "Invalid"
+					}
+				],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [
+					"ComputerUse"
+				],
+				"AddOnAnimId": "None",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "Group_Skill_Logic",
+				"PostureGroupId": "StandGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [
+					"DC_PC_Use_Condition",
+					"Not_AllowedSite_Mid5_Lobby",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_NotElectricalCertified"
+				],
+				"InteractionEnableConditionIds": [
+					"DC_PC_Use_Condition",
+					"Not_AllowedSite_Mid5_Lobby",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_NotElectricalCertified"
+				],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 480,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "None",
+						"Probability": 1,
+						"bSequencial": false,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "Laptop_Use_Certificate_Study",
+								"Label": "A",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "None",
+						"bIsTalk": false,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo": {
+					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Laptop_Use_Certificate_Study_DisplayCategoryTextId",
+					"DisplayTextId": "Study for Electrical Certificate",
+					"OverrideQueueTextId": "",
+					"Icon": "None",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "None",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG": {
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": true,
+				"bForFixedDesk": false,
+				"bNonCancelable": false,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [],
+				"FinishScriptIds": [],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "Studying for a electrical certificate",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag_Computer",
+			"Value": {
+				"Id": "BC_Laptop_ObtainElectrical",
+				"Comment": "Blue Collar: Obtain Electrical Certificate",
+				"InteractionRewards": [
+					{
+						"StatId": "None",
+						"Reward": 0,
+						"Tier": "Invalid"
+					}
+				],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [
+					"ComputerUse"
+				],
+				"AddOnAnimId": "None",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "Group_Skill_Logic",
+				"PostureGroupId": "StandGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [
+					"DC_PC_Use_Condition",
+					"Not_AllowedSite_Mid5_Lobby",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_ElectricalExamReady"
+				],
+				"InteractionEnableConditionIds": [
+					"DC_PC_Use_Condition",
+					"Not_AllowedSite_Mid5_Lobby",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_ElectricalExamReady",
+					"Housework_Lv3"
+				],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 480,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "None",
+						"Probability": 1,
+						"bSequencial": false,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "Laptop_Use_Certificate_Test",
+								"Label": "A",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "None",
+						"bIsTalk": false,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo": {
+					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_Certificate_Test_DisplayCategoryTextId",
+					"DisplayTextId": "Obtain Electrical Certificate",
+					"OverrideQueueTextId": "",
+					"Icon": "None",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "None",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG": {
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": true,
+				"bForFixedDesk": false,
+				"bNonCancelable": false,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [],
+				"FinishScriptIds": [],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "Sitting the electrical certificate exam",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag_Computer",
+			"Value": {
+				"Id": "BC_Laptop_StartPlumbingCalls",
+				"Comment": "Blue Collar: Advertise as a Plumber",
+				"InteractionRewards": [
+					{
+						"StatId": "None",
+						"Reward": 0,
+						"Tier": "Invalid"
+					}
+				],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [
+					"ComputerUse"
+				],
+				"AddOnAnimId": "None",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "Group_Skill_Logic",
+				"PostureGroupId": "StandGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [
+					"DC_PC_Use_Condition",
+					"Not_AllowedSite_Mid5_Lobby",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_PlumbingCallsOff"
+				],
+				"InteractionEnableConditionIds": [
+					"DC_PC_Use_Condition",
+					"Not_AllowedSite_Mid5_Lobby",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_PlumbingCallsOff"
+				],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 480,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "None",
+						"Probability": 1,
+						"bSequencial": false,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "Laptop_Use_Certificate_Test",
+								"Label": "A",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "None",
+						"bIsTalk": false,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo": {
+					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_GetLicense_Programming_DisplayCategoryTextId",
+					"DisplayTextId": "Advertise as a Plumber",
+					"OverrideQueueTextId": "",
+					"Icon": "None",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "None",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG": {
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": true,
+				"bForFixedDesk": false,
+				"bNonCancelable": false,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [],
+				"FinishScriptIds": [],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "Advertising plumbing services",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag_Computer",
+			"Value": {
+				"Id": "BC_Laptop_StopPlumbingCalls",
+				"Comment": "Blue Collar: Stop Advertising as a Plumber",
+				"InteractionRewards": [
+					{
+						"StatId": "None",
+						"Reward": 0,
+						"Tier": "Invalid"
+					}
+				],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [
+					"ComputerUse"
+				],
+				"AddOnAnimId": "None",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "Group_Skill_Logic",
+				"PostureGroupId": "StandGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [
+					"DC_PC_Use_Condition",
+					"Not_AllowedSite_Mid5_Lobby",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_PlumbingCallsOn"
+				],
+				"InteractionEnableConditionIds": [
+					"DC_PC_Use_Condition",
+					"Not_AllowedSite_Mid5_Lobby",
+					"Check_NotClubDutyAtSchool",
+					"BC_C_PlumbingCallsOn"
+				],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 480,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "None",
+						"Probability": 1,
+						"bSequencial": false,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "Laptop_Use_Certificate_Test",
+								"Label": "A",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "None",
+						"bIsTalk": false,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo": {
+					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_GetLicense_Programming_DisplayCategoryTextId",
+					"DisplayTextId": "Stop Advertising as a Plumber",
+					"OverrideQueueTextId": "",
+					"Icon": "None",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "None",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG": {
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": true,
+				"bForFixedDesk": false,
+				"bNonCancelable": false,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [],
+				"FinishScriptIds": [],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "Taking down a plumbing advert",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
+		}
+	]
+}

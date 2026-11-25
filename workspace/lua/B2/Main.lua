@@ -1,7 +1,7 @@
 local M = {}
 
 function M.on_begin(self)
-	print("[BlueCollar] Plumber loop loaded")
+	print("[BlueCollar] Simulation scripts loaded")
 end
 
 return M
