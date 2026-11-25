@@ -1,0 +1,433 @@
+{
+	"schemaVersion": "1",
+	"luaRoot": "F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua",
+	"types":
+	{
+		"ACCEPT":
+		{
+			"hasTypeReceiverAccess": true,
+			"typeAccessSites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:318"
+			],
+			"properties":
+			{
+			},
+			"functions":
+			{
+			},
+			"luaFunctions":
+			{
+			}
+		},
+		"ACTIONS":
+		{
+			"hasTypeReceiverAccess": true,
+			"typeAccessSites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B1/Main.lua:86"
+			],
+			"properties":
+			{
+			},
+			"functions":
+			{
+			},
+			"luaFunctions":
+			{
+			}
+		},
+		"FB2EntityManager":
+		{
+			"luaFile": "F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua",
+			"hasTypeReceiverAccess": true,
+			"typeAccessSites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:256"
+			],
+			"properties":
+			{
+			},
+			"functions":
+			{
+				"FindGameObject":
+				{
+					"luaName": "FindGameObject",
+					"count": 1,
+					"callStyleHistogram":
+					{
+						"colon": 1
+					},
+					"argCountHistogram":
+					{
+						"1": 1
+					},
+					"callsites": [
+						"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:256"
+					]
+				}
+			},
+			"luaFunctions":
+			{
+			}
+		},
+		"Main":
+		{
+			"luaFile": "F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B1/Main.lua",
+			"properties":
+			{
+			},
+			"functions":
+			{
+			},
+			"luaFunctions":
+			{
+				"on_begin":
+				{
+					"luaName": "on_begin",
+					"count": 1,
+					"params": [
+						"self"
+					],
+					"definedAt": [
+						"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B1/Main.lua:85",
+						"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Main.lua:3"
+					]
+				}
+			}
+		},
+		"Plumber":
+		{
+			"luaFile": "F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua",
+			"properties":
+			{
+				"manager":
+				{
+					"luaName": "manager",
+					"count": 0,
+					"readCount": 0,
+					"writeCount": 0,
+					"moduleName": "FB2EntityManager"
+				}
+			},
+			"functions":
+			{
+			},
+			"luaFunctions":
+			{
+				"on_tick":
+				{
+					"luaName": "on_tick",
+					"count": 1,
+					"params": [
+						"self",
+						"character",
+						"dt"
+					],
+					"definedAt": [
+						"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:414"
+					]
+				},
+				"on_savegame":
+				{
+					"luaName": "on_savegame",
+					"count": 1,
+					"params": [
+						"self"
+					],
+					"definedAt": [
+						"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:430"
+					]
+				},
+				"on_loadgame":
+				{
+					"luaName": "on_loadgame",
+					"count": 1,
+					"params": [
+						"self",
+						"first",
+						"second"
+					],
+					"definedAt": [
+						"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:434"
+					]
+				}
+			}
+		},
+		"Store":
+		{
+			"hasTypeReceiverAccess": true,
+			"typeAccessSites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:102",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:105",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:431"
+			],
+			"properties":
+			{
+			},
+			"functions":
+			{
+			},
+			"luaFunctions":
+			{
+			}
+		},
+		"STUDY":
+		{
+			"hasTypeReceiverAccess": true,
+			"typeAccessSites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:351"
+			],
+			"properties":
+			{
+			},
+			"functions":
+			{
+			},
+			"luaFunctions":
+			{
+			}
+		}
+	},
+	"namespacedTypes":
+	{
+		"INZOI":
+		{
+			"cli":
+			{
+				"luaName": "cli",
+				"count": 2,
+				"callsites": [
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B1/Main.lua:88",
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:24"
+				]
+			},
+			"getB2Manager":
+			{
+				"luaName": "getB2Manager",
+				"count": 1,
+				"callsites": [
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:229"
+				]
+			},
+			"FB2EntityManager":
+			{
+				"luaName": "FB2EntityManager",
+				"count": 1
+			},
+			"EB2ComponentType":
+			{
+				"luaName": "EB2ComponentType",
+				"count": 1,
+				"callsites": [
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:260"
+				]
+			},
+			"entity":
+			{
+				"luaName": "entity",
+				"count": 2,
+				"callsites": [
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:415"
+				]
+			}
+		}
+	},
+	"untypedFunctions":
+	{
+		"on_begin":
+		{
+			"luaName": "on_begin",
+			"count": 2,
+			"callStyleHistogram":
+			{
+				"dot": 2
+			},
+			"callsites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B1/Main.lua:85",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Main.lua:3"
+			]
+		},
+		"match":
+		{
+			"luaName": "match",
+			"count": 3,
+			"callStyleHistogram":
+			{
+				"colon": 3
+			},
+			"callsites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:45",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:49",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:152"
+			]
+		},
+		"gmatch":
+		{
+			"luaName": "gmatch",
+			"count": 1,
+			"callStyleHistogram":
+			{
+				"colon": 1
+			},
+			"callsites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:72"
+			]
+		},
+		"gsub":
+		{
+			"luaName": "gsub",
+			"count": 1,
+			"callStyleHistogram":
+			{
+				"colon": 1
+			},
+			"callsites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:79"
+			]
+		},
+		"floor":
+		{
+			"luaName": "floor",
+			"count": 1,
+			"callStyleHistogram":
+			{
+				"dot": 1
+			},
+			"callsites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:95"
+			]
+		},
+		"format":
+		{
+			"luaName": "format",
+			"count": 1,
+			"callStyleHistogram":
+			{
+				"dot": 1
+			},
+			"callsites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:97"
+			]
+		},
+		"random":
+		{
+			"luaName": "random",
+			"count": 1,
+			"callStyleHistogram":
+			{
+				"dot": 1
+			},
+			"callsites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:168"
+			]
+		},
+		"getB2Manager":
+		{
+			"luaName": "getB2Manager",
+			"count": 1,
+			"callStyleHistogram":
+			{
+				"dot": 1
+			},
+			"callsites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:229"
+			]
+		},
+		"lower":
+		{
+			"luaName": "lower",
+			"count": 1,
+			"callStyleHistogram":
+			{
+				"colon": 1
+			},
+			"callsites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:236"
+			]
+		},
+		"find":
+		{
+			"luaName": "find",
+			"count": 3,
+			"callStyleHistogram":
+			{
+				"colon": 3
+			},
+			"callsites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:237",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:242",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:246"
+			]
+		},
+		"GetComponent":
+		{
+			"luaName": "GetComponent",
+			"count": 1,
+			"callStyleHistogram":
+			{
+				"colon": 1
+			},
+			"callsites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:260"
+			]
+		},
+		"ChangeState":
+		{
+			"luaName": "ChangeState",
+			"count": 1,
+			"callStyleHistogram":
+			{
+				"colon": 1
+			},
+			"callsites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:264"
+			]
+		},
+		"on_tick":
+		{
+			"luaName": "on_tick",
+			"count": 1,
+			"callStyleHistogram":
+			{
+				"dot": 1
+			},
+			"callsites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:414"
+			]
+		},
+		"GetEntityId":
+		{
+			"luaName": "GetEntityId",
+			"count": 1,
+			"callStyleHistogram":
+			{
+				"colon": 1
+			},
+			"callsites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:415"
+			]
+		},
+		"on_savegame":
+		{
+			"luaName": "on_savegame",
+			"count": 1,
+			"callStyleHistogram":
+			{
+				"dot": 1
+			},
+			"callsites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:430"
+			]
+		},
+		"on_loadgame":
+		{
+			"luaName": "on_loadgame",
+			"count": 1,
+			"callStyleHistogram":
+			{
+				"dot": 1
+			},
+			"callsites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Zoi/Plumber.lua:434"
+			]
+		}
+	}
+}

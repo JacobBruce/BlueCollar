@@ -1,0 +1,12 @@
+{
+	"bindings":
+	{
+		"B2": [
+			{
+				"type": "Zoi",
+				"key": "*",
+				"script": "Zoi.Plumber"
+			}
+		]
+	}
+}
