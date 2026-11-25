@@ -1,8 +1,8 @@
 local M = {}
 
 local STUDY = {
-	Computer_Use_Certificate_Study = true,
-	Laptop_Use_Certificate_Study = true,
+	BlueCollar_StudyPlumbing = "plumbing",
+	BlueCollar_StudyElectrical = "electrical",
 }
 
 local REPAIR = {
@@ -12,8 +12,8 @@ local REPAIR = {
 }
 
 local TAKE_CALLS = "BlueCollar_TakePlumbingCalls"
-local ACCEPT = "BlueCollar_AcceptPlumbingJob"
-local DECLINE = "BlueCollar_DeclinePlumbingJob"
+local VISIT_TEMPLATE = "BlueCollar_PlumbingVisit"
+local TASK_MINUTES = 120
 
 local Store = { workers = {} }
 local elapsed = 0
@@ -101,8 +101,14 @@ local function worker(id)
 	local key = tostring(id)
 	local row = Store.workers[key]
 	if row == nil then
-		row = { certified = false, takingCalls = false }
+		row = { certificates = {}, takingCalls = false }
 		Store.workers[key] = row
+	end
+	if row.certificates == nil then
+		row.certificates = {}
+		if row.certified == true then
+			row.certificates.plumbing = true
+		end
 	end
 	return row
 end
@@ -171,8 +177,72 @@ local function fixtureLabel()
 	return "washstand"
 end
 
+local function businessWhen(absNow)
+	local offset = math.random(60, 1440)
+	local when = absNow + offset
+	local minuteOfDay = when % 1440
+	if minuteOfDay < 8 * 60 then
+		when = when - minuteOfDay + 8 * 60
+	elseif minuteOfDay >= 18 * 60 then
+		when = when - minuteOfDay + 1440 + 8 * 60
+	end
+	if when < absNow + 60 then
+		when = absNow + 60
+		minuteOfDay = when % 1440
+		if minuteOfDay >= 18 * 60 then
+			when = when - minuteOfDay + 1440 + 8 * 60
+		end
+	end
+	if when > absNow + 1440 then
+		when = absNow + 1440
+		minuteOfDay = when % 1440
+		if minuteOfDay >= 18 * 60 or minuteOfDay < 8 * 60 then
+			when = when - minuteOfDay + 17 * 60
+		end
+	end
+	return when
+end
+
+local function prepareVisit(id, offer)
+	local dayStart = math.floor(offer.when / 1440) * 1440
+	local todayStart = math.floor(nowMinutes() / 1440) * 1440
+	local days = math.max(0, math.floor((dayStart - todayStart) / 1440))
+	local hour = math.floor((offer.when % 1440) / 60)
+	local scripts = '[{"IfType":"If","Conditions":[],"Executes":[{"BaseObject":"Self","Command":"CreateSiteEvent","S1":"BlueCollar_PlumbingVisit","S2":"DaysFromNow","F1":' .. days .. ',"F2":' .. hour .. ',"Prob":1}]}]'
+	cli("data.patch method=Override query=Script_ChoiceCard[Id=BlueCollar_AcceptPlumbing].Scripts value='" .. scripts .. "'")
+	local entityManager = inzoi.getB2Manager("FB2EntityManager")
+	local timeManager = inzoi.getB2Manager("FB2TimeManager")
+	local siteEvents = inzoi.getB2Manager("FB2SiteEventManager")
+	if entityManager == nil or timeManager == nil or siteEvents == nil then
+		return
+	end
+	local character = entityManager:FindCharacter(id)
+	if character == nil then
+		return
+	end
+	local nowTicks = timeManager:GetCurrentTicks()
+	local startTicks = timeManager:CalcDateTimeAfterGameTime(nowTicks, offer.when - nowMinutes())
+	local param = inzoi.FB1SiteEventSettingParam()
+	param.SiteEventTemplateId = VISIT_TEMPLATE
+	param.ScheduleInfoId = VISIT_TEMPLATE
+	param.SiteId = offer.siteId
+	param.HostEntityId = character:GetEntityId()
+	param.EventStartTime = startTicks
+	param.EventEndTime = timeManager:CalcDateTimeAfterGameTime(startTicks, TASK_MINUTES)
+	param.RepeatingSubscriptionId = 0
+	param.bIsPlayerCreated = true
+	param.CustomEventName = "Plumbing job"
+	siteEvents:SetCachedPendingRandomEventParam(character:GetEntityId(), param)
+	local context = inzoi.FB2ScriptContext()
+	context.SelfEntityId = character:GetEntityId()
+	local execute = inzoi.FB1Execute()
+	execute.S1 = "BlueCollar_PlumbingOffer"
+	execute.Command = inzoi.EB1ExecuteType.OpenChoiceCardPopup
+	inzoi.FB2Script_System.Execute_OpenChoiceCardPopup(context, execute)
+end
+
 local function tryOffer(id, row)
-	if row.takingCalls ~= true or row.certified ~= true then
+	if row.takingCalls ~= true or row.certificates.plumbing ~= true then
 		return
 	end
 	if row.offer ~= nil or row.job ~= nil then
@@ -198,16 +268,60 @@ local function tryOffer(id, row)
 	row.nextOfferAt = absNow + 45
 	local fixture = fixtureLabel()
 	local pay = payFor(id)
-	local when = absNow + 60
+	local when = businessWhen(absNow)
 	row.offer = {
 		siteId = siteId,
 		siteName = siteName,
 		fixture = fixture,
 		pay = pay,
 		when = when,
-		expires = absNow + 20,
+		expires = absNow + 30,
+		tasks = 1,
 	}
-	toast("Plumbing request: " .. fixture .. " at " .. siteName .. " around " .. clockText(when) .. ". Pay " .. pay .. ". Accept or decline it on a business computer.")
+	local opened = pcall(prepareVisit, id, row.offer)
+	toast("Plumbing request: " .. fixture .. " at " .. siteName .. " around " .. clockText(when) .. ". Pay " .. pay .. ".")
+	if not opened then
+		print("[BlueCollar] choice card did not open")
+	end
+end
+
+local function adoptVisit(id, row)
+	if row.offer == nil or row.job ~= nil then
+		return
+	end
+	local entityManager = inzoi.getB2Manager("FB2EntityManager")
+	local siteEvents = inzoi.getB2Manager("FB2SiteEventManager")
+	if entityManager == nil or siteEvents == nil then
+		return
+	end
+	local character = entityManager:FindCharacter(id)
+	if character == nil then
+		return
+	end
+	local ok, events = pcall(function()
+		return siteEvents:GetJoinedSiteEvents(siteEvents, character:GetEntityId())
+	end)
+	if not ok or type(events) ~= "table" then
+		return
+	end
+	for _, event in pairs(events) do
+		if type(event) == "table" and event.EventDtId == VISIT_TEMPLATE then
+			local offer = row.offer
+			row.job = {
+				siteId = event.SiteId or offer.siteId,
+				siteName = offer.siteName,
+				fixture = offer.fixture,
+				pay = offer.pay,
+				when = offer.when,
+				tasks = offer.tasks or 1,
+				announced = false,
+				faultForced = false,
+			}
+			row.offer = nil
+			toast("Plumbing job accepted for " .. clockText(row.job.when) .. ". It is on your calendar. Walk there, or use the travel prompt if you want the shortcut.")
+			return
+		end
+	end
 end
 
 local function expireOffer(row)
@@ -277,7 +391,7 @@ local function updateJob(id, row)
 	if absNow < job.when then
 		return
 	end
-	if absNow >= job.when + 90 then
+	if absNow >= job.when + (job.tasks or 1) * TASK_MINUTES then
 		row.job = nil
 		toast("You missed the plumbing appointment. The client hired someone else.")
 		return
@@ -301,61 +415,35 @@ local function updateJob(id, row)
 	end
 end
 
-local function finishComputerAction(id, row, bag)
-	if bag == TAKE_CALLS then
-		if row.certified ~= true then
-			toast("Study for a certification on a computer before taking plumbing calls.")
-			return
-		end
-		row.takingCalls = not row.takingCalls
-		if row.takingCalls then
-			toast("You are taking plumbing calls.")
-		else
-			toast("You stopped taking plumbing calls.")
-		end
+local function finishComputerAction(row, bag)
+	if bag ~= TAKE_CALLS then
 		return
 	end
-	if bag == ACCEPT then
-		if row.offer == nil then
-			toast("No plumbing request is waiting.")
-			return
-		end
-		local offer = row.offer
-		row.job = {
-			siteId = offer.siteId,
-			siteName = offer.siteName,
-			fixture = offer.fixture,
-			pay = offer.pay,
-			when = offer.when,
-			announced = false,
-			faultForced = false,
-		}
-		row.offer = nil
-		toast("Job accepted at " .. offer.siteName .. " around " .. clockText(offer.when) .. ". You can walk there.")
+	if row.certificates.plumbing ~= true then
+		toast("Study for a plumbing certification on a home computer before taking calls.")
 		return
 	end
-	if bag == DECLINE then
-		if row.offer == nil then
-			toast("No plumbing request is waiting.")
-			return
-		end
-		row.offer = nil
-		toast("You declined the plumbing request.")
+	row.takingCalls = not row.takingCalls
+	if row.takingCalls then
+		toast("You are taking plumbing calls.")
+	else
+		toast("You stopped taking plumbing calls.")
 	end
 end
 
-local function onBagEnded(id, row, bag, seconds)
+local function onBagEnded(row, bag, seconds)
 	if seconds < 5 then
 		return
 	end
-	if STUDY[bag] then
-		if row.certified ~= true then
-			row.certified = true
-			toast("Plumbing certificate earned. On a business computer, choose Take plumbing calls.")
+	local certificate = STUDY[bag]
+	if certificate ~= nil then
+		if row.certificates[certificate] ~= true then
+			row.certificates[certificate] = true
+			toast(certificate .. " certificate earned.")
 		end
 		return
 	end
-	finishComputerAction(id, row, bag)
+	finishComputerAction(row, bag)
 end
 
 local function onRepairEnded(id, row, bag, seconds)
@@ -369,7 +457,6 @@ local function onRepairEnded(id, row, bag, seconds)
 	local pay = row.job.pay or 100
 	row.job = nil
 	cli("currency.add_money amount=" .. tostring(pay))
-	cli("skill.add_exp entity_id=" .. tostring(id) .. " skill_id=Housework exp=40")
 	toast("Repair finished. You were paid " .. pay .. ".")
 end
 
@@ -400,9 +487,10 @@ local function tickPossessed(id)
 		local seconds = playingSeconds
 		playingBag = nil
 		playingSeconds = 0
-		onBagEnded(id, row, finished, seconds)
+		onBagEnded(row, finished, seconds)
 		onRepairEnded(id, row, finished, seconds)
 	end
+	adoptVisit(id, row)
 	expireOffer(row)
 	tryOffer(id, row)
 	updateJob(id, row)
