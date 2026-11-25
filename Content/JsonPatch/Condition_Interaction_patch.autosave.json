@@ -131,9 +131,10 @@
 			"Method": "Append",
 			"Query": "Condition_Interaction",
 			"Value": {
-				"Id": "BC_C_PlumbingCallsOff",
-				"Comment": "Certified plumber who is not taking calls",
-				"AndConditionsList": [
+				"Id": "BC_C_Certified",
+				"Comment": "Certified in at least one Blue Collar trade",
+				"AndConditionsList": [],
+				"OrConditionsList": [
 					{
 						"Conditions": [
 							{
@@ -145,31 +146,9 @@
 								"S2": "None",
 								"F1": 0,
 								"F2": 0
-							},
-							{
-								"BaseObject": "Self",
-								"Command": "Buff",
-								"CompareType": "NotEqual",
-								"UseHand": "Default",
-								"S1": "BC_Buff_TakingPlumbingCalls",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0
 							}
 						]
-					}
-				],
-				"OrConditionsList": []
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Condition_Interaction",
-			"Value": {
-				"Id": "BC_C_PlumbingCallsOn",
-				"Comment": "Plumber who is taking calls",
-				"AndConditionsList": [
+					},
 					{
 						"Conditions": [
 							{
@@ -177,15 +156,14 @@
 								"Command": "Buff",
 								"CompareType": "Equal",
 								"UseHand": "Default",
-								"S1": "BC_Buff_TakingPlumbingCalls",
+								"S1": "BC_Buff_ElectricalCertified",
 								"S2": "None",
 								"F1": 0,
 								"F2": 0
 							}
 						]
 					}
-				],
-				"OrConditionsList": []
+				]
 			},
 			"Enabled": true
 		}

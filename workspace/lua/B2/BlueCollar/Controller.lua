@@ -12,7 +12,7 @@ local CONFIG = {
 	minLeadMinutes = 60,
 	maxLeadMinutes = 24 * 60,
 	firstCallDelay = { 60, 180 },
-	callGap = { 240, 600 },
+	callGap = { 220, 280 },
 	missedCallMinutes = 120,
 	earlyArrivalMinutes = 60,
 	callOutFeeRatio = 0.2,
@@ -24,7 +24,6 @@ local FLAG = {
 	plumbingCertified = "BC_Buff_PlumbingCertified",
 	electricalReady = "BC_Buff_ElectricalExamReady",
 	electricalCertified = "BC_Buff_ElectricalCertified",
-	takingCalls = "BC_Buff_TakingPlumbingCalls",
 }
 
 local SIGNAL = {
@@ -48,28 +47,36 @@ local EXAM_BAGS = {
 	BC_Laptop_ObtainElectrical = "electrical",
 }
 
-local CALL_BAGS = {
-	BC_Computer_StartPlumbingCalls = true,
-	BC_Laptop_StartPlumbingCalls = true,
-	BC_Computer_StopPlumbingCalls = false,
-	BC_Laptop_StopPlumbingCalls = false,
+local MARKETING = {
+	BC_Buff_MarketingHeavy = "heavy",
+	BC_Buff_MarketingModerate = "moderate",
+	BC_Buff_MarketingMinimal = "minimal",
+	BC_Buff_MarketingOff = "none",
+}
+
+-- One shared budget. maxCalls is the cap inside the 8 AM to 5 PM window.
+local TIERS = {
+	none = { cost = 0, maxCalls = 0 },
+	minimal = { cost = 30, maxCalls = 1, gap = { 480, 540 } },
+	moderate = { cost = 50, maxCalls = 2, gap = { 220, 280 } },
+	heavy = { cost = 100, maxCalls = 5, gap = { 80, 110 } },
 }
 
 -- Must match FIXTURES in BlueCollarTools/build_data.py.
 local FIXTURES = {
-	Sink = { label = "kitchen sink", tag = "SinkBowl_Check", repair = "Object_SinkBowl01_Repair", basePay = 180, hours = 2 },
-	Washstand = { label = "bathroom tap", tag = "Washstand_Check", repair = "Object_Washstand01_Repair", basePay = 150, hours = 2 },
-	Toilet = { label = "toilet", tag = "Toilet_Check", repair = "Object_Toilet01_Repair", basePay = 220, hours = 3 },
+	Sink = { label = "kitchen sink", tag = "SinkBowl_Check", repair = "Object_SinkBowl01_Repair", basePay = 400, hours = 2 },
+	Washstand = { label = "bathroom tap", tag = "Washstand_Check", repair = "Object_Washstand01_Repair", basePay = 340, hours = 2 },
+	Toilet = { label = "toilet", tag = "Toilet_Check", repair = "Object_Toilet01_Repair", basePay = 480, hours = 3 },
 }
 local FIXTURE_ORDER = { "Sink", "Washstand", "Toilet" }
 
 -- Must match SLOTS in BlueCollarTools/build_data.py.
 local SLOTS = {
-	{ id = "Today13", days = 0, hour = 13 },
-	{ id = "Today16", days = 0, hour = 16 },
-	{ id = "Tomorrow09", days = 1, hour = 9 },
-	{ id = "Tomorrow12", days = 1, hour = 12 },
-	{ id = "Tomorrow15", days = 1, hour = 15 },
+	{ id = "Today13", days = 0, hour = 13, spoken = "this afternoon at 1 PM" },
+	{ id = "Today16", days = 0, hour = 16, spoken = "this afternoon at 4 PM" },
+	{ id = "Tomorrow09", days = 1, hour = 9, spoken = "tomorrow morning at 9 AM" },
+	{ id = "Tomorrow12", days = 1, hour = 12, spoken = "tomorrow at noon" },
+	{ id = "Tomorrow15", days = 1, hour = 15, spoken = "tomorrow afternoon at 3 PM" },
 }
 
 local CHILD_AGE_WORDS = { "Infant", "Baby", "Toddler", "Child", "Teen" }
@@ -384,6 +391,36 @@ local function payHousehold(entityId, amount)
 	return (cli("currency.add_money amount=" .. amount))
 end
 
+local function householdCurrency(entityId)
+	local character = findCharacter(entityId)
+	local entities = manager("FB2EntityManager")
+	if character == nil or entities == nil then
+		return nil
+	end
+	local ok, currency = pcall(function()
+		local household = entities:FindHousehold(character:GetHouseholdEntityId())
+		return household:GetComponent(inzoi.EB2ComponentType.Currency)
+	end)
+	if ok then
+		return currency
+	end
+	return nil
+end
+
+local function chargeHousehold(entityId, amount)
+	if amount <= 0 then
+		return true
+	end
+	local currency = householdCurrency(entityId)
+	if currency == nil then
+		return false
+	end
+	local ok, paid = pcall(function()
+		return currency:TrySubtractCurrency(amount)
+	end)
+	return ok and paid ~= false
+end
+
 ---------------------------------------------------------------------------
 -- Career state
 ---------------------------------------------------------------------------
@@ -396,12 +433,21 @@ local function worker(entityId)
 			id = entityId,
 			study = { plumbing = 0, electrical = 0 },
 			certified = { plumbing = false, electrical = false },
-			takingCalls = false,
+			marketing = "none",
+			chargeDay = -1,
+			charged = 0,
+			callsToday = 0,
 			nextCallAt = nil,
 			jobsDone = 0,
 		}
 		Store.workers[key] = record
 	end
+	if record.marketing == nil then
+		record.marketing = record.takingCalls and "minimal" or "none"
+	end
+	record.charged = record.charged or 0
+	record.callsToday = record.callsToday or 0
+	record.chargeDay = record.chargeDay or -1
 	return record
 end
 
@@ -413,7 +459,6 @@ local function syncFlags(record)
 	setBuff(id, FLAG.plumbingCertified, record.certified.plumbing)
 	setBuff(id, FLAG.electricalReady, electricalReady)
 	setBuff(id, FLAG.electricalCertified, record.certified.electrical)
-	setBuff(id, FLAG.takingCalls, record.takingCalls)
 end
 
 local function syncAllFlags()
@@ -454,25 +499,9 @@ local function onExamFinished(entityId, trade)
 	end
 	record.certified[trade] = true
 	if trade == "plumbing" then
-		notify("You passed the plumbing exam. Advertise as a plumber on a computer to start getting calls.", entityId)
+		notify("You passed the plumbing exam. Use Set Marketing Budget on a computer to start getting calls.", entityId)
 	else
 		notify("You passed the electrical exam. Electrical call-outs are coming in a future update.", entityId)
-	end
-	syncFlags(record)
-end
-
-local function onCallsToggled(entityId, enabled)
-	local record = worker(entityId)
-	if enabled and not record.certified.plumbing then
-		return
-	end
-	record.takingCalls = enabled
-	if enabled then
-		scheduleNextCall(record, nil, CONFIG.firstCallDelay)
-		notify("Your plumbing advert is up. Clients will call during business hours.", entityId)
-	else
-		record.nextCallAt = nil
-		notify("You took down your plumbing advert.", entityId)
 	end
 	syncFlags(record)
 end
@@ -611,8 +640,87 @@ end
 
 local function quotePay(entityId, fixture)
 	local housework = skillLevel(entityId, "Housework")
-	local exercise = skillLevel(entityId, "Exercise")
-	return math.floor(fixture.basePay * (1 + 0.08 * housework) + 10 * exercise)
+	local scale = 0.45 + 0.055 * housework
+	if scale > 1.15 then
+		scale = 1.15
+	end
+	return math.floor(fixture.basePay * scale)
+end
+
+local function tierOf(record)
+	return TIERS[record.marketing] or TIERS.none
+end
+
+local function dayIndex(now)
+	return math.floor(now / 1440)
+end
+
+local function businessOpen(now)
+	local minute = now % 1440
+	return minute >= CONFIG.callsOpenMinute and minute < CONFIG.callsCloseMinute
+end
+
+local function scheduleAfterCall(record, now)
+	local tier = tierOf(record)
+	if record.callsToday >= tier.maxCalls or tier.gap == nil then
+		record.nextCallAt = nil
+		return
+	end
+	scheduleNextCall(record, now, tier.gap)
+end
+
+-- Charges the unpaid part of today's budget. A cheaper change does not refund the difference.
+local function ensurePaid(record, now)
+	local today = dayIndex(now)
+	if record.chargeDay ~= today then
+		record.chargeDay = today
+		record.charged = 0
+		record.callsToday = 0
+		if record.marketing ~= "none" and record.nextCallAt == nil then
+			scheduleNextCall(record, now, CONFIG.firstCallDelay)
+		end
+	end
+	local due = tierOf(record).cost - record.charged
+	if due <= 0 then
+		return true
+	end
+	if not chargeHousehold(record.id, due) then
+		return false
+	end
+	record.charged = tierOf(record).cost
+	notify(string.format("Marketing bill paid: §%d.", record.charged), record.id)
+	return true
+end
+
+local TIER_NOTICE = {
+	heavy = "Heavy marketing is on. Up to five call-outs a day, §100 each morning.",
+	moderate = "Moderate marketing is on. About two call-outs a day, §50 each morning.",
+	minimal = "Minimal marketing is on. About one call-out a day, §30 each morning.",
+}
+
+local function onMarketingChosen(entityId, tier)
+	local record = worker(entityId)
+	if tier ~= "none" and not (record.certified.plumbing or record.certified.electrical) then
+		return
+	end
+	record.marketing = tier
+	if tier == "none" then
+		record.nextCallAt = nil
+		notify("Marketing is off. Call-outs will stop.", entityId)
+	else
+		local now = nowMinutes() or 0
+		if businessOpen(now) and not ensurePaid(record, now) then
+			record.marketing = "none"
+			record.nextCallAt = nil
+			notify("The household cannot afford that marketing budget.", entityId)
+		else
+			if record.nextCallAt == nil then
+				scheduleNextCall(record, now, CONFIG.firstCallDelay)
+			end
+			notify(TIER_NOTICE[tier], entityId)
+		end
+	end
+	syncFlags(record)
 end
 
 local function ringClient(workerId, offer)
@@ -632,11 +740,14 @@ local function ringClient(workerId, offer)
 end
 
 local function tryMakeOffer(record, now)
-	if not (record.takingCalls and record.certified.plumbing) or Store.offer ~= nil or Store.job ~= nil then
+	local tier = tierOf(record)
+	if tier.maxCalls <= 0 or not record.certified.plumbing or Store.offer ~= nil or Store.job ~= nil then
 		return
 	end
-	local minuteOfDay = now % 1440
-	if minuteOfDay < CONFIG.callsOpenMinute or minuteOfDay >= CONFIG.callsCloseMinute then
+	if not businessOpen(now) then
+		return
+	end
+	if record.callsToday >= tier.maxCalls then
 		return
 	end
 	if record.nextCallAt == nil then
@@ -665,11 +776,14 @@ local function tryMakeOffer(record, now)
 		expires = now + CONFIG.missedCallMinutes,
 	}
 	if not ringClient(record.id, offer) then
-		scheduleNextCall(record, now, CONFIG.callGap)
+		scheduleAfterCall(record, now)
 		return
 	end
+	record.callsToday = record.callsToday + 1
+	scheduleAfterCall(record, now)
 	Store.offer = offer
-	notify(string.format("%s is calling about their %s. They will pay §%d.", client.name, fixture.label, offer.pay), record.id)
+	notify(string.format("%s is calling about their %s. They want you there %s and will pay §%d.",
+		client.name, fixture.label, slot.slot.spoken, offer.pay), record.id)
 end
 
 ---------------------------------------------------------------------------
@@ -686,7 +800,7 @@ local function endJob(message, pay)
 	end
 	Store.job = nil
 	local record = worker(job.worker)
-	scheduleNextCall(record, nil, CONFIG.callGap)
+	scheduleAfterCall(record, nowMinutes())
 	notify(message, job.worker)
 end
 
@@ -717,7 +831,7 @@ local function onOfferDeclined(entityId)
 		return
 	end
 	Store.offer = nil
-	scheduleNextCall(worker(entityId), nil, CONFIG.callGap)
+	scheduleAfterCall(worker(entityId), nowMinutes())
 end
 
 local function siteObjects(siteId)
@@ -848,7 +962,7 @@ local function checkOffer(now)
 	local offer = Store.offer
 	if offer ~= nil and now > offer.expires then
 		Store.offer = nil
-		scheduleNextCall(worker(offer.worker), now, CONFIG.callGap)
+		scheduleAfterCall(worker(offer.worker), now)
 	end
 end
 
@@ -866,8 +980,6 @@ local function onInteractionFinished(payload)
 		onStudyFinished(entityId, STUDY_BAGS[bagId])
 	elseif EXAM_BAGS[bagId] then
 		onExamFinished(entityId, EXAM_BAGS[bagId])
-	elseif CALL_BAGS[bagId] ~= nil then
-		onCallsToggled(entityId, CALL_BAGS[bagId])
 	elseif bagId:find("Repair", 1, true) then
 		onRepairFinished(entityId, tonumber(payload.target_entity_id), bagId, nowMinutes() or 0)
 	end
@@ -895,6 +1007,9 @@ local function onBuffAdded(payload)
 		if Store.job ~= nil and Store.job.worker == entityId then
 			checkJob(math.max(nowMinutes() or 0, Store.job.finish + 1))
 		end
+	elseif MARKETING[buffId] ~= nil then
+		setBuff(entityId, buffId, false)
+		onMarketingChosen(entityId, MARKETING[buffId])
 	end
 end
 
@@ -912,9 +1027,16 @@ local function update()
 	local possessed = possessedId()
 	if possessed ~= nil then
 		local record = Store.workers[tostring(possessed)]
-		if record ~= nil then
-			tryMakeOffer(record, now)
+		if record == nil then
+			return
 		end
+		record = worker(possessed)
+		if record.marketing ~= "none" and businessOpen(now) and not ensurePaid(record, now) then
+			record.marketing = "none"
+			record.nextCallAt = nil
+			notify("The household cannot pay today's marketing bill. Call-outs are off.", possessed)
+		end
+		tryMakeOffer(record, now)
 	end
 end
 

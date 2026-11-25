@@ -12,8 +12,8 @@
 				"EventType": "SocialEvent",
 				"EventCategory": "Date",
 				"DisplayInfo": {
-					"NameTextId": "Plumbing Job",
-					"DescTextId": "Repair the leaking kitchen sink",
+					"NameTextId": "mod_SocialEventTemplate_BC_PlumbingJob_NameTextId",
+					"DescTextId": "mod_SocialEventTemplate_BC_Sink_TaskTextId",
 					"Icon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_Visitor.Action_Visitor'",
 					"Thumbnail": "/Script/Engine.Texture2D'/Game/UI/Icon/SocialEvent/SocialEvent_Image_Party.SocialEvent_Image_Party'"
 				},
@@ -27,7 +27,7 @@
 					{
 						"ListKey": "Role1",
 						"RoleId": "BC_Role_Client",
-						"NameTextId": "Client",
+						"NameTextId": "mod_SocialEventTemplate_BC_Client_NameTextId",
 						"RoleDescTextId": "",
 						"bShowRoleName": true,
 						"PickType": "RelatedOnly",
@@ -63,8 +63,8 @@
 					{
 						"ListKey": "Role2",
 						"RoleId": "BC_Role_Plumber",
-						"NameTextId": "Plumber",
-						"RoleDescTextId": "Repair the leaking kitchen sink",
+						"NameTextId": "mod_SocialEventTemplate_BC_Plumber_NameTextId",
+						"RoleDescTextId": "mod_SocialEventTemplate_BC_Sink_TaskTextId",
 						"bShowRoleName": true,
 						"PickType": "RelatedOnly",
 						"RequiredRole": true,
@@ -123,8 +123,8 @@
 				"AutoScenarioPlayMinute": -1,
 				"PresetObjectCategory": "None",
 				"FailConditionId": "None",
-				"GuideMainTextId": "Repair the leaking kitchen sink",
-				"GuideSubTextId": "Finish the repair before the visit ends to get paid.",
+				"GuideMainTextId": "mod_SocialEventTemplate_BC_Sink_TaskTextId",
+				"GuideSubTextId": "mod_SocialEventTemplate_BC_GuideSubTextId",
 				"ActionInfos": [
 					{
 						"ActionId": "BC_Repair",
@@ -186,8 +186,8 @@
 				"EventType": "SocialEvent",
 				"EventCategory": "Date",
 				"DisplayInfo": {
-					"NameTextId": "Plumbing Job",
-					"DescTextId": "Repair the running bathroom tap",
+					"NameTextId": "mod_SocialEventTemplate_BC_PlumbingJob_NameTextId",
+					"DescTextId": "mod_SocialEventTemplate_BC_Washstand_TaskTextId",
 					"Icon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_Visitor.Action_Visitor'",
 					"Thumbnail": "/Script/Engine.Texture2D'/Game/UI/Icon/SocialEvent/SocialEvent_Image_Party.SocialEvent_Image_Party'"
 				},
@@ -201,7 +201,7 @@
 					{
 						"ListKey": "Role1",
 						"RoleId": "BC_Role_Client",
-						"NameTextId": "Client",
+						"NameTextId": "mod_SocialEventTemplate_BC_Client_NameTextId",
 						"RoleDescTextId": "",
 						"bShowRoleName": true,
 						"PickType": "RelatedOnly",
@@ -237,8 +237,8 @@
 					{
 						"ListKey": "Role2",
 						"RoleId": "BC_Role_Plumber",
-						"NameTextId": "Plumber",
-						"RoleDescTextId": "Repair the running bathroom tap",
+						"NameTextId": "mod_SocialEventTemplate_BC_Plumber_NameTextId",
+						"RoleDescTextId": "mod_SocialEventTemplate_BC_Washstand_TaskTextId",
 						"bShowRoleName": true,
 						"PickType": "RelatedOnly",
 						"RequiredRole": true,
@@ -297,8 +297,8 @@
 				"AutoScenarioPlayMinute": -1,
 				"PresetObjectCategory": "None",
 				"FailConditionId": "None",
-				"GuideMainTextId": "Repair the running bathroom tap",
-				"GuideSubTextId": "Finish the repair before the visit ends to get paid.",
+				"GuideMainTextId": "mod_SocialEventTemplate_BC_Washstand_TaskTextId",
+				"GuideSubTextId": "mod_SocialEventTemplate_BC_GuideSubTextId",
 				"ActionInfos": [
 					{
 						"ActionId": "BC_Repair",
@@ -360,8 +360,8 @@
 				"EventType": "SocialEvent",
 				"EventCategory": "Date",
 				"DisplayInfo": {
-					"NameTextId": "Plumbing Job",
-					"DescTextId": "Repair the broken toilet",
+					"NameTextId": "mod_SocialEventTemplate_BC_PlumbingJob_NameTextId",
+					"DescTextId": "mod_SocialEventTemplate_BC_Toilet_TaskTextId",
 					"Icon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_Visitor.Action_Visitor'",
 					"Thumbnail": "/Script/Engine.Texture2D'/Game/UI/Icon/SocialEvent/SocialEvent_Image_Party.SocialEvent_Image_Party'"
 				},
@@ -375,7 +375,7 @@
 					{
 						"ListKey": "Role1",
 						"RoleId": "BC_Role_Client",
-						"NameTextId": "Client",
+						"NameTextId": "mod_SocialEventTemplate_BC_Client_NameTextId",
 						"RoleDescTextId": "",
 						"bShowRoleName": true,
 						"PickType": "RelatedOnly",
@@ -411,8 +411,8 @@
 					{
 						"ListKey": "Role2",
 						"RoleId": "BC_Role_Plumber",
-						"NameTextId": "Plumber",
-						"RoleDescTextId": "Repair the broken toilet",
+						"NameTextId": "mod_SocialEventTemplate_BC_Plumber_NameTextId",
+						"RoleDescTextId": "mod_SocialEventTemplate_BC_Toilet_TaskTextId",
 						"bShowRoleName": true,
 						"PickType": "RelatedOnly",
 						"RequiredRole": true,
@@ -471,8 +471,8 @@
 				"AutoScenarioPlayMinute": -1,
 				"PresetObjectCategory": "None",
 				"FailConditionId": "None",
-				"GuideMainTextId": "Repair the broken toilet",
-				"GuideSubTextId": "Finish the repair before the visit ends to get paid.",
+				"GuideMainTextId": "mod_SocialEventTemplate_BC_Toilet_TaskTextId",
+				"GuideSubTextId": "mod_SocialEventTemplate_BC_GuideSubTextId",
 				"ActionInfos": [
 					{
 						"ActionId": "BC_Repair",

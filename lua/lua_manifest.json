@@ -1,0 +1,19 @@
+{
+	"bindings":
+	{
+		"B2": [
+			{
+				"type": "Manager",
+				"key": "Time",
+				"script": "BlueCollar.Controller"
+			}
+		],
+		"B1": [
+			{
+				"type": "Zoi",
+				"key": "ResidenceFamily",
+				"script": "BlueCollar.Notify"
+			}
+		]
+	}
+}

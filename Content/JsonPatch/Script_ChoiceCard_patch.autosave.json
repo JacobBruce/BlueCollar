@@ -33,6 +33,136 @@
 			"Method": "Append",
 			"Query": "Script_ChoiceCard",
 			"Value": {
+				"Id": "BC_Script_OpenMarketing",
+				"Comment": "Open the marketing budget card",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "OpenChoiceCardPopup",
+								"S1": "BC_Group_Marketing",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_ChoiceCard",
+			"Value": {
+				"Id": "BC_Script_MarketingHeavy",
+				"Comment": "Set marketing to Heavy",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_MarketingHeavy",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_ChoiceCard",
+			"Value": {
+				"Id": "BC_Script_MarketingModerate",
+				"Comment": "Set marketing to Moderate",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_MarketingModerate",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_ChoiceCard",
+			"Value": {
+				"Id": "BC_Script_MarketingMinimal",
+				"Comment": "Set marketing to Minimal",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_MarketingMinimal",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_ChoiceCard",
+			"Value": {
+				"Id": "BC_Script_MarketingNone",
+				"Comment": "Set marketing to None",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_MarketingOff",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_ChoiceCard",
+			"Value": {
 				"Id": "BC_Script_Accept_Sink_Today13",
 				"Comment": "Book a sink repair this afternoon at 1 PM",
 				"Scripts": [

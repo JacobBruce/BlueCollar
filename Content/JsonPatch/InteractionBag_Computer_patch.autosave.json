@@ -73,7 +73,7 @@
 				],
 				"DisplayInfo": {
 					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_Certificate_Study_DisplayCategoryTextId",
-					"DisplayTextId": "Study for Plumbing Certificate",
+					"DisplayTextId": "mod_InteractionBag_DisplayInfo_BC_StudyPlumbing_DisplayTextId",
 					"OverrideQueueTextId": "",
 					"Icon": "None",
 					"InteractionQueueIcon": "None",
@@ -182,7 +182,7 @@
 				],
 				"DisplayInfo": {
 					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_Certificate_Test_DisplayCategoryTextId",
-					"DisplayTextId": "Obtain Plumbing Certificate",
+					"DisplayTextId": "mod_InteractionBag_DisplayInfo_BC_ObtainPlumbing_DisplayTextId",
 					"OverrideQueueTextId": "",
 					"Icon": "None",
 					"InteractionQueueIcon": "None",
@@ -290,7 +290,7 @@
 				],
 				"DisplayInfo": {
 					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_Certificate_Study_DisplayCategoryTextId",
-					"DisplayTextId": "Study for Electrical Certificate",
+					"DisplayTextId": "mod_InteractionBag_DisplayInfo_BC_StudyElectrical_DisplayTextId",
 					"OverrideQueueTextId": "",
 					"Icon": "None",
 					"InteractionQueueIcon": "None",
@@ -399,7 +399,7 @@
 				],
 				"DisplayInfo": {
 					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_Certificate_Test_DisplayCategoryTextId",
-					"DisplayTextId": "Obtain Electrical Certificate",
+					"DisplayTextId": "mod_InteractionBag_DisplayInfo_BC_ObtainElectrical_DisplayTextId",
 					"OverrideQueueTextId": "",
 					"Icon": "None",
 					"InteractionQueueIcon": "None",
@@ -441,8 +441,8 @@
 			"Method": "Append",
 			"Query": "InteractionBag_Computer",
 			"Value": {
-				"Id": "BC_Computer_StartPlumbingCalls",
-				"Comment": "Blue Collar: Advertise as a Plumber",
+				"Id": "BC_Computer_SetMarketing",
+				"Comment": "Blue Collar: Set Marketing Budget",
 				"InteractionRewards": [
 					{
 						"StatId": "None",
@@ -458,7 +458,7 @@
 				"TPOTags": [],
 				"CustomTPOPlanTag": "None",
 				"AutonomyGroupTag": "None",
-				"GroupID": "Group_Skill_Logic",
+				"GroupID": "Group_HHB",
 				"PostureGroupId": "StandGroup",
 				"InteractionBagCategory": "None",
 				"StrongEmotionFilters": [],
@@ -467,13 +467,13 @@
 					"DC_PC_Use_Condition",
 					"TargetNotBusinessType",
 					"Check_NotClubDutyAtSchool",
-					"BC_C_PlumbingCallsOff"
+					"BC_C_Certified"
 				],
 				"InteractionEnableConditionIds": [
 					"DC_PC_Use_Condition",
 					"TargetNotBusinessType",
 					"Check_NotClubDutyAtSchool",
-					"BC_C_PlumbingCallsOff"
+					"BC_C_Certified"
 				],
 				"AutonomyTimeRanges": [],
 				"AgingConditionFlags": 480,
@@ -506,8 +506,8 @@
 					}
 				],
 				"DisplayInfo": {
-					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_GetLicense_Programming_DisplayCategoryTextId",
-					"DisplayTextId": "Advertise as a Plumber",
+					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_Business_Tutorial_CheckBiz_DisplayCategoryTextId",
+					"DisplayTextId": "mod_InteractionBag_DisplayInfo_BC_SetMarketing_DisplayTextId",
 					"OverrideQueueTextId": "",
 					"Icon": "None",
 					"InteractionQueueIcon": "None",
@@ -527,7 +527,9 @@
 				"bForFixedDesk": false,
 				"bNonCancelable": false,
 				"SelectedScriptId": "None",
-				"StartScriptIds": [],
+				"StartScriptIds": [
+					"BC_Script_OpenMarketing"
+				],
 				"FinishScriptIds": [],
 				"StartHowlingInfos": [],
 				"ConsumeCurrencyId": "None",
@@ -540,115 +542,7 @@
 				"ActionsPerformedInThePastHourText": "None",
 				"ActionHintText": "None",
 				"CurrentStateHintText": "None",
-				"ActionHintTextForSLM": "Advertising plumbing services",
-				"ActionHintTextList": "None"
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag_Computer",
-			"Value": {
-				"Id": "BC_Computer_StopPlumbingCalls",
-				"Comment": "Blue Collar: Stop Advertising as a Plumber",
-				"InteractionRewards": [
-					{
-						"StatId": "None",
-						"Reward": 0,
-						"Tier": "Invalid"
-					}
-				],
-				"PreferenceRewards": [],
-				"InteractionBagTags": [
-					"ComputerUse"
-				],
-				"AddOnAnimId": "None",
-				"TPOTags": [],
-				"CustomTPOPlanTag": "None",
-				"AutonomyGroupTag": "None",
-				"GroupID": "Group_Skill_Logic",
-				"PostureGroupId": "StandGroup",
-				"InteractionBagCategory": "None",
-				"StrongEmotionFilters": [],
-				"EnqueueConditionIds": [],
-				"InteractionVisibleConditionIds": [
-					"DC_PC_Use_Condition",
-					"TargetNotBusinessType",
-					"Check_NotClubDutyAtSchool",
-					"BC_C_PlumbingCallsOn"
-				],
-				"InteractionEnableConditionIds": [
-					"DC_PC_Use_Condition",
-					"TargetNotBusinessType",
-					"Check_NotClubDutyAtSchool",
-					"BC_C_PlumbingCallsOn"
-				],
-				"AutonomyTimeRanges": [],
-				"AgingConditionFlags": 480,
-				"AutonomyAgingConditionFlags": 0,
-				"ZoiGroupFlags": 0,
-				"ZoiGroupRotationCoopId": "None",
-				"bAddSameInteractionToGroupMember": false,
-				"CompetitionRuleId": "None",
-				"RepeatCount": 1,
-				"InteractionSequence": [
-					{
-						"Id": "None",
-						"Probability": 1,
-						"bSequencial": false,
-						"EnableConditionId": "None",
-						"SequenceStartInfos": [],
-						"MainInteractionId": "None",
-						"InteractionInfos": [
-							{
-								"InteractionId": "Computer_Use_GetLicense_Common",
-								"Label": "A",
-								"SuccessNextLabel": "None",
-								"FailNextLabel": "None",
-								"bIsOptional": false
-							}
-						],
-						"CoopId": "None",
-						"bIsTalk": false,
-						"NextInteractionBagId": "None"
-					}
-				],
-				"DisplayInfo": {
-					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_GetLicense_Programming_DisplayCategoryTextId",
-					"DisplayTextId": "Stop Advertising as a Plumber",
-					"OverrideQueueTextId": "",
-					"Icon": "None",
-					"InteractionQueueIcon": "None",
-					"PanelIcon": "None",
-					"PanelIconId": "None",
-					"PanelIconColorId": "None",
-					"LeftMarkerId": "None",
-					"PanelIconWithBG": {
-						"IconId": "None",
-						"BGColor1Id": "None",
-						"BGColor2Id": "None"
-					},
-					"bHideUI": false
-				},
-				"bRejectable": false,
-				"bUniqueInQueue": true,
-				"bForFixedDesk": false,
-				"bNonCancelable": false,
-				"SelectedScriptId": "None",
-				"StartScriptIds": [],
-				"FinishScriptIds": [],
-				"StartHowlingInfos": [],
-				"ConsumeCurrencyId": "None",
-				"ConsumeCurrencyValue": 0,
-				"bIgnoreConsumeCurrencyCheck": false,
-				"bGhostAvailable": false,
-				"AutonomyCooltimeMin": 0,
-				"bAlwaysExposeToSLM": false,
-				"AutonomySLMCooltimeMin": 0,
-				"ActionsPerformedInThePastHourText": "None",
-				"ActionHintText": "None",
-				"CurrentStateHintText": "None",
-				"ActionHintTextForSLM": "Taking down a plumbing advert",
+				"ActionHintTextForSLM": "Setting a marketing budget",
 				"ActionHintTextList": "None"
 			},
 			"Enabled": true
@@ -723,7 +617,7 @@
 				],
 				"DisplayInfo": {
 					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Laptop_Use_Certificate_Study_DisplayCategoryTextId",
-					"DisplayTextId": "Study for Plumbing Certificate",
+					"DisplayTextId": "mod_InteractionBag_DisplayInfo_BC_StudyPlumbing_DisplayTextId",
 					"OverrideQueueTextId": "",
 					"Icon": "None",
 					"InteractionQueueIcon": "None",
@@ -832,7 +726,7 @@
 				],
 				"DisplayInfo": {
 					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_Certificate_Test_DisplayCategoryTextId",
-					"DisplayTextId": "Obtain Plumbing Certificate",
+					"DisplayTextId": "mod_InteractionBag_DisplayInfo_BC_ObtainPlumbing_DisplayTextId",
 					"OverrideQueueTextId": "",
 					"Icon": "None",
 					"InteractionQueueIcon": "None",
@@ -940,7 +834,7 @@
 				],
 				"DisplayInfo": {
 					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Laptop_Use_Certificate_Study_DisplayCategoryTextId",
-					"DisplayTextId": "Study for Electrical Certificate",
+					"DisplayTextId": "mod_InteractionBag_DisplayInfo_BC_StudyElectrical_DisplayTextId",
 					"OverrideQueueTextId": "",
 					"Icon": "None",
 					"InteractionQueueIcon": "None",
@@ -1049,7 +943,7 @@
 				],
 				"DisplayInfo": {
 					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_Certificate_Test_DisplayCategoryTextId",
-					"DisplayTextId": "Obtain Electrical Certificate",
+					"DisplayTextId": "mod_InteractionBag_DisplayInfo_BC_ObtainElectrical_DisplayTextId",
 					"OverrideQueueTextId": "",
 					"Icon": "None",
 					"InteractionQueueIcon": "None",
@@ -1091,8 +985,8 @@
 			"Method": "Append",
 			"Query": "InteractionBag_Computer",
 			"Value": {
-				"Id": "BC_Laptop_StartPlumbingCalls",
-				"Comment": "Blue Collar: Advertise as a Plumber",
+				"Id": "BC_Laptop_SetMarketing",
+				"Comment": "Blue Collar: Set Marketing Budget",
 				"InteractionRewards": [
 					{
 						"StatId": "None",
@@ -1108,7 +1002,7 @@
 				"TPOTags": [],
 				"CustomTPOPlanTag": "None",
 				"AutonomyGroupTag": "None",
-				"GroupID": "Group_Skill_Logic",
+				"GroupID": "Group_HHB",
 				"PostureGroupId": "StandGroup",
 				"InteractionBagCategory": "None",
 				"StrongEmotionFilters": [],
@@ -1117,13 +1011,13 @@
 					"DC_PC_Use_Condition",
 					"Not_AllowedSite_Mid5_Lobby",
 					"Check_NotClubDutyAtSchool",
-					"BC_C_PlumbingCallsOff"
+					"BC_C_Certified"
 				],
 				"InteractionEnableConditionIds": [
 					"DC_PC_Use_Condition",
 					"Not_AllowedSite_Mid5_Lobby",
 					"Check_NotClubDutyAtSchool",
-					"BC_C_PlumbingCallsOff"
+					"BC_C_Certified"
 				],
 				"AutonomyTimeRanges": [],
 				"AgingConditionFlags": 480,
@@ -1156,8 +1050,8 @@
 					}
 				],
 				"DisplayInfo": {
-					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_GetLicense_Programming_DisplayCategoryTextId",
-					"DisplayTextId": "Advertise as a Plumber",
+					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_Business_Tutorial_CheckBiz_DisplayCategoryTextId",
+					"DisplayTextId": "mod_InteractionBag_DisplayInfo_BC_SetMarketing_DisplayTextId",
 					"OverrideQueueTextId": "",
 					"Icon": "None",
 					"InteractionQueueIcon": "None",
@@ -1177,7 +1071,9 @@
 				"bForFixedDesk": false,
 				"bNonCancelable": false,
 				"SelectedScriptId": "None",
-				"StartScriptIds": [],
+				"StartScriptIds": [
+					"BC_Script_OpenMarketing"
+				],
 				"FinishScriptIds": [],
 				"StartHowlingInfos": [],
 				"ConsumeCurrencyId": "None",
@@ -1190,115 +1086,7 @@
 				"ActionsPerformedInThePastHourText": "None",
 				"ActionHintText": "None",
 				"CurrentStateHintText": "None",
-				"ActionHintTextForSLM": "Advertising plumbing services",
-				"ActionHintTextList": "None"
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag_Computer",
-			"Value": {
-				"Id": "BC_Laptop_StopPlumbingCalls",
-				"Comment": "Blue Collar: Stop Advertising as a Plumber",
-				"InteractionRewards": [
-					{
-						"StatId": "None",
-						"Reward": 0,
-						"Tier": "Invalid"
-					}
-				],
-				"PreferenceRewards": [],
-				"InteractionBagTags": [
-					"ComputerUse"
-				],
-				"AddOnAnimId": "None",
-				"TPOTags": [],
-				"CustomTPOPlanTag": "None",
-				"AutonomyGroupTag": "None",
-				"GroupID": "Group_Skill_Logic",
-				"PostureGroupId": "StandGroup",
-				"InteractionBagCategory": "None",
-				"StrongEmotionFilters": [],
-				"EnqueueConditionIds": [],
-				"InteractionVisibleConditionIds": [
-					"DC_PC_Use_Condition",
-					"Not_AllowedSite_Mid5_Lobby",
-					"Check_NotClubDutyAtSchool",
-					"BC_C_PlumbingCallsOn"
-				],
-				"InteractionEnableConditionIds": [
-					"DC_PC_Use_Condition",
-					"Not_AllowedSite_Mid5_Lobby",
-					"Check_NotClubDutyAtSchool",
-					"BC_C_PlumbingCallsOn"
-				],
-				"AutonomyTimeRanges": [],
-				"AgingConditionFlags": 480,
-				"AutonomyAgingConditionFlags": 0,
-				"ZoiGroupFlags": 0,
-				"ZoiGroupRotationCoopId": "None",
-				"bAddSameInteractionToGroupMember": false,
-				"CompetitionRuleId": "None",
-				"RepeatCount": 1,
-				"InteractionSequence": [
-					{
-						"Id": "None",
-						"Probability": 1,
-						"bSequencial": false,
-						"EnableConditionId": "None",
-						"SequenceStartInfos": [],
-						"MainInteractionId": "None",
-						"InteractionInfos": [
-							{
-								"InteractionId": "Laptop_Use_Certificate_Test",
-								"Label": "A",
-								"SuccessNextLabel": "None",
-								"FailNextLabel": "None",
-								"bIsOptional": false
-							}
-						],
-						"CoopId": "None",
-						"bIsTalk": false,
-						"NextInteractionBagId": "None"
-					}
-				],
-				"DisplayInfo": {
-					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Computer_Use_GetLicense_Programming_DisplayCategoryTextId",
-					"DisplayTextId": "Stop Advertising as a Plumber",
-					"OverrideQueueTextId": "",
-					"Icon": "None",
-					"InteractionQueueIcon": "None",
-					"PanelIcon": "None",
-					"PanelIconId": "None",
-					"PanelIconColorId": "None",
-					"LeftMarkerId": "None",
-					"PanelIconWithBG": {
-						"IconId": "None",
-						"BGColor1Id": "None",
-						"BGColor2Id": "None"
-					},
-					"bHideUI": false
-				},
-				"bRejectable": false,
-				"bUniqueInQueue": true,
-				"bForFixedDesk": false,
-				"bNonCancelable": false,
-				"SelectedScriptId": "None",
-				"StartScriptIds": [],
-				"FinishScriptIds": [],
-				"StartHowlingInfos": [],
-				"ConsumeCurrencyId": "None",
-				"ConsumeCurrencyValue": 0,
-				"bIgnoreConsumeCurrencyCheck": false,
-				"bGhostAvailable": false,
-				"AutonomyCooltimeMin": 0,
-				"bAlwaysExposeToSLM": false,
-				"AutonomySLMCooltimeMin": 0,
-				"ActionsPerformedInThePastHourText": "None",
-				"ActionHintText": "None",
-				"CurrentStateHintText": "None",
-				"ActionHintTextForSLM": "Taking down a plumbing advert",
+				"ActionHintTextForSLM": "Setting a marketing budget",
 				"ActionHintTextList": "None"
 			},
 			"Enabled": true
