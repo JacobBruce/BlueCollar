@@ -7,9 +7,9 @@ local M = {}
 
 local CONFIG = {
 	studySessionsNeeded = 3,
-	callsOpenMinute = 8 * 60,
-	callsCloseMinute = 17 * 60,
-	minLeadMinutes = 60,
+	callsOpenMinute = 7 * 60,
+	callsCloseMinute = 16 * 60,
+	minLeadMinutes = 30,
 	maxLeadMinutes = 24 * 60,
 	firstCallDelay = { 60, 180 },
 	callGap = { 220, 280 },
@@ -59,7 +59,7 @@ local TIERS = {
 	none = { cost = 0, maxCalls = 0 },
 	minimal = { cost = 30, maxCalls = 1, gap = { 480, 540 } },
 	moderate = { cost = 50, maxCalls = 2, gap = { 220, 280 } },
-	heavy = { cost = 100, maxCalls = 5, gap = { 80, 110 } },
+	heavy = { cost = 100, maxCalls = 5, gap = { 40, 70 } },
 }
 
 -- Must match FIXTURES in BlueCollarTools/build_data.py.
@@ -72,11 +72,11 @@ local FIXTURE_ORDER = { "Sink", "Washstand", "Toilet" }
 
 -- Must match SLOTS in BlueCollarTools/build_data.py.
 local SLOTS = {
-	{ id = "Today13", days = 0, hour = 13, spoken = "this afternoon at 1 PM" },
-	{ id = "Today16", days = 0, hour = 16, spoken = "this afternoon at 4 PM" },
-	{ id = "Tomorrow09", days = 1, hour = 9, spoken = "tomorrow morning at 9 AM" },
-	{ id = "Tomorrow12", days = 1, hour = 12, spoken = "tomorrow at noon" },
-	{ id = "Tomorrow15", days = 1, hour = 15, spoken = "tomorrow afternoon at 3 PM" },
+	{ id = "Hour08", days = 0, hour = 8, spoken = "at 8 AM" },
+	{ id = "Hour10", days = 0, hour = 10, spoken = "at 10 AM" },
+	{ id = "Hour12", days = 0, hour = 12, spoken = "at noon" },
+	{ id = "Hour14", days = 0, hour = 14, spoken = "at 2 PM" },
+	{ id = "Hour16", days = 0, hour = 16, spoken = "at 4 PM" },
 }
 
 local CHILD_AGE_WORDS = { "Infant", "Baby", "Toddler", "Child", "Teen" }
@@ -542,28 +542,6 @@ local function siteHasRepair(siteId, repairBag)
 	return nil
 end
 
-local function pickFixture(siteId)
-	local available = {}
-	local unknown = false
-	for _, key in ipairs(FIXTURE_ORDER) do
-		local present = siteHasRepair(siteId, FIXTURES[key].repair)
-		if present == nil then
-			unknown = true
-		elseif present then
-			available[#available + 1] = key
-		end
-	end
-	if #available == 0 and unknown then
-		for _, key in ipairs(FIXTURE_ORDER) do
-			available[#available + 1] = key
-		end
-	end
-	if #available == 0 then
-		return nil
-	end
-	return available[math.random(#available)]
-end
-
 local function pickClient(workerId)
 	local workerCharacter = findCharacter(workerId)
 	local workerHousehold = nil
@@ -622,20 +600,61 @@ local function pickClient(workerId)
 	return nil
 end
 
-local function pickSlot(now)
-	local today = math.floor(now / 1440) * 1440
-	local choices = {}
-	for _, slot in ipairs(SLOTS) do
-		local start = today + slot.days * 1440 + slot.hour * 60
-		local lead = start - now
-		if lead >= CONFIG.minLeadMinutes and lead <= CONFIG.maxLeadMinutes then
-			choices[#choices + 1] = { slot = slot, start = start }
+local function bookedVisits()
+	local visits = {}
+	if Store.job ~= nil then
+		visits[#visits + 1] = Store.job
+	end
+	if Store.upcoming ~= nil then
+		visits[#visits + 1] = Store.upcoming
+	end
+	return visits
+end
+
+local function visitOverlaps(start, finish)
+	for _, visit in ipairs(bookedVisits()) do
+		if start < visit.finish and finish > visit.start then
+			return true
 		end
 	end
-	if #choices == 0 then
+	return false
+end
+
+-- Earliest start today that still has 30 minutes of notice and room for some repair.
+local function pickWork(now, siteId)
+	local today = math.floor(now / 1440) * 1440
+	local available = {}
+	local unknown = false
+	for _, key in ipairs(FIXTURE_ORDER) do
+		local present = siteHasRepair(siteId, FIXTURES[key].repair)
+		if present == nil then
+			unknown = true
+		elseif present then
+			available[#available + 1] = key
+		end
+	end
+	if #available == 0 and unknown then
+		available = FIXTURE_ORDER
+	end
+	if #available == 0 then
 		return nil
 	end
-	return choices[math.random(#choices)]
+	for _, slot in ipairs(SLOTS) do
+		local start = today + slot.hour * 60
+		if start - now >= CONFIG.minLeadMinutes then
+			local fitting = {}
+			for _, key in ipairs(available) do
+				local finish = start + FIXTURES[key].hours * 60
+				if not visitOverlaps(start, finish) then
+					fitting[#fitting + 1] = key
+				end
+			end
+			if #fitting > 0 then
+				return { slot = slot, start = start }, fitting[math.random(#fitting)]
+			end
+		end
+	end
+	return nil
 end
 
 local function quotePay(entityId, fixture)
@@ -741,7 +760,7 @@ end
 
 local function tryMakeOffer(record, now)
 	local tier = tierOf(record)
-	if tier.maxCalls <= 0 or not record.certified.plumbing or Store.offer ~= nil or Store.job ~= nil then
+	if tier.maxCalls <= 0 or not record.certified.plumbing or Store.offer ~= nil or Store.upcoming ~= nil then
 		return
 	end
 	if not businessOpen(now) then
@@ -757,11 +776,21 @@ local function tryMakeOffer(record, now)
 	if now < record.nextCallAt then
 		return
 	end
-	local slot = pickSlot(now)
-	local client = slot and pickClient(record.id)
-	local fixtureKey = client and pickFixture(client.siteId)
-	if slot == nil or client == nil or fixtureKey == nil then
+	local client = pickClient(record.id)
+	local slot, fixtureKey = nil, nil
+	if client ~= nil then
+		slot, fixtureKey = pickWork(now, client.siteId)
+	end
+	if client == nil then
 		record.nextCallAt = now + 30
+		return
+	end
+	if slot == nil or fixtureKey == nil then
+		local morning = (dayIndex(now) + 1) * 1440 + CONFIG.callsOpenMinute
+		if now % 1440 < CONFIG.callsOpenMinute then
+			morning = dayIndex(now) * 1440 + CONFIG.callsOpenMinute
+		end
+		record.nextCallAt = morning
 		return
 	end
 	local fixture = FIXTURES[fixtureKey]
@@ -798,7 +827,8 @@ local function endJob(message, pay)
 	if pay ~= nil and pay > 0 then
 		payHousehold(job.worker, pay)
 	end
-	Store.job = nil
+	Store.job = Store.upcoming
+	Store.upcoming = nil
 	local record = worker(job.worker)
 	scheduleAfterCall(record, nowMinutes())
 	notify(message, job.worker)
@@ -810,7 +840,7 @@ local function onOfferAccepted(entityId)
 		return
 	end
 	Store.offer = nil
-	Store.job = {
+	local booked = {
 		worker = offer.worker,
 		client = offer.client,
 		fixture = offer.fixture,
@@ -820,6 +850,11 @@ local function onOfferAccepted(entityId)
 		arrived = false,
 		fixtureId = nil,
 	}
+	if Store.job == nil then
+		Store.job = booked
+	else
+		Store.upcoming = booked
+	end
 	local fixture = FIXTURES[offer.fixture]
 	notify(string.format("Booked: %s repair at %s, %s. It is on your calendar. You have %d hours once you arrive.",
 		fixture.label, offer.client.siteName, clockText(offer.start, nowMinutes()), fixture.hours), entityId)

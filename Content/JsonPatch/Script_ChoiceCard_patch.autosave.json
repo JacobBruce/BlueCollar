@@ -163,8 +163,8 @@
 			"Method": "Append",
 			"Query": "Script_ChoiceCard",
 			"Value": {
-				"Id": "BC_Script_Accept_Sink_Today13",
-				"Comment": "Book a sink repair this afternoon at 1 PM",
+				"Id": "BC_Script_Accept_Sink_Hour08",
+				"Comment": "Book a sink repair at 8 AM",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -176,7 +176,7 @@
 								"S1": "BC_Event_PlumbingSink",
 								"S2": "DaysFromNow",
 								"F1": 0,
-								"F2": 13,
+								"F2": 8,
 								"Prob": 1
 							},
 							{
@@ -198,8 +198,113 @@
 			"Method": "Append",
 			"Query": "Script_ChoiceCard",
 			"Value": {
-				"Id": "BC_Script_Accept_Sink_Today16",
-				"Comment": "Book a sink repair this afternoon at 4 PM",
+				"Id": "BC_Script_Accept_Sink_Hour10",
+				"Comment": "Book a sink repair at 10 AM",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Target",
+								"Command": "CreateSiteEvent",
+								"S1": "BC_Event_PlumbingSink",
+								"S2": "DaysFromNow",
+								"F1": 0,
+								"F2": 10,
+								"Prob": 1
+							},
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_JobAccepted",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_ChoiceCard",
+			"Value": {
+				"Id": "BC_Script_Accept_Sink_Hour12",
+				"Comment": "Book a sink repair at noon",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Target",
+								"Command": "CreateSiteEvent",
+								"S1": "BC_Event_PlumbingSink",
+								"S2": "DaysFromNow",
+								"F1": 0,
+								"F2": 12,
+								"Prob": 1
+							},
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_JobAccepted",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_ChoiceCard",
+			"Value": {
+				"Id": "BC_Script_Accept_Sink_Hour14",
+				"Comment": "Book a sink repair at 2 PM",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Target",
+								"Command": "CreateSiteEvent",
+								"S1": "BC_Event_PlumbingSink",
+								"S2": "DaysFromNow",
+								"F1": 0,
+								"F2": 14,
+								"Prob": 1
+							},
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_JobAccepted",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_ChoiceCard",
+			"Value": {
+				"Id": "BC_Script_Accept_Sink_Hour16",
+				"Comment": "Book a sink repair at 4 PM",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -233,8 +338,8 @@
 			"Method": "Append",
 			"Query": "Script_ChoiceCard",
 			"Value": {
-				"Id": "BC_Script_Accept_Sink_Tomorrow09",
-				"Comment": "Book a sink repair tomorrow morning at 9 AM",
+				"Id": "BC_Script_Accept_Washstand_Hour08",
+				"Comment": "Book a washstand repair at 8 AM",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -243,10 +348,10 @@
 							{
 								"BaseObject": "Target",
 								"Command": "CreateSiteEvent",
-								"S1": "BC_Event_PlumbingSink",
+								"S1": "BC_Event_PlumbingWashstand",
 								"S2": "DaysFromNow",
-								"F1": 1,
-								"F2": 9,
+								"F1": 0,
+								"F2": 8,
 								"Prob": 1
 							},
 							{
@@ -268,8 +373,8 @@
 			"Method": "Append",
 			"Query": "Script_ChoiceCard",
 			"Value": {
-				"Id": "BC_Script_Accept_Sink_Tomorrow12",
-				"Comment": "Book a sink repair tomorrow at noon",
+				"Id": "BC_Script_Accept_Washstand_Hour10",
+				"Comment": "Book a washstand repair at 10 AM",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -278,9 +383,44 @@
 							{
 								"BaseObject": "Target",
 								"Command": "CreateSiteEvent",
-								"S1": "BC_Event_PlumbingSink",
+								"S1": "BC_Event_PlumbingWashstand",
 								"S2": "DaysFromNow",
-								"F1": 1,
+								"F1": 0,
+								"F2": 10,
+								"Prob": 1
+							},
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_JobAccepted",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_ChoiceCard",
+			"Value": {
+				"Id": "BC_Script_Accept_Washstand_Hour12",
+				"Comment": "Book a washstand repair at noon",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Target",
+								"Command": "CreateSiteEvent",
+								"S1": "BC_Event_PlumbingWashstand",
+								"S2": "DaysFromNow",
+								"F1": 0,
 								"F2": 12,
 								"Prob": 1
 							},
@@ -303,43 +443,8 @@
 			"Method": "Append",
 			"Query": "Script_ChoiceCard",
 			"Value": {
-				"Id": "BC_Script_Accept_Sink_Tomorrow15",
-				"Comment": "Book a sink repair tomorrow afternoon at 3 PM",
-				"Scripts": [
-					{
-						"IfType": "If",
-						"Conditions": [],
-						"Executes": [
-							{
-								"BaseObject": "Target",
-								"Command": "CreateSiteEvent",
-								"S1": "BC_Event_PlumbingSink",
-								"S2": "DaysFromNow",
-								"F1": 1,
-								"F2": 15,
-								"Prob": 1
-							},
-							{
-								"BaseObject": "Self",
-								"Command": "AddBuff",
-								"S1": "BC_Buff_JobAccepted",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0,
-								"Prob": 1
-							}
-						]
-					}
-				]
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Script_ChoiceCard",
-			"Value": {
-				"Id": "BC_Script_Accept_Washstand_Today13",
-				"Comment": "Book a washstand repair this afternoon at 1 PM",
+				"Id": "BC_Script_Accept_Washstand_Hour14",
+				"Comment": "Book a washstand repair at 2 PM",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -351,7 +456,7 @@
 								"S1": "BC_Event_PlumbingWashstand",
 								"S2": "DaysFromNow",
 								"F1": 0,
-								"F2": 13,
+								"F2": 14,
 								"Prob": 1
 							},
 							{
@@ -373,8 +478,8 @@
 			"Method": "Append",
 			"Query": "Script_ChoiceCard",
 			"Value": {
-				"Id": "BC_Script_Accept_Washstand_Today16",
-				"Comment": "Book a washstand repair this afternoon at 4 PM",
+				"Id": "BC_Script_Accept_Washstand_Hour16",
+				"Comment": "Book a washstand repair at 4 PM",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -408,8 +513,8 @@
 			"Method": "Append",
 			"Query": "Script_ChoiceCard",
 			"Value": {
-				"Id": "BC_Script_Accept_Washstand_Tomorrow09",
-				"Comment": "Book a washstand repair tomorrow morning at 9 AM",
+				"Id": "BC_Script_Accept_Toilet_Hour08",
+				"Comment": "Book a toilet repair at 8 AM",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -418,10 +523,10 @@
 							{
 								"BaseObject": "Target",
 								"Command": "CreateSiteEvent",
-								"S1": "BC_Event_PlumbingWashstand",
+								"S1": "BC_Event_PlumbingToilet",
 								"S2": "DaysFromNow",
-								"F1": 1,
-								"F2": 9,
+								"F1": 0,
+								"F2": 8,
 								"Prob": 1
 							},
 							{
@@ -443,8 +548,8 @@
 			"Method": "Append",
 			"Query": "Script_ChoiceCard",
 			"Value": {
-				"Id": "BC_Script_Accept_Washstand_Tomorrow12",
-				"Comment": "Book a washstand repair tomorrow at noon",
+				"Id": "BC_Script_Accept_Toilet_Hour10",
+				"Comment": "Book a toilet repair at 10 AM",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -453,9 +558,44 @@
 							{
 								"BaseObject": "Target",
 								"Command": "CreateSiteEvent",
-								"S1": "BC_Event_PlumbingWashstand",
+								"S1": "BC_Event_PlumbingToilet",
 								"S2": "DaysFromNow",
-								"F1": 1,
+								"F1": 0,
+								"F2": 10,
+								"Prob": 1
+							},
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_JobAccepted",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_ChoiceCard",
+			"Value": {
+				"Id": "BC_Script_Accept_Toilet_Hour12",
+				"Comment": "Book a toilet repair at noon",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Target",
+								"Command": "CreateSiteEvent",
+								"S1": "BC_Event_PlumbingToilet",
+								"S2": "DaysFromNow",
+								"F1": 0,
 								"F2": 12,
 								"Prob": 1
 							},
@@ -478,43 +618,8 @@
 			"Method": "Append",
 			"Query": "Script_ChoiceCard",
 			"Value": {
-				"Id": "BC_Script_Accept_Washstand_Tomorrow15",
-				"Comment": "Book a washstand repair tomorrow afternoon at 3 PM",
-				"Scripts": [
-					{
-						"IfType": "If",
-						"Conditions": [],
-						"Executes": [
-							{
-								"BaseObject": "Target",
-								"Command": "CreateSiteEvent",
-								"S1": "BC_Event_PlumbingWashstand",
-								"S2": "DaysFromNow",
-								"F1": 1,
-								"F2": 15,
-								"Prob": 1
-							},
-							{
-								"BaseObject": "Self",
-								"Command": "AddBuff",
-								"S1": "BC_Buff_JobAccepted",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0,
-								"Prob": 1
-							}
-						]
-					}
-				]
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Script_ChoiceCard",
-			"Value": {
-				"Id": "BC_Script_Accept_Toilet_Today13",
-				"Comment": "Book a toilet repair this afternoon at 1 PM",
+				"Id": "BC_Script_Accept_Toilet_Hour14",
+				"Comment": "Book a toilet repair at 2 PM",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -526,7 +631,7 @@
 								"S1": "BC_Event_PlumbingToilet",
 								"S2": "DaysFromNow",
 								"F1": 0,
-								"F2": 13,
+								"F2": 14,
 								"Prob": 1
 							},
 							{
@@ -548,8 +653,8 @@
 			"Method": "Append",
 			"Query": "Script_ChoiceCard",
 			"Value": {
-				"Id": "BC_Script_Accept_Toilet_Today16",
-				"Comment": "Book a toilet repair this afternoon at 4 PM",
+				"Id": "BC_Script_Accept_Toilet_Hour16",
+				"Comment": "Book a toilet repair at 4 PM",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -562,111 +667,6 @@
 								"S2": "DaysFromNow",
 								"F1": 0,
 								"F2": 16,
-								"Prob": 1
-							},
-							{
-								"BaseObject": "Self",
-								"Command": "AddBuff",
-								"S1": "BC_Buff_JobAccepted",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0,
-								"Prob": 1
-							}
-						]
-					}
-				]
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Script_ChoiceCard",
-			"Value": {
-				"Id": "BC_Script_Accept_Toilet_Tomorrow09",
-				"Comment": "Book a toilet repair tomorrow morning at 9 AM",
-				"Scripts": [
-					{
-						"IfType": "If",
-						"Conditions": [],
-						"Executes": [
-							{
-								"BaseObject": "Target",
-								"Command": "CreateSiteEvent",
-								"S1": "BC_Event_PlumbingToilet",
-								"S2": "DaysFromNow",
-								"F1": 1,
-								"F2": 9,
-								"Prob": 1
-							},
-							{
-								"BaseObject": "Self",
-								"Command": "AddBuff",
-								"S1": "BC_Buff_JobAccepted",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0,
-								"Prob": 1
-							}
-						]
-					}
-				]
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Script_ChoiceCard",
-			"Value": {
-				"Id": "BC_Script_Accept_Toilet_Tomorrow12",
-				"Comment": "Book a toilet repair tomorrow at noon",
-				"Scripts": [
-					{
-						"IfType": "If",
-						"Conditions": [],
-						"Executes": [
-							{
-								"BaseObject": "Target",
-								"Command": "CreateSiteEvent",
-								"S1": "BC_Event_PlumbingToilet",
-								"S2": "DaysFromNow",
-								"F1": 1,
-								"F2": 12,
-								"Prob": 1
-							},
-							{
-								"BaseObject": "Self",
-								"Command": "AddBuff",
-								"S1": "BC_Buff_JobAccepted",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0,
-								"Prob": 1
-							}
-						]
-					}
-				]
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Script_ChoiceCard",
-			"Value": {
-				"Id": "BC_Script_Accept_Toilet_Tomorrow15",
-				"Comment": "Book a toilet repair tomorrow afternoon at 3 PM",
-				"Scripts": [
-					{
-						"IfType": "If",
-						"Conditions": [],
-						"Executes": [
-							{
-								"BaseObject": "Target",
-								"Command": "CreateSiteEvent",
-								"S1": "BC_Event_PlumbingToilet",
-								"S2": "DaysFromNow",
-								"F1": 1,
-								"F2": 15,
 								"Prob": 1
 							},
 							{
