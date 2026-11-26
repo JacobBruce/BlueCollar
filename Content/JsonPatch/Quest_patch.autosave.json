@@ -1,0 +1,253 @@
+{
+	"Struct": "Quest",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "Quest",
+			"Value": {
+				"Id": "BC_Quest_PlumbingSink",
+				"Comment": "Blue Collar freelance objective",
+				"IsLazyComplete": false,
+				"bIsSequentialMission": true,
+				"QuestCategoryId": "Freelance_Delivery",
+				"RandomSelectMin": 0,
+				"RandomSelectMax": 0,
+				"QuestList": [
+					{
+						"StartTime": 0,
+						"EndTime": 150,
+						"ExpireTime": 150,
+						"QuestTask": [
+							{
+								"MissionDtId": "BC_Mission_PlumbingSink_Go",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "None"
+							},
+							{
+								"MissionDtId": "BC_Mission_PlumbingSink_Fix",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "None"
+							}
+						],
+						"Conditions": []
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Quest",
+			"Value": {
+				"Id": "BC_Quest_PlumbingWashstand",
+				"Comment": "Blue Collar freelance objective",
+				"IsLazyComplete": false,
+				"bIsSequentialMission": true,
+				"QuestCategoryId": "Freelance_Delivery",
+				"RandomSelectMin": 0,
+				"RandomSelectMax": 0,
+				"QuestList": [
+					{
+						"StartTime": 0,
+						"EndTime": 120,
+						"ExpireTime": 120,
+						"QuestTask": [
+							{
+								"MissionDtId": "BC_Mission_PlumbingWashstand_Go",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "None"
+							},
+							{
+								"MissionDtId": "BC_Mission_PlumbingWashstand_Fix",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "None"
+							}
+						],
+						"Conditions": []
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Quest",
+			"Value": {
+				"Id": "BC_Quest_PlumbingToilet",
+				"Comment": "Blue Collar freelance objective",
+				"IsLazyComplete": false,
+				"bIsSequentialMission": true,
+				"QuestCategoryId": "Freelance_Delivery",
+				"RandomSelectMin": 0,
+				"RandomSelectMax": 0,
+				"QuestList": [
+					{
+						"StartTime": 0,
+						"EndTime": 180,
+						"ExpireTime": 180,
+						"QuestTask": [
+							{
+								"MissionDtId": "BC_Mission_PlumbingToilet_Go",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "None"
+							},
+							{
+								"MissionDtId": "BC_Mission_PlumbingToilet_Fix",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "None"
+							}
+						],
+						"Conditions": []
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Quest",
+			"Value": {
+				"Id": "BC_Quest_CleanerHome",
+				"Comment": "Blue Collar freelance objective",
+				"IsLazyComplete": false,
+				"bIsSequentialMission": true,
+				"QuestCategoryId": "Freelance_Delivery",
+				"RandomSelectMin": 0,
+				"RandomSelectMax": 0,
+				"QuestList": [
+					{
+						"StartTime": 0,
+						"EndTime": 300,
+						"ExpireTime": 300,
+						"QuestTask": [
+							{
+								"MissionDtId": "BC_Mission_CleanerHome_Go",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "None"
+							}
+						],
+						"Conditions": []
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Quest",
+			"Value": {
+				"Id": "BC_Quest_ElectricalTelevision",
+				"Comment": "Blue Collar freelance objective",
+				"IsLazyComplete": false,
+				"bIsSequentialMission": true,
+				"QuestCategoryId": "Freelance_Delivery",
+				"RandomSelectMin": 0,
+				"RandomSelectMax": 0,
+				"QuestList": [
+					{
+						"StartTime": 0,
+						"EndTime": 150,
+						"ExpireTime": 150,
+						"QuestTask": [
+							{
+								"MissionDtId": "BC_Mission_ElectricalTelevision_Go",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "None"
+							},
+							{
+								"MissionDtId": "BC_Mission_ElectricalTelevision_Fix",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "None"
+							}
+						],
+						"Conditions": []
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Quest",
+			"Value": {
+				"Id": "BC_Quest_ElectricalMicrowave",
+				"Comment": "Blue Collar freelance objective",
+				"IsLazyComplete": false,
+				"bIsSequentialMission": true,
+				"QuestCategoryId": "Freelance_Delivery",
+				"RandomSelectMin": 0,
+				"RandomSelectMax": 0,
+				"QuestList": [
+					{
+						"StartTime": 0,
+						"EndTime": 120,
+						"ExpireTime": 120,
+						"QuestTask": [
+							{
+								"MissionDtId": "BC_Mission_ElectricalMicrowave_Go",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "None"
+							},
+							{
+								"MissionDtId": "BC_Mission_ElectricalMicrowave_Fix",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "None"
+							}
+						],
+						"Conditions": []
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Quest",
+			"Value": {
+				"Id": "BC_Quest_ElectricalFridge",
+				"Comment": "Blue Collar freelance objective",
+				"IsLazyComplete": false,
+				"bIsSequentialMission": true,
+				"QuestCategoryId": "Freelance_Delivery",
+				"RandomSelectMin": 0,
+				"RandomSelectMax": 0,
+				"QuestList": [
+					{
+						"StartTime": 0,
+						"EndTime": 180,
+						"ExpireTime": 180,
+						"QuestTask": [
+							{
+								"MissionDtId": "BC_Mission_ElectricalFridge_Go",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "None"
+							},
+							{
+								"MissionDtId": "BC_Mission_ElectricalFridge_Fix",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "None"
+							}
+						],
+						"Conditions": []
+					}
+				]
+			},
+			"Enabled": true
+		}
+	]
+}

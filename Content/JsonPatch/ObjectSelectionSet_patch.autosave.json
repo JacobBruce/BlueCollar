@@ -6,121 +6,49 @@
 		{
 			"Method": "Append",
 			"Query": "ObjectSelectionSet[Id=Computer01].SelectionSets[StateGroupId=Normal].InteractionBagList",
-			"Value": "BC_Computer_StudyPlumbing",
+			"Value": "BC_Computer_ApplyPlumbing",
 			"Enabled": true
 		},
 		{
 			"Method": "Append",
 			"Query": "ObjectSelectionSet[Id=Computer01].SelectionSets[StateGroupId=Normal].InteractionBagList",
-			"Value": "BC_Computer_ObtainPlumbing",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "ObjectSelectionSet[Id=Computer01].SelectionSets[StateGroupId=Normal].InteractionBagList",
-			"Value": "BC_Computer_StudyElectrical",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "ObjectSelectionSet[Id=Computer01].SelectionSets[StateGroupId=Normal].InteractionBagList",
-			"Value": "BC_Computer_ObtainElectrical",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "ObjectSelectionSet[Id=Computer01].SelectionSets[StateGroupId=Normal].InteractionBagList",
-			"Value": "BC_Computer_SetMarketing",
+			"Value": "BC_Computer_ApplyElectrical",
 			"Enabled": true
 		},
 		{
 			"Method": "Append",
 			"Query": "ObjectSelectionSet[Id=Computer01].SelectionSets[StateGroupId=OnOff].InteractionBagList",
-			"Value": "BC_Computer_StudyPlumbing",
+			"Value": "BC_Computer_ApplyPlumbing",
 			"Enabled": true
 		},
 		{
 			"Method": "Append",
 			"Query": "ObjectSelectionSet[Id=Computer01].SelectionSets[StateGroupId=OnOff].InteractionBagList",
-			"Value": "BC_Computer_ObtainPlumbing",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "ObjectSelectionSet[Id=Computer01].SelectionSets[StateGroupId=OnOff].InteractionBagList",
-			"Value": "BC_Computer_StudyElectrical",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "ObjectSelectionSet[Id=Computer01].SelectionSets[StateGroupId=OnOff].InteractionBagList",
-			"Value": "BC_Computer_ObtainElectrical",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "ObjectSelectionSet[Id=Computer01].SelectionSets[StateGroupId=OnOff].InteractionBagList",
-			"Value": "BC_Computer_SetMarketing",
+			"Value": "BC_Computer_ApplyElectrical",
 			"Enabled": true
 		},
 		{
 			"Method": "Append",
 			"Query": "ObjectSelectionSet[Id=Laptop01].SelectionSets[StateGroupId=Normal].InteractionBagList",
-			"Value": "BC_Laptop_StudyPlumbing",
+			"Value": "BC_Laptop_ApplyPlumbing",
 			"Enabled": true
 		},
 		{
 			"Method": "Append",
 			"Query": "ObjectSelectionSet[Id=Laptop01].SelectionSets[StateGroupId=Normal].InteractionBagList",
-			"Value": "BC_Laptop_ObtainPlumbing",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "ObjectSelectionSet[Id=Laptop01].SelectionSets[StateGroupId=Normal].InteractionBagList",
-			"Value": "BC_Laptop_StudyElectrical",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "ObjectSelectionSet[Id=Laptop01].SelectionSets[StateGroupId=Normal].InteractionBagList",
-			"Value": "BC_Laptop_ObtainElectrical",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "ObjectSelectionSet[Id=Laptop01].SelectionSets[StateGroupId=Normal].InteractionBagList",
-			"Value": "BC_Laptop_SetMarketing",
+			"Value": "BC_Laptop_ApplyElectrical",
 			"Enabled": true
 		},
 		{
 			"Method": "Append",
 			"Query": "ObjectSelectionSet[Id=Laptop01].SelectionSets[StateGroupId=OnOff].InteractionBagList",
-			"Value": "BC_Laptop_StudyPlumbing",
+			"Value": "BC_Laptop_ApplyPlumbing",
 			"Enabled": true
 		},
 		{
 			"Method": "Append",
 			"Query": "ObjectSelectionSet[Id=Laptop01].SelectionSets[StateGroupId=OnOff].InteractionBagList",
-			"Value": "BC_Laptop_ObtainPlumbing",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "ObjectSelectionSet[Id=Laptop01].SelectionSets[StateGroupId=OnOff].InteractionBagList",
-			"Value": "BC_Laptop_StudyElectrical",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "ObjectSelectionSet[Id=Laptop01].SelectionSets[StateGroupId=OnOff].InteractionBagList",
-			"Value": "BC_Laptop_ObtainElectrical",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "ObjectSelectionSet[Id=Laptop01].SelectionSets[StateGroupId=OnOff].InteractionBagList",
-			"Value": "BC_Laptop_SetMarketing",
+			"Value": "BC_Laptop_ApplyElectrical",
 			"Enabled": true
 		}
 	]

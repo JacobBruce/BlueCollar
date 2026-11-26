@@ -1,0 +1,267 @@
+{
+	"Struct": "Mission",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "Mission",
+			"Value": {
+				"Id": "BC_Mission_PlumbingSink_Go",
+				"Comment": "Blue Collar freelance objective",
+				"Conditions": [
+					{
+						"ConditionType": "EnterFreelanceOrderTargetSite",
+						"GoalCount": 1,
+						"ConditionId1": "None",
+						"ConditionId2": "None",
+						"ConditionInt": 0,
+						"DescTextId": "mod_Mission_BC_GoToClient_DescTextId"
+					}
+				],
+				"IsTargetEntityMission": false
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Mission",
+			"Value": {
+				"Id": "BC_Mission_PlumbingSink_Fix",
+				"Comment": "Blue Collar freelance objective",
+				"Conditions": [
+					{
+						"ConditionType": "InteractionBagCount",
+						"GoalCount": 1,
+						"ConditionId1": "Object_SinkBowl01_Repair",
+						"ConditionId2": "None",
+						"ConditionInt": 0,
+						"DescTextId": "mod_Mission_BC_PlumbingSink_DescTextId"
+					}
+				],
+				"IsTargetEntityMission": false
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Mission",
+			"Value": {
+				"Id": "BC_Mission_PlumbingWashstand_Go",
+				"Comment": "Blue Collar freelance objective",
+				"Conditions": [
+					{
+						"ConditionType": "EnterFreelanceOrderTargetSite",
+						"GoalCount": 1,
+						"ConditionId1": "None",
+						"ConditionId2": "None",
+						"ConditionInt": 0,
+						"DescTextId": "mod_Mission_BC_GoToClient_DescTextId"
+					}
+				],
+				"IsTargetEntityMission": false
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Mission",
+			"Value": {
+				"Id": "BC_Mission_PlumbingWashstand_Fix",
+				"Comment": "Blue Collar freelance objective",
+				"Conditions": [
+					{
+						"ConditionType": "InteractionBagCount",
+						"GoalCount": 1,
+						"ConditionId1": "Object_Washstand01_Repair",
+						"ConditionId2": "None",
+						"ConditionInt": 0,
+						"DescTextId": "mod_Mission_BC_PlumbingWashstand_DescTextId"
+					}
+				],
+				"IsTargetEntityMission": false
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Mission",
+			"Value": {
+				"Id": "BC_Mission_PlumbingToilet_Go",
+				"Comment": "Blue Collar freelance objective",
+				"Conditions": [
+					{
+						"ConditionType": "EnterFreelanceOrderTargetSite",
+						"GoalCount": 1,
+						"ConditionId1": "None",
+						"ConditionId2": "None",
+						"ConditionInt": 0,
+						"DescTextId": "mod_Mission_BC_GoToClient_DescTextId"
+					}
+				],
+				"IsTargetEntityMission": false
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Mission",
+			"Value": {
+				"Id": "BC_Mission_PlumbingToilet_Fix",
+				"Comment": "Blue Collar freelance objective",
+				"Conditions": [
+					{
+						"ConditionType": "InteractionBagCount",
+						"GoalCount": 1,
+						"ConditionId1": "Object_Toilet01_Repair",
+						"ConditionId2": "None",
+						"ConditionInt": 0,
+						"DescTextId": "mod_Mission_BC_PlumbingToilet_DescTextId"
+					}
+				],
+				"IsTargetEntityMission": false
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Mission",
+			"Value": {
+				"Id": "BC_Mission_CleanerHome_Go",
+				"Comment": "Blue Collar freelance objective",
+				"Conditions": [
+					{
+						"ConditionType": "EnterFreelanceOrderTargetSite",
+						"GoalCount": 1,
+						"ConditionId1": "None",
+						"ConditionId2": "None",
+						"ConditionInt": 0,
+						"DescTextId": "mod_Mission_BC_CleanerHome_DescTextId"
+					}
+				],
+				"IsTargetEntityMission": false
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Mission",
+			"Value": {
+				"Id": "BC_Mission_ElectricalTelevision_Go",
+				"Comment": "Blue Collar freelance objective",
+				"Conditions": [
+					{
+						"ConditionType": "EnterFreelanceOrderTargetSite",
+						"GoalCount": 1,
+						"ConditionId1": "None",
+						"ConditionId2": "None",
+						"ConditionInt": 0,
+						"DescTextId": "mod_Mission_BC_GoToClient_DescTextId"
+					}
+				],
+				"IsTargetEntityMission": false
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Mission",
+			"Value": {
+				"Id": "BC_Mission_ElectricalTelevision_Fix",
+				"Comment": "Blue Collar freelance objective",
+				"Conditions": [
+					{
+						"ConditionType": "InteractionBagCount",
+						"GoalCount": 1,
+						"ConditionId1": "TV01_Repair",
+						"ConditionId2": "None",
+						"ConditionInt": 0,
+						"DescTextId": "mod_Mission_BC_ElectricalTelevision_DescTextId"
+					}
+				],
+				"IsTargetEntityMission": false
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Mission",
+			"Value": {
+				"Id": "BC_Mission_ElectricalMicrowave_Go",
+				"Comment": "Blue Collar freelance objective",
+				"Conditions": [
+					{
+						"ConditionType": "EnterFreelanceOrderTargetSite",
+						"GoalCount": 1,
+						"ConditionId1": "None",
+						"ConditionId2": "None",
+						"ConditionInt": 0,
+						"DescTextId": "mod_Mission_BC_GoToClient_DescTextId"
+					}
+				],
+				"IsTargetEntityMission": false
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Mission",
+			"Value": {
+				"Id": "BC_Mission_ElectricalMicrowave_Fix",
+				"Comment": "Blue Collar freelance objective",
+				"Conditions": [
+					{
+						"ConditionType": "InteractionBagCount",
+						"GoalCount": 1,
+						"ConditionId1": "Object_Repair_Electric",
+						"ConditionId2": "None",
+						"ConditionInt": 0,
+						"DescTextId": "mod_Mission_BC_ElectricalMicrowave_DescTextId"
+					}
+				],
+				"IsTargetEntityMission": false
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Mission",
+			"Value": {
+				"Id": "BC_Mission_ElectricalFridge_Go",
+				"Comment": "Blue Collar freelance objective",
+				"Conditions": [
+					{
+						"ConditionType": "EnterFreelanceOrderTargetSite",
+						"GoalCount": 1,
+						"ConditionId1": "None",
+						"ConditionId2": "None",
+						"ConditionInt": 0,
+						"DescTextId": "mod_Mission_BC_GoToClient_DescTextId"
+					}
+				],
+				"IsTargetEntityMission": false
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Mission",
+			"Value": {
+				"Id": "BC_Mission_ElectricalFridge_Fix",
+				"Comment": "Blue Collar freelance objective",
+				"Conditions": [
+					{
+						"ConditionType": "InteractionBagCount",
+						"GoalCount": 1,
+						"ConditionId1": "Object_Fridge_Repair",
+						"ConditionId2": "None",
+						"ConditionInt": 0,
+						"DescTextId": "mod_Mission_BC_ElectricalFridge_DescTextId"
+					}
+				],
+				"IsTargetEntityMission": false
+			},
+			"Enabled": true
+		}
+	]
+}

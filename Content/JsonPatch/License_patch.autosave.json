@@ -1,0 +1,49 @@
+{
+	"Struct": "License",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "License",
+			"Value": {
+				"Id": "BC_License_Plumbing",
+				"Comment": "Blue Collar freelance license",
+				"LicenseNameTextId": "mod_License_BC_Plumbing_LicenseNameTextId",
+				"DescriptionTextId": "mod_License_BC_Plumbing_DescriptionTextId",
+				"IconId": "BC_Tex_PlumbingLicense",
+				"AcquireConditions": [
+					{
+						"Method": "Skill",
+						"S1": "Housework",
+						"F1": 3
+					}
+				],
+				"AcquireGuideTextId": "mod_License_BC_Plumbing_AcquireGuideTextId",
+				"GradeUpScripts": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "License",
+			"Value": {
+				"Id": "BC_License_Electrical",
+				"Comment": "Blue Collar freelance license",
+				"LicenseNameTextId": "mod_License_BC_Electrical_LicenseNameTextId",
+				"DescriptionTextId": "mod_License_BC_Electrical_DescriptionTextId",
+				"IconId": "BC_Tex_ElectricalLicense",
+				"AcquireConditions": [
+					{
+						"Method": "Skill",
+						"S1": "Housework",
+						"F1": 3
+					}
+				],
+				"AcquireGuideTextId": "mod_License_BC_Electrical_AcquireGuideTextId",
+				"GradeUpScripts": []
+			},
+			"Enabled": true
+		}
+	]
+}

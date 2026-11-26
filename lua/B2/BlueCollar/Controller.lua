@@ -413,12 +413,35 @@ local function chargeHousehold(entityId, amount)
 	end
 	local currency = householdCurrency(entityId)
 	if currency == nil then
+		print("[BlueCollar] No household currency")
 		return false
 	end
 	local ok, paid = pcall(function()
-		return currency:TrySubtractCurrency(amount)
+		return currency:AddCurrency(-amount, inzoi.EB1TransactionReason.ExpenseDefault)
 	end)
-	return ok and paid ~= false
+	if ok and paid ~= false then
+		return true
+	end
+	print("[BlueCollar] AddCurrency charge failed: " .. tostring(paid))
+	local mapOk, map = pcall(function()
+		return currency:GetCurrencyMap()
+	end)
+	if not mapOk or type(map) ~= "table" then
+		return false
+	end
+	for id, value in pairs(map) do
+		print(string.format("[BlueCollar] Currency %s = %s", tostring(id), tostring(value)))
+		if type(value) == "number" and value >= amount then
+			local setOk, setResult = pcall(function()
+				return currency:SetCurrency(tostring(id), value - amount, inzoi.EB1TransactionReason.ExpenseDefault)
+			end)
+			if setOk and setResult ~= false then
+				return true
+			end
+			print("[BlueCollar] SetCurrency failed: " .. tostring(setResult))
+		end
+	end
+	return false
 end
 
 ---------------------------------------------------------------------------
@@ -459,6 +482,9 @@ local function syncFlags(record)
 	setBuff(id, FLAG.plumbingCertified, record.certified.plumbing)
 	setBuff(id, FLAG.electricalReady, electricalReady)
 	setBuff(id, FLAG.electricalCertified, record.certified.electrical)
+	setBuff(id, "BC_Buff_MarketingHeavy", record.marketing == "heavy")
+	setBuff(id, "BC_Buff_MarketingModerate", record.marketing == "moderate")
+	setBuff(id, "BC_Buff_MarketingMinimal", record.marketing == "minimal")
 end
 
 local function syncAllFlags()
@@ -722,6 +748,7 @@ local function onMarketingChosen(entityId, tier)
 	if tier ~= "none" and not (record.certified.plumbing or record.certified.electrical) then
 		return
 	end
+	local previous = record.marketing
 	record.marketing = tier
 	if tier == "none" then
 		record.nextCallAt = nil
@@ -729,8 +756,10 @@ local function onMarketingChosen(entityId, tier)
 	else
 		local now = nowMinutes() or 0
 		if businessOpen(now) and not ensurePaid(record, now) then
-			record.marketing = "none"
-			record.nextCallAt = nil
+			record.marketing = previous
+			if previous == "none" then
+				record.nextCallAt = nil
+			end
 			notify("The household cannot afford that marketing budget.", entityId)
 		else
 			if record.nextCallAt == nil then
@@ -1042,8 +1071,10 @@ local function onBuffAdded(payload)
 		if Store.job ~= nil and Store.job.worker == entityId then
 			checkJob(math.max(nowMinutes() or 0, Store.job.finish + 1))
 		end
-	elseif MARKETING[buffId] ~= nil then
+	elseif buffId == "BC_Buff_MarketingOff" then
 		setBuff(entityId, buffId, false)
+		onMarketingChosen(entityId, "none")
+	elseif MARKETING[buffId] ~= nil and worker(entityId).marketing ~= MARKETING[buffId] then
 		onMarketingChosen(entityId, MARKETING[buffId])
 	end
 end

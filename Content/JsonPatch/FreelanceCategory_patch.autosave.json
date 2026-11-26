@@ -1,0 +1,64 @@
+{
+	"Struct": "FreelanceCategory",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "FreelanceCategory",
+			"Value": {
+				"Id": "BC_BlueCollar",
+				"Comment": "Blue Collar freelance tab",
+				"NameTextId": "mod_FreelanceCategory_BC_BlueCollar_NameTextId",
+				"IconId": "None",
+				"SuccessActivityFeedId": "None",
+				"FailActivityFeedId": "None",
+				"CancelActivityFeedId": "None",
+				"DifficultyRules": [
+					{
+						"Difficulty": "Easy",
+						"RewardRule": {
+							"BaseCurrencyMin": 150,
+							"BaseCurrencyMax": 260
+						},
+						"TrustRule": {
+							"SuccessTrust": 3,
+							"FailureTrust": -5
+						},
+						"PenaltyPriceMultiplier": 1
+					},
+					{
+						"Difficulty": "Normal",
+						"RewardRule": {
+							"BaseCurrencyMin": 320,
+							"BaseCurrencyMax": 420
+						},
+						"TrustRule": {
+							"SuccessTrust": 3,
+							"FailureTrust": -5
+						},
+						"PenaltyPriceMultiplier": 1
+					},
+					{
+						"Difficulty": "Hard",
+						"RewardRule": {
+							"BaseCurrencyMin": 420,
+							"BaseCurrencyMax": 560
+						},
+						"TrustRule": {
+							"SuccessTrust": 3,
+							"FailureTrust": -5
+						},
+						"PenaltyPriceMultiplier": 1
+					}
+				],
+				"PerformanceData": {
+					"FastCompletionTiers": [],
+					"CancellationTrustPenalty": -5,
+					"QualityScoreDatas": []
+				}
+			},
+			"Enabled": true
+		}
+	]
+}

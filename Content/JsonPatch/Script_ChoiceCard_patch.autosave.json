@@ -33,8 +33,8 @@
 			"Method": "Append",
 			"Query": "Script_ChoiceCard",
 			"Value": {
-				"Id": "BC_Script_OpenMarketing",
-				"Comment": "Open the marketing budget card",
+				"Id": "BC_Script_GrantPlumbingLicense",
+				"Comment": "Grant the plumbing freelance license",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -42,8 +42,8 @@
 						"Executes": [
 							{
 								"BaseObject": "Self",
-								"Command": "OpenChoiceCardPopup",
-								"S1": "BC_Group_Marketing",
+								"Command": "AcquireFreelanceLicense",
+								"S1": "BC_License_Plumbing",
 								"S2": "None",
 								"F1": 0,
 								"F2": 0,
@@ -59,8 +59,8 @@
 			"Method": "Append",
 			"Query": "Script_ChoiceCard",
 			"Value": {
-				"Id": "BC_Script_MarketingHeavy",
-				"Comment": "Set marketing to Heavy",
+				"Id": "BC_Script_GrantElectricalLicense",
+				"Comment": "Grant the electrical freelance license",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -68,8 +68,8 @@
 						"Executes": [
 							{
 								"BaseObject": "Self",
-								"Command": "AddBuff",
-								"S1": "BC_Buff_MarketingHeavy",
+								"Command": "AcquireFreelanceLicense",
+								"S1": "BC_License_Electrical",
 								"S2": "None",
 								"F1": 0,
 								"F2": 0,
@@ -85,8 +85,8 @@
 			"Method": "Append",
 			"Query": "Script_ChoiceCard",
 			"Value": {
-				"Id": "BC_Script_MarketingModerate",
-				"Comment": "Set marketing to Moderate",
+				"Id": "BC_Script_GrantClientDoor",
+				"Comment": "Let the worker knock and enter the client's home",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -94,62 +94,10 @@
 						"Executes": [
 							{
 								"BaseObject": "Self",
-								"Command": "AddBuff",
-								"S1": "BC_Buff_MarketingModerate",
+								"Command": "SetKnockDoorVisitSitePrivilege",
+								"S1": "None",
 								"S2": "None",
-								"F1": 0,
-								"F2": 0,
-								"Prob": 1
-							}
-						]
-					}
-				]
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Script_ChoiceCard",
-			"Value": {
-				"Id": "BC_Script_MarketingMinimal",
-				"Comment": "Set marketing to Minimal",
-				"Scripts": [
-					{
-						"IfType": "If",
-						"Conditions": [],
-						"Executes": [
-							{
-								"BaseObject": "Self",
-								"Command": "AddBuff",
-								"S1": "BC_Buff_MarketingMinimal",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0,
-								"Prob": 1
-							}
-						]
-					}
-				]
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Script_ChoiceCard",
-			"Value": {
-				"Id": "BC_Script_MarketingNone",
-				"Comment": "Set marketing to None",
-				"Scripts": [
-					{
-						"IfType": "If",
-						"Conditions": [],
-						"Executes": [
-							{
-								"BaseObject": "Self",
-								"Command": "AddBuff",
-								"S1": "BC_Buff_MarketingOff",
-								"S2": "None",
-								"F1": 0,
+								"F1": 1,
 								"F2": 0,
 								"Prob": 1
 							}

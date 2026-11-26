@@ -1,0 +1,13 @@
+{
+	"Struct": "InteractionBag",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "InteractionBag[Id=DeathByElectricShock].InteractionEnableConditionIds",
+			"Value": "BC_C_ElectricalShockRisk",
+			"Enabled": true
+		}
+	]
+}

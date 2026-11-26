@@ -7,17 +7,17 @@
 			"Method": "Append",
 			"Query": "Condition_Interaction",
 			"Value": {
-				"Id": "BC_C_NotPlumbingCertified",
-				"Comment": "Not yet a certified plumbing worker",
+				"Id": "BC_C_NoPlumbingLicense",
+				"Comment": "Does not have the plumbing license",
 				"AndConditionsList": [
 					{
 						"Conditions": [
 							{
 								"BaseObject": "Self",
-								"Command": "Buff",
+								"Command": "HasFreelanceLicense",
 								"CompareType": "NotEqual",
 								"UseHand": "Default",
-								"S1": "BC_Buff_PlumbingCertified",
+								"S1": "BC_License_Plumbing",
 								"S2": "None",
 								"F1": 0,
 								"F2": 0
@@ -33,27 +33,17 @@
 			"Method": "Append",
 			"Query": "Condition_Interaction",
 			"Value": {
-				"Id": "BC_C_PlumbingExamReady",
-				"Comment": "Studied enough to sit the plumbing exam",
+				"Id": "BC_C_CanPlumbingLicense",
+				"Comment": "Meets the plumbing license requirements",
 				"AndConditionsList": [
 					{
 						"Conditions": [
 							{
 								"BaseObject": "Self",
-								"Command": "Buff",
+								"Command": "CanAcquireFreelanceLicense",
 								"CompareType": "Equal",
 								"UseHand": "Default",
-								"S1": "BC_Buff_PlumbingExamReady",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0
-							},
-							{
-								"BaseObject": "Self",
-								"Command": "Buff",
-								"CompareType": "NotEqual",
-								"UseHand": "Default",
-								"S1": "BC_Buff_PlumbingCertified",
+								"S1": "BC_License_Plumbing",
 								"S2": "None",
 								"F1": 0,
 								"F2": 0
@@ -69,17 +59,17 @@
 			"Method": "Append",
 			"Query": "Condition_Interaction",
 			"Value": {
-				"Id": "BC_C_NotElectricalCertified",
-				"Comment": "Not yet a certified electrical worker",
+				"Id": "BC_C_NoElectricalLicense",
+				"Comment": "Does not have the electrical license",
 				"AndConditionsList": [
 					{
 						"Conditions": [
 							{
 								"BaseObject": "Self",
-								"Command": "Buff",
+								"Command": "HasFreelanceLicense",
 								"CompareType": "NotEqual",
 								"UseHand": "Default",
-								"S1": "BC_Buff_ElectricalCertified",
+								"S1": "BC_License_Electrical",
 								"S2": "None",
 								"F1": 0,
 								"F2": 0
@@ -95,27 +85,17 @@
 			"Method": "Append",
 			"Query": "Condition_Interaction",
 			"Value": {
-				"Id": "BC_C_ElectricalExamReady",
-				"Comment": "Studied enough to sit the electrical exam",
+				"Id": "BC_C_CanElectricalLicense",
+				"Comment": "Meets the electrical license requirements",
 				"AndConditionsList": [
 					{
 						"Conditions": [
 							{
 								"BaseObject": "Self",
-								"Command": "Buff",
+								"Command": "CanAcquireFreelanceLicense",
 								"CompareType": "Equal",
 								"UseHand": "Default",
-								"S1": "BC_Buff_ElectricalExamReady",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0
-							},
-							{
-								"BaseObject": "Self",
-								"Command": "Buff",
-								"CompareType": "NotEqual",
-								"UseHand": "Default",
-								"S1": "BC_Buff_ElectricalCertified",
+								"S1": "BC_License_Electrical",
 								"S2": "None",
 								"F1": 0,
 								"F2": 0
@@ -131,39 +111,25 @@
 			"Method": "Append",
 			"Query": "Condition_Interaction",
 			"Value": {
-				"Id": "BC_C_Certified",
-				"Comment": "Certified in at least one Blue Collar trade",
-				"AndConditionsList": [],
-				"OrConditionsList": [
+				"Id": "BC_C_ElectricalShockRisk",
+				"Comment": "No electrical license, so a shock can be fatal",
+				"AndConditionsList": [
 					{
 						"Conditions": [
 							{
 								"BaseObject": "Self",
-								"Command": "Buff",
-								"CompareType": "Equal",
+								"Command": "HasFreelanceLicense",
+								"CompareType": "NotEqual",
 								"UseHand": "Default",
-								"S1": "BC_Buff_PlumbingCertified",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0
-							}
-						]
-					},
-					{
-						"Conditions": [
-							{
-								"BaseObject": "Self",
-								"Command": "Buff",
-								"CompareType": "Equal",
-								"UseHand": "Default",
-								"S1": "BC_Buff_ElectricalCertified",
+								"S1": "BC_License_Electrical",
 								"S2": "None",
 								"F1": 0,
 								"F2": 0
 							}
 						]
 					}
-				]
+				],
+				"OrConditionsList": []
 			},
 			"Enabled": true
 		}

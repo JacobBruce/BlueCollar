@@ -1,0 +1,27 @@
+{
+	"Struct": "B1Texture2D",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "B1Texture2D",
+			"Value": {
+				"Id": "BC_Tex_PlumbingLicense",
+				"Comment": "Plumbing license icon",
+				"Texture2D": "/Script/Engine.Texture2D'/BlueCollar_D3DAAAC8/UI/T_BC_License_Plumbing.T_BC_License_Plumbing'"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "B1Texture2D",
+			"Value": {
+				"Id": "BC_Tex_ElectricalLicense",
+				"Comment": "Electrical license icon",
+				"Texture2D": "/Script/Engine.Texture2D'/BlueCollar_D3DAAAC8/UI/T_BC_License_Electrical.T_BC_License_Electrical'"
+			},
+			"Enabled": true
+		}
+	]
+}

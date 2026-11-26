@@ -1,0 +1,224 @@
+{
+	"Struct": "FreelanceOrderTemplate",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderTemplate",
+			"Value": {
+				"Id": "BC_Order_PlumbingSink",
+				"Comment": "Blue Collar freelance listing",
+				"CategoryId": "BC_BlueCollar",
+				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_PlumbingSink_OrderTitleTextId",
+				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_PlumbingSink_OrderDescriptionTextId",
+				"Difficulty": "Normal",
+				"Condition": {
+					"RequiredLicenseId": "BC_License_Plumbing",
+					"MinimumGrade": "Beginner",
+					"StartHour": 8,
+					"EndHour": 17
+				},
+				"OrderQuestIds": [
+					"BC_OrderQuest_PlumbingSink"
+				],
+				"AvailableCityIds": [],
+				"DecisionFlowId": "None",
+				"StartScriptIds": [
+					"BC_Script_GrantClientDoor"
+				],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
+				"TimeLimitMinutes": 150
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderTemplate",
+			"Value": {
+				"Id": "BC_Order_PlumbingWashstand",
+				"Comment": "Blue Collar freelance listing",
+				"CategoryId": "BC_BlueCollar",
+				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_PlumbingWashstand_OrderTitleTextId",
+				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_PlumbingWashstand_OrderDescriptionTextId",
+				"Difficulty": "Easy",
+				"Condition": {
+					"RequiredLicenseId": "BC_License_Plumbing",
+					"MinimumGrade": "Beginner",
+					"StartHour": 8,
+					"EndHour": 17
+				},
+				"OrderQuestIds": [
+					"BC_OrderQuest_PlumbingWashstand"
+				],
+				"AvailableCityIds": [],
+				"DecisionFlowId": "None",
+				"StartScriptIds": [
+					"BC_Script_GrantClientDoor"
+				],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
+				"TimeLimitMinutes": 120
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderTemplate",
+			"Value": {
+				"Id": "BC_Order_PlumbingToilet",
+				"Comment": "Blue Collar freelance listing",
+				"CategoryId": "BC_BlueCollar",
+				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_PlumbingToilet_OrderTitleTextId",
+				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_PlumbingToilet_OrderDescriptionTextId",
+				"Difficulty": "Hard",
+				"Condition": {
+					"RequiredLicenseId": "BC_License_Plumbing",
+					"MinimumGrade": "Beginner",
+					"StartHour": 8,
+					"EndHour": 17
+				},
+				"OrderQuestIds": [
+					"BC_OrderQuest_PlumbingToilet"
+				],
+				"AvailableCityIds": [],
+				"DecisionFlowId": "None",
+				"StartScriptIds": [
+					"BC_Script_GrantClientDoor"
+				],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
+				"TimeLimitMinutes": 180
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderTemplate",
+			"Value": {
+				"Id": "BC_Order_CleanerHome",
+				"Comment": "Blue Collar freelance listing",
+				"CategoryId": "BC_BlueCollar",
+				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_CleanerHome_OrderTitleTextId",
+				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_CleanerHome_OrderDescriptionTextId",
+				"Difficulty": "Easy",
+				"Condition": {
+					"RequiredLicenseId": "None",
+					"MinimumGrade": "None",
+					"StartHour": 8,
+					"EndHour": 17
+				},
+				"OrderQuestIds": [
+					"BC_OrderQuest_CleanerHome"
+				],
+				"AvailableCityIds": [],
+				"DecisionFlowId": "None",
+				"StartScriptIds": [
+					"BC_Script_GrantClientDoor"
+				],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
+				"TimeLimitMinutes": 300
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderTemplate",
+			"Value": {
+				"Id": "BC_Order_ElectricalTelevision",
+				"Comment": "Blue Collar freelance listing",
+				"CategoryId": "BC_BlueCollar",
+				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_ElectricalTelevision_OrderTitleTextId",
+				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_ElectricalTelevision_OrderDescriptionTextId",
+				"Difficulty": "Normal",
+				"Condition": {
+					"RequiredLicenseId": "BC_License_Electrical",
+					"MinimumGrade": "Beginner",
+					"StartHour": 8,
+					"EndHour": 17
+				},
+				"OrderQuestIds": [
+					"BC_OrderQuest_ElectricalTelevision"
+				],
+				"AvailableCityIds": [],
+				"DecisionFlowId": "None",
+				"StartScriptIds": [
+					"BC_Script_GrantClientDoor"
+				],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
+				"TimeLimitMinutes": 150
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderTemplate",
+			"Value": {
+				"Id": "BC_Order_ElectricalMicrowave",
+				"Comment": "Blue Collar freelance listing",
+				"CategoryId": "BC_BlueCollar",
+				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_ElectricalMicrowave_OrderTitleTextId",
+				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_ElectricalMicrowave_OrderDescriptionTextId",
+				"Difficulty": "Normal",
+				"Condition": {
+					"RequiredLicenseId": "BC_License_Electrical",
+					"MinimumGrade": "Beginner",
+					"StartHour": 8,
+					"EndHour": 17
+				},
+				"OrderQuestIds": [
+					"BC_OrderQuest_ElectricalMicrowave"
+				],
+				"AvailableCityIds": [],
+				"DecisionFlowId": "None",
+				"StartScriptIds": [
+					"BC_Script_GrantClientDoor"
+				],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
+				"TimeLimitMinutes": 120
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderTemplate",
+			"Value": {
+				"Id": "BC_Order_ElectricalFridge",
+				"Comment": "Blue Collar freelance listing",
+				"CategoryId": "BC_BlueCollar",
+				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_ElectricalFridge_OrderTitleTextId",
+				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_ElectricalFridge_OrderDescriptionTextId",
+				"Difficulty": "Hard",
+				"Condition": {
+					"RequiredLicenseId": "BC_License_Electrical",
+					"MinimumGrade": "Beginner",
+					"StartHour": 8,
+					"EndHour": 17
+				},
+				"OrderQuestIds": [
+					"BC_OrderQuest_ElectricalFridge"
+				],
+				"AvailableCityIds": [],
+				"DecisionFlowId": "None",
+				"StartScriptIds": [
+					"BC_Script_GrantClientDoor"
+				],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
+				"TimeLimitMinutes": 180
+			},
+			"Enabled": true
+		}
+	]
+}
