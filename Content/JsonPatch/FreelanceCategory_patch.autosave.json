@@ -22,8 +22,8 @@
 							"BaseCurrencyMax": 260
 						},
 						"TrustRule": {
-							"SuccessTrust": 1,
-							"FailureTrust": -1
+							"SuccessTrust": 5,
+							"FailureTrust": -10
 						},
 						"PenaltyPriceMultiplier": 1
 					},
@@ -34,8 +34,8 @@
 							"BaseCurrencyMax": 420
 						},
 						"TrustRule": {
-							"SuccessTrust": 1,
-							"FailureTrust": -1
+							"SuccessTrust": 5,
+							"FailureTrust": -10
 						},
 						"PenaltyPriceMultiplier": 1
 					},
@@ -46,8 +46,8 @@
 							"BaseCurrencyMax": 560
 						},
 						"TrustRule": {
-							"SuccessTrust": 1,
-							"FailureTrust": -1
+							"SuccessTrust": 5,
+							"FailureTrust": -10
 						},
 						"PenaltyPriceMultiplier": 1
 					}

@@ -137,67 +137,17 @@
 			"Method": "Append",
 			"Query": "Condition_Interaction",
 			"Value": {
-				"Id": "BC_C_CleanHome",
-				"Comment": "At a home, with or without a vacuum",
-				"AndConditionsList": [],
-				"OrConditionsList": [
-					{
-						"Conditions": [
-							{
-								"BaseObject": "Self",
-								"Command": "EnteredSiteType",
-								"CompareType": "Equal",
-								"UseHand": "Default",
-								"S1": "Residence",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0
-							}
-						]
-					},
-					{
-						"Conditions": [
-							{
-								"BaseObject": "Self",
-								"Command": "IsHome",
-								"CompareType": "Equal",
-								"UseHand": "Default",
-								"S1": "None",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0
-							}
-						]
-					}
-				]
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Condition_Interaction",
-			"Value": {
-				"Id": "BC_C_OtherResidence",
-				"Comment": "Someone else's home",
+				"Id": "BC_C_AtClientHome",
+				"Comment": "Inside the client's home during a Blue Collar job",
 				"AndConditionsList": [
 					{
 						"Conditions": [
 							{
 								"BaseObject": "Self",
-								"Command": "EnteredSiteType",
+								"Command": "Buff",
 								"CompareType": "Equal",
 								"UseHand": "Default",
-								"S1": "Residence",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0
-							},
-							{
-								"BaseObject": "Self",
-								"Command": "IsHome",
-								"CompareType": "NotEqual",
-								"UseHand": "Default",
-								"S1": "None",
+								"S1": "BC_Buff_AtClientHome",
 								"S2": "None",
 								"F1": 0,
 								"F2": 0

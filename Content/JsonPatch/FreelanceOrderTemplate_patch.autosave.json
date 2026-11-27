@@ -24,9 +24,7 @@
 				],
 				"AvailableCityIds": [],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [
-					"BC_Script_GrantClientDoor"
-				],
+				"StartScriptIds": [],
 				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
@@ -55,9 +53,7 @@
 				],
 				"AvailableCityIds": [],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [
-					"BC_Script_GrantClientDoor"
-				],
+				"StartScriptIds": [],
 				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
@@ -86,9 +82,7 @@
 				],
 				"AvailableCityIds": [],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [
-					"BC_Script_GrantClientDoor"
-				],
+				"StartScriptIds": [],
 				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
@@ -117,9 +111,7 @@
 				],
 				"AvailableCityIds": [],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [
-					"BC_Script_GrantClientDoor"
-				],
+				"StartScriptIds": [],
 				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
@@ -148,9 +140,7 @@
 				],
 				"AvailableCityIds": [],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [
-					"BC_Script_GrantClientDoor"
-				],
+				"StartScriptIds": [],
 				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
@@ -179,9 +169,7 @@
 				],
 				"AvailableCityIds": [],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [
-					"BC_Script_GrantClientDoor"
-				],
+				"StartScriptIds": [],
 				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
@@ -210,9 +198,7 @@
 				],
 				"AvailableCityIds": [],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [
-					"BC_Script_GrantClientDoor"
-				],
+				"StartScriptIds": [],
 				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
@@ -241,9 +227,7 @@
 				],
 				"AvailableCityIds": [],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [
-					"BC_Script_GrantClientDoor"
-				],
+				"StartScriptIds": [],
 				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
@@ -272,9 +256,7 @@
 				],
 				"AvailableCityIds": [],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [
-					"BC_Script_GrantClientDoor"
-				],
+				"StartScriptIds": [],
 				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],

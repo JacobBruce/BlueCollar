@@ -13,13 +13,13 @@
 					{
 						"ConditionType": "EnterFreelanceOrderTargetSite",
 						"GoalCount": 1,
-						"ConditionId1": "None",
+						"ConditionId1": "Client",
 						"ConditionId2": "None",
 						"ConditionInt": 0,
 						"DescTextId": "mod_Mission_BC_GoToClient_DescTextId"
 					}
 				],
-				"IsTargetEntityMission": false
+				"IsTargetEntityMission": true
 			},
 			"Enabled": true
 		},
@@ -53,13 +53,13 @@
 					{
 						"ConditionType": "EnterFreelanceOrderTargetSite",
 						"GoalCount": 1,
-						"ConditionId1": "None",
+						"ConditionId1": "Client",
 						"ConditionId2": "None",
 						"ConditionInt": 0,
 						"DescTextId": "mod_Mission_BC_GoToClient_DescTextId"
 					}
 				],
-				"IsTargetEntityMission": false
+				"IsTargetEntityMission": true
 			},
 			"Enabled": true
 		},
@@ -93,13 +93,13 @@
 					{
 						"ConditionType": "EnterFreelanceOrderTargetSite",
 						"GoalCount": 1,
-						"ConditionId1": "None",
+						"ConditionId1": "Client",
 						"ConditionId2": "None",
 						"ConditionInt": 0,
 						"DescTextId": "mod_Mission_BC_GoToClient_DescTextId"
 					}
 				],
-				"IsTargetEntityMission": false
+				"IsTargetEntityMission": true
 			},
 			"Enabled": true
 		},
@@ -133,13 +133,13 @@
 					{
 						"ConditionType": "EnterFreelanceOrderTargetSite",
 						"GoalCount": 1,
-						"ConditionId1": "None",
+						"ConditionId1": "Client",
 						"ConditionId2": "None",
 						"ConditionInt": 0,
 						"DescTextId": "mod_Mission_BC_GoToClient_DescTextId"
 					}
 				],
-				"IsTargetEntityMission": false
+				"IsTargetEntityMission": true
 			},
 			"Enabled": true
 		},
@@ -173,13 +173,13 @@
 					{
 						"ConditionType": "EnterFreelanceOrderTargetSite",
 						"GoalCount": 1,
-						"ConditionId1": "None",
+						"ConditionId1": "Client",
 						"ConditionId2": "None",
 						"ConditionInt": 0,
 						"DescTextId": "mod_Mission_BC_GoToClient_DescTextId"
 					}
 				],
-				"IsTargetEntityMission": false
+				"IsTargetEntityMission": true
 			},
 			"Enabled": true
 		},
@@ -233,13 +233,13 @@
 					{
 						"ConditionType": "EnterFreelanceOrderTargetSite",
 						"GoalCount": 1,
-						"ConditionId1": "None",
+						"ConditionId1": "Client",
 						"ConditionId2": "None",
 						"ConditionInt": 0,
 						"DescTextId": "mod_Mission_BC_GoToClient_DescTextId"
 					}
 				],
-				"IsTargetEntityMission": false
+				"IsTargetEntityMission": true
 			},
 			"Enabled": true
 		},
@@ -293,13 +293,13 @@
 					{
 						"ConditionType": "EnterFreelanceOrderTargetSite",
 						"GoalCount": 1,
-						"ConditionId1": "None",
+						"ConditionId1": "Client",
 						"ConditionId2": "None",
 						"ConditionInt": 0,
 						"DescTextId": "mod_Mission_BC_GoToClient_DescTextId"
 					}
 				],
-				"IsTargetEntityMission": false
+				"IsTargetEntityMission": true
 			},
 			"Enabled": true
 		},
@@ -333,13 +333,13 @@
 					{
 						"ConditionType": "EnterFreelanceOrderTargetSite",
 						"GoalCount": 1,
-						"ConditionId1": "None",
+						"ConditionId1": "Client",
 						"ConditionId2": "None",
 						"ConditionInt": 0,
 						"DescTextId": "mod_Mission_BC_GoToClient_DescTextId"
 					}
 				],
-				"IsTargetEntityMission": false
+				"IsTargetEntityMission": true
 			},
 			"Enabled": true
 		},
@@ -373,13 +373,13 @@
 					{
 						"ConditionType": "EnterFreelanceOrderTargetSite",
 						"GoalCount": 1,
-						"ConditionId1": "None",
+						"ConditionId1": "Client",
 						"ConditionId2": "None",
 						"ConditionInt": 0,
 						"DescTextId": "mod_Mission_BC_GoToClient_DescTextId"
 					}
 				],
-				"IsTargetEntityMission": false
+				"IsTargetEntityMission": true
 			},
 			"Enabled": true
 		},

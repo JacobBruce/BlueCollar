@@ -24,7 +24,7 @@
 								"MissionDtId": "BC_Mission_PlumbingSink_Go",
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
-								"TargetFilterId": "None"
+								"TargetFilterId": "FreelanceOrderClient"
 							},
 							{
 								"MissionDtId": "BC_Mission_PlumbingSink_Step1",
@@ -60,7 +60,7 @@
 								"MissionDtId": "BC_Mission_PlumbingWashstand_Go",
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
-								"TargetFilterId": "None"
+								"TargetFilterId": "FreelanceOrderClient"
 							},
 							{
 								"MissionDtId": "BC_Mission_PlumbingWashstand_Step1",
@@ -96,7 +96,7 @@
 								"MissionDtId": "BC_Mission_PlumbingToilet_Go",
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
-								"TargetFilterId": "None"
+								"TargetFilterId": "FreelanceOrderClient"
 							},
 							{
 								"MissionDtId": "BC_Mission_PlumbingToilet_Step1",
@@ -132,7 +132,7 @@
 								"MissionDtId": "BC_Mission_CleanerQuick_Go",
 								"SuccessScriptId": "BC_Script_SpawnJobVacuum",
 								"FailScriptId": "None",
-								"TargetFilterId": "None"
+								"TargetFilterId": "FreelanceOrderClient"
 							},
 							{
 								"MissionDtId": "BC_Mission_CleanerQuick_Step1",
@@ -168,7 +168,7 @@
 								"MissionDtId": "BC_Mission_CleanerStandard_Go",
 								"SuccessScriptId": "BC_Script_SpawnJobVacuum",
 								"FailScriptId": "None",
-								"TargetFilterId": "None"
+								"TargetFilterId": "FreelanceOrderClient"
 							},
 							{
 								"MissionDtId": "BC_Mission_CleanerStandard_Step1",
@@ -210,7 +210,7 @@
 								"MissionDtId": "BC_Mission_CleanerDeep_Go",
 								"SuccessScriptId": "BC_Script_SpawnJobVacuum",
 								"FailScriptId": "None",
-								"TargetFilterId": "None"
+								"TargetFilterId": "FreelanceOrderClient"
 							},
 							{
 								"MissionDtId": "BC_Mission_CleanerDeep_Step1",
@@ -252,7 +252,7 @@
 								"MissionDtId": "BC_Mission_ElectricalTelevision_Go",
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
-								"TargetFilterId": "None"
+								"TargetFilterId": "FreelanceOrderClient"
 							},
 							{
 								"MissionDtId": "BC_Mission_ElectricalTelevision_Step1",
@@ -288,7 +288,7 @@
 								"MissionDtId": "BC_Mission_ElectricalMicrowave_Go",
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
-								"TargetFilterId": "None"
+								"TargetFilterId": "FreelanceOrderClient"
 							},
 							{
 								"MissionDtId": "BC_Mission_ElectricalMicrowave_Step1",
@@ -324,7 +324,7 @@
 								"MissionDtId": "BC_Mission_ElectricalFridge_Go",
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
-								"TargetFilterId": "None"
+								"TargetFilterId": "FreelanceOrderClient"
 							},
 							{
 								"MissionDtId": "BC_Mission_ElectricalFridge_Step1",

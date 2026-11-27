@@ -84,10 +84,10 @@
 				"StrongEmotionFilters": [],
 				"EnqueueConditionIds": [],
 				"InteractionVisibleConditionIds": [
-					"BC_C_CleanHome"
+					"BC_C_AtClientHome"
 				],
 				"InteractionEnableConditionIds": [
-					"BC_C_CleanHome"
+					"BC_C_AtClientHome"
 				],
 				"AutonomyTimeRanges": [],
 				"AgingConditionFlags": 504,
@@ -216,10 +216,10 @@
 				"StrongEmotionFilters": [],
 				"EnqueueConditionIds": [],
 				"InteractionVisibleConditionIds": [
-					"BC_C_OtherResidence"
+					"BC_C_AtClientHome"
 				],
 				"InteractionEnableConditionIds": [
-					"BC_C_OtherResidence"
+					"BC_C_AtClientHome"
 				],
 				"AutonomyTimeRanges": [],
 				"AgingConditionFlags": 504,
@@ -318,10 +318,10 @@
 				"StrongEmotionFilters": [],
 				"EnqueueConditionIds": [],
 				"InteractionVisibleConditionIds": [
-					"BC_C_OtherResidence"
+					"BC_C_AtClientHome"
 				],
 				"InteractionEnableConditionIds": [
-					"BC_C_OtherResidence"
+					"BC_C_AtClientHome"
 				],
 				"AutonomyTimeRanges": [],
 				"AgingConditionFlags": 504,
@@ -420,10 +420,10 @@
 				"StrongEmotionFilters": [],
 				"EnqueueConditionIds": [],
 				"InteractionVisibleConditionIds": [
-					"BC_C_OtherResidence"
+					"BC_C_AtClientHome"
 				],
 				"InteractionEnableConditionIds": [
-					"BC_C_OtherResidence"
+					"BC_C_AtClientHome"
 				],
 				"AutonomyTimeRanges": [],
 				"AgingConditionFlags": 504,

@@ -129,32 +129,6 @@
 			"Method": "Append",
 			"Query": "Script_ChoiceCard",
 			"Value": {
-				"Id": "BC_Script_GrantClientDoor",
-				"Comment": "Let the worker knock and enter the client's home",
-				"Scripts": [
-					{
-						"IfType": "If",
-						"Conditions": [],
-						"Executes": [
-							{
-								"BaseObject": "Self",
-								"Command": "SetKnockDoorVisitSitePrivilege",
-								"S1": "None",
-								"S2": "None",
-								"F1": 1,
-								"F2": 0,
-								"Prob": 1
-							}
-						]
-					}
-				]
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Script_ChoiceCard",
-			"Value": {
 				"Id": "BC_Script_SpawnJobVacuum",
 				"Comment": "Place a vacuum when the cleaner reaches the house",
 				"Scripts": [
