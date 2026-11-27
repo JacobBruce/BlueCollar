@@ -5,8 +5,6 @@ local M = {}
 
 local trackedSite = nil
 local preparedOrders = {}
-local listingScanElapsed = 2
-local listingScanFailed = false
 local clientSite
 
 local function cli(command)
@@ -104,73 +102,6 @@ local function component(object, name, index)
 	return nil
 end
 
-local function hasHome(character)
-	if character == nil then
-		return false
-	end
-	local ok, home = pcall(function()
-		return character:GetHomeSiteEntityId(false)
-	end)
-	return ok and idValue(home) ~= nil and idValue(home) ~= 0
-end
-
-local function hideHomelessListings()
-	local freelance = manager("FB2FreelanceManager")
-	if freelance == nil or freelance.OrderSummaryMap == nil then
-		return
-	end
-	local removeIds = {}
-	local scanned = pcall(function()
-		for summaryId, summary in pairs(freelance.OrderSummaryMap) do
-			local template = ""
-			local client = nil
-			if summary ~= nil then
-				template = tostring(summary.TemplateId or "")
-				client = summary.ClientInfo
-			end
-			if template:sub(1, 9) == "BC_Order_" and client ~= nil then
-				local character = findCharacter(client.EntityId)
-				if character ~= nil and not hasHome(character) then
-					removeIds[#removeIds + 1] = summaryId
-				end
-			end
-		end
-	end)
-	if not scanned then
-		if not listingScanFailed then
-			print("[BlueCollar] Could not read freelance listings")
-			listingScanFailed = true
-		end
-		return
-	end
-	if #removeIds == 0 then
-		return
-	end
-	for _, summaryId in ipairs(removeIds) do
-		freelance.OrderSummaryMap[summaryId] = nil
-	end
-	local reverse = freelance.SummaryEntityToSummaryIdMap
-	if reverse ~= nil then
-		pcall(function()
-			local drop = {}
-			for entityId, summaryId in pairs(reverse) do
-				for _, removedId in ipairs(removeIds) do
-					if summaryId == removedId then
-						drop[#drop + 1] = entityId
-					end
-				end
-			end
-			for _, entityId in ipairs(drop) do
-				reverse[entityId] = nil
-			end
-		end)
-	end
-	pcall(function()
-		freelance:SendOrderSummaryList()
-	end)
-	print("[BlueCollar] Hid " .. tostring(#removeIds) .. " listing(s) with no client home")
-end
-
 local function prepareCleanHouse(order, character)
 	local template = tostring(order.TemplateId or "")
 	if template:sub(1, 16) ~= "BC_Order_Cleaner" then
@@ -250,6 +181,10 @@ function clientSite(order)
 	if client == nil then
 		return nil
 	end
+	-- The job picks a home and places the client there. That site is the destination.
+	if idValue(client.SpawnSiteEntityId) ~= nil and idValue(client.SpawnSiteEntityId) ~= 0 then
+		return client.SpawnSiteEntityId
+	end
 	local character = findCharacter(client.EntityId)
 	if character ~= nil then
 		local ok, home = pcall(function()
@@ -259,10 +194,7 @@ function clientSite(order)
 			return home
 		end
 	end
-	if idValue(client.SpawnSiteEntityId) ~= nil and idValue(client.SpawnSiteEntityId) ~= 0 then
-		return client.SpawnSiteEntityId
-	end
-	return client.EntityId
+	return nil
 end
 
 local function markClientHome(order)
@@ -270,6 +202,22 @@ local function markClientHome(order)
 	if site == nil then
 		clearMark()
 		return
+	end
+	-- Delivery switches the building's map icon into a mission marker. Ask for the same on this house.
+	local freelance = manager("FB2FreelanceManager")
+	if freelance ~= nil and freelance.FreelanceMissionSiteEntityIds ~= nil then
+		pcall(function()
+			local marks = freelance.FreelanceMissionSiteEntityIds
+			local found = false
+			for _, marked in pairs(marks) do
+				if sameId(marked, site) then
+					found = true
+				end
+			end
+			if not found then
+				marks[#marks + 1] = site
+			end
+		end)
 	end
 	if sameId(site, trackedSite) then
 		return
@@ -316,11 +264,6 @@ end
 ---@param owner FB2TimeManager
 ---@param dt number
 function M.on_tick(self, owner, dt)
-	listingScanElapsed = listingScanElapsed + (dt or 0)
-	if listingScanElapsed >= 2 then
-		listingScanElapsed = 0
-		pcall(hideHomelessListings)
-	end
 	local ok, problem = pcall(function()
 		local order = activeBlueCollarOrder()
 		if order == nil then

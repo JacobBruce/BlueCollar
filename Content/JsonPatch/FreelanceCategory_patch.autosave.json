@@ -11,9 +11,9 @@
 				"Comment": "Blue Collar freelance tab",
 				"NameTextId": "mod_FreelanceCategory_BC_BlueCollar_NameTextId",
 				"IconId": "None",
-				"SuccessActivityFeedId": "None",
-				"FailActivityFeedId": "None",
-				"CancelActivityFeedId": "None",
+				"SuccessActivityFeedId": "BC_Feed_Success",
+				"FailActivityFeedId": "BC_Feed_Fail",
+				"CancelActivityFeedId": "BC_Feed_Cancel",
 				"DifficultyRules": [
 					{
 						"Difficulty": "Easy",
@@ -22,8 +22,8 @@
 							"BaseCurrencyMax": 260
 						},
 						"TrustRule": {
-							"SuccessTrust": 3,
-							"FailureTrust": -5
+							"SuccessTrust": 1,
+							"FailureTrust": -1
 						},
 						"PenaltyPriceMultiplier": 1
 					},
@@ -34,8 +34,8 @@
 							"BaseCurrencyMax": 420
 						},
 						"TrustRule": {
-							"SuccessTrust": 3,
-							"FailureTrust": -5
+							"SuccessTrust": 1,
+							"FailureTrust": -1
 						},
 						"PenaltyPriceMultiplier": 1
 					},
@@ -46,8 +46,8 @@
 							"BaseCurrencyMax": 560
 						},
 						"TrustRule": {
-							"SuccessTrust": 3,
-							"FailureTrust": -5
+							"SuccessTrust": 1,
+							"FailureTrust": -1
 						},
 						"PenaltyPriceMultiplier": 1
 					}

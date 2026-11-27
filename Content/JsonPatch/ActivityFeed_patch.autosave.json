@@ -1,0 +1,126 @@
+{
+	"Struct": "ActivityFeed",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "ActivityFeed",
+			"Value": {
+				"Id": "BC_Buff_ApplyLicense_Plumbing",
+				"Comment": "Blue Collar status update",
+				"Trigger": "Buff",
+				"Category": "Category_Personal",
+				"Type": "IconAndReceiver",
+				"IconId": "Buff_Icon_Uneasy",
+				"TitleTextId": "mod_Buff_BC_Buff_ApplyLicense_Plumbing_DisplayTextId",
+				"DescriptionTextId": "mod_Buff_BC_Buff_ApplyLicense_Plumbing_ReasonTextId",
+				"SpeechBubbleTextId": "",
+				"ButtonId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ActivityFeed",
+			"Value": {
+				"Id": "BC_Buff_GetLicense_Plumbing",
+				"Comment": "Blue Collar status update",
+				"Trigger": "Buff",
+				"Category": "Category_Personal",
+				"Type": "IconAndReceiver",
+				"IconId": "Buff_Icon_Convinced",
+				"TitleTextId": "mod_Buff_BC_Buff_GetLicense_Plumbing_DisplayTextId",
+				"DescriptionTextId": "mod_Buff_BC_Buff_GetLicense_Plumbing_ReasonTextId",
+				"SpeechBubbleTextId": "",
+				"ButtonId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ActivityFeed",
+			"Value": {
+				"Id": "BC_Buff_ApplyLicense_Electrical",
+				"Comment": "Blue Collar status update",
+				"Trigger": "Buff",
+				"Category": "Category_Personal",
+				"Type": "IconAndReceiver",
+				"IconId": "Buff_Icon_Uneasy",
+				"TitleTextId": "mod_Buff_BC_Buff_ApplyLicense_Electrical_DisplayTextId",
+				"DescriptionTextId": "mod_Buff_BC_Buff_ApplyLicense_Electrical_ReasonTextId",
+				"SpeechBubbleTextId": "",
+				"ButtonId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ActivityFeed",
+			"Value": {
+				"Id": "BC_Buff_GetLicense_Electrical",
+				"Comment": "Blue Collar status update",
+				"Trigger": "Buff",
+				"Category": "Category_Personal",
+				"Type": "IconAndReceiver",
+				"IconId": "Buff_Icon_Convinced",
+				"TitleTextId": "mod_Buff_BC_Buff_GetLicense_Electrical_DisplayTextId",
+				"DescriptionTextId": "mod_Buff_BC_Buff_GetLicense_Electrical_ReasonTextId",
+				"SpeechBubbleTextId": "",
+				"ButtonId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ActivityFeed",
+			"Value": {
+				"Id": "BC_Feed_Success",
+				"Comment": "Blue Collar status update",
+				"Trigger": "Custom",
+				"Category": "Category_Personal",
+				"Type": "Icon",
+				"IconId": "Mobile_Icon_Freelance_UIT",
+				"TitleTextId": "mod_ActivityFeed_BC_Success_TitleTextId",
+				"DescriptionTextId": "mod_ActivityFeed_BC_Success_DescriptionTextId",
+				"SpeechBubbleTextId": "",
+				"ButtonId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ActivityFeed",
+			"Value": {
+				"Id": "BC_Feed_Fail",
+				"Comment": "Blue Collar status update",
+				"Trigger": "Custom",
+				"Category": "Category_Personal",
+				"Type": "Icon",
+				"IconId": "Mobile_Icon_Freelance_UIT",
+				"TitleTextId": "mod_ActivityFeed_BC_Fail_TitleTextId",
+				"DescriptionTextId": "mod_ActivityFeed_BC_Fail_DescriptionTextId",
+				"SpeechBubbleTextId": "",
+				"ButtonId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ActivityFeed",
+			"Value": {
+				"Id": "BC_Feed_Cancel",
+				"Comment": "Blue Collar status update",
+				"Trigger": "Custom",
+				"Category": "Category_Personal",
+				"Type": "Icon",
+				"IconId": "Mobile_Icon_Freelance_UIT",
+				"TitleTextId": "mod_ActivityFeed_BC_Cancel_TitleTextId",
+				"DescriptionTextId": "mod_ActivityFeed_BC_Cancel_DescriptionTextId",
+				"SpeechBubbleTextId": "",
+				"ButtonId": "None"
+			},
+			"Enabled": true
+		}
+	]
+}

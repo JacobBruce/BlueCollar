@@ -15,7 +15,7 @@
 							"ClientInfo": {
 								"ClientType": "NPC",
 								"S1": "None",
-								"S2": "None"
+								"S2": "TPO_Site_Home"
 							},
 							"RequestTargets": [
 								{
@@ -47,7 +47,7 @@
 							"ClientInfo": {
 								"ClientType": "NPC",
 								"S1": "None",
-								"S2": "None"
+								"S2": "TPO_Site_Home"
 							},
 							"RequestTargets": [
 								{
@@ -79,7 +79,7 @@
 							"ClientInfo": {
 								"ClientType": "NPC",
 								"S1": "None",
-								"S2": "None"
+								"S2": "TPO_Site_Home"
 							},
 							"RequestTargets": [
 								{
@@ -111,7 +111,7 @@
 							"ClientInfo": {
 								"ClientType": "NPC",
 								"S1": "None",
-								"S2": "None"
+								"S2": "TPO_Site_Home"
 							},
 							"RequestTargets": [
 								{
@@ -143,7 +143,7 @@
 							"ClientInfo": {
 								"ClientType": "NPC",
 								"S1": "None",
-								"S2": "None"
+								"S2": "TPO_Site_Home"
 							},
 							"RequestTargets": [
 								{
@@ -175,7 +175,7 @@
 							"ClientInfo": {
 								"ClientType": "NPC",
 								"S1": "None",
-								"S2": "None"
+								"S2": "TPO_Site_Home"
 							},
 							"RequestTargets": [
 								{
@@ -207,7 +207,7 @@
 							"ClientInfo": {
 								"ClientType": "NPC",
 								"S1": "None",
-								"S2": "None"
+								"S2": "TPO_Site_Home"
 							},
 							"RequestTargets": [
 								{
@@ -239,7 +239,7 @@
 							"ClientInfo": {
 								"ClientType": "NPC",
 								"S1": "None",
-								"S2": "None"
+								"S2": "TPO_Site_Home"
 							},
 							"RequestTargets": [
 								{
@@ -271,7 +271,7 @@
 							"ClientInfo": {
 								"ClientType": "NPC",
 								"S1": "None",
-								"S2": "None"
+								"S2": "TPO_Site_Home"
 							},
 							"RequestTargets": [
 								{

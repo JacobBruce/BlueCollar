@@ -8,7 +8,7 @@
 			"Query": "Script_ChoiceCard",
 			"Value": {
 				"Id": "BC_Script_GrantPlumbingLicense",
-				"Comment": "Grant the plumbing freelance license",
+				"Comment": "Start the plumbing license review",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -18,6 +18,15 @@
 								"BaseObject": "Self",
 								"Command": "AcquireFreelanceLicense",
 								"S1": "BC_License_Plumbing",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							},
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_ApplyLicense_Plumbing",
 								"S2": "None",
 								"F1": 0,
 								"F2": 0,
@@ -34,7 +43,7 @@
 			"Query": "Script_ChoiceCard",
 			"Value": {
 				"Id": "BC_Script_GrantElectricalLicense",
-				"Comment": "Grant the electrical freelance license",
+				"Comment": "Start the electrical license review",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -44,6 +53,67 @@
 								"BaseObject": "Self",
 								"Command": "AcquireFreelanceLicense",
 								"S1": "BC_License_Electrical",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							},
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_ApplyLicense_Electrical",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_ChoiceCard",
+			"Value": {
+				"Id": "BC_Script_FinishPlumbingReview",
+				"Comment": "Show that the plumbing license review finished",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_GetLicense_Plumbing",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_ChoiceCard",
+			"Value": {
+				"Id": "BC_Script_FinishElectricalReview",
+				"Comment": "Show that the electrical license review finished",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_GetLicense_Electrical",
 								"S2": "None",
 								"F1": 0,
 								"F2": 0,
@@ -72,6 +142,32 @@
 								"S1": "None",
 								"S2": "None",
 								"F1": 1,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_ChoiceCard",
+			"Value": {
+				"Id": "BC_Script_SpawnJobVacuum",
+				"Comment": "Place a vacuum when the cleaner reaches the house",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "SpawnGameObjectToFront",
+								"S1": "VacuumCleaner01",
+								"S2": "None",
+								"F1": 0,
 								"F2": 0,
 								"Prob": 1
 							}

@@ -7,11 +7,11 @@
 			"Method": "Append",
 			"Query": "Buff",
 			"Value": {
-				"Id": "BC_Buff_PlumbingExamReady",
-				"Comment": "Blue Collar hidden flag: Ready for the plumbing exam",
+				"Id": "BC_Buff_ApplyLicense_Plumbing",
+				"Comment": "Blue Collar license notice",
 				"BuffBasicInfo": {
-					"IsEssential": false,
-					"Duration": 1440,
+					"IsEssential": true,
+					"Duration": 120,
 					"ExpireTime": {
 						"AfterDay": -1,
 						"TargetHour": -1,
@@ -19,19 +19,19 @@
 					},
 					"TickInterval": 0,
 					"ScriptInterval": 0,
-					"EmotionId": "Normal",
-					"EmotionValue": 0,
+					"EmotionId": "Uneasy",
+					"EmotionValue": 1,
 					"EmotionReasonPriority": "Invalid",
 					"Tags": [],
-					"TagIconId": "None"
+					"TagIconId": "Buff_Icon_Uneasy"
 				},
 				"BuffDisplayInfo": {
-					"DisplayTextId": "Ready for the plumbing exam",
-					"ReasonTextId": "Ready for the plumbing exam",
+					"DisplayTextId": "mod_Buff_BC_Buff_ApplyLicense_Plumbing_DisplayTextId",
+					"ReasonTextId": "mod_Buff_BC_Buff_ApplyLicense_Plumbing_ReasonTextId",
 					"IconId": "None",
 					"EmotionColorId1": "None",
 					"EmotionColorId2": "None",
-					"HiddenFromUI": true,
+					"HiddenFromUI": false,
 					"AlarmIconMaterialId": "None",
 					"IsHighlight": false,
 					"EmotionReasonTitleTextId": "",
@@ -39,7 +39,9 @@
 				},
 				"AddScriptIdList": [],
 				"CancelScriptIdList": [],
-				"FinishScriptIdList": [],
+				"FinishScriptIdList": [
+					"BC_Script_FinishPlumbingReview"
+				],
 				"TickScriptIdList": [],
 				"IntervalScriptIdList": []
 			},
@@ -49,136 +51,10 @@
 			"Method": "Append",
 			"Query": "Buff",
 			"Value": {
-				"Id": "BC_Buff_PlumbingCertified",
-				"Comment": "Blue Collar hidden flag: Certified plumber",
+				"Id": "BC_Buff_GetLicense_Plumbing",
+				"Comment": "Blue Collar license notice",
 				"BuffBasicInfo": {
-					"IsEssential": false,
-					"Duration": 1440,
-					"ExpireTime": {
-						"AfterDay": -1,
-						"TargetHour": -1,
-						"TargetMinute": -1
-					},
-					"TickInterval": 0,
-					"ScriptInterval": 0,
-					"EmotionId": "Normal",
-					"EmotionValue": 0,
-					"EmotionReasonPriority": "Invalid",
-					"Tags": [],
-					"TagIconId": "None"
-				},
-				"BuffDisplayInfo": {
-					"DisplayTextId": "Certified plumber",
-					"ReasonTextId": "Certified plumber",
-					"IconId": "None",
-					"EmotionColorId1": "None",
-					"EmotionColorId2": "None",
-					"HiddenFromUI": true,
-					"AlarmIconMaterialId": "None",
-					"IsHighlight": false,
-					"EmotionReasonTitleTextId": "",
-					"EmotionReasonDescTextId": ""
-				},
-				"AddScriptIdList": [],
-				"CancelScriptIdList": [],
-				"FinishScriptIdList": [],
-				"TickScriptIdList": [],
-				"IntervalScriptIdList": []
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Buff",
-			"Value": {
-				"Id": "BC_Buff_ElectricalExamReady",
-				"Comment": "Blue Collar hidden flag: Ready for the electrical exam",
-				"BuffBasicInfo": {
-					"IsEssential": false,
-					"Duration": 1440,
-					"ExpireTime": {
-						"AfterDay": -1,
-						"TargetHour": -1,
-						"TargetMinute": -1
-					},
-					"TickInterval": 0,
-					"ScriptInterval": 0,
-					"EmotionId": "Normal",
-					"EmotionValue": 0,
-					"EmotionReasonPriority": "Invalid",
-					"Tags": [],
-					"TagIconId": "None"
-				},
-				"BuffDisplayInfo": {
-					"DisplayTextId": "Ready for the electrical exam",
-					"ReasonTextId": "Ready for the electrical exam",
-					"IconId": "None",
-					"EmotionColorId1": "None",
-					"EmotionColorId2": "None",
-					"HiddenFromUI": true,
-					"AlarmIconMaterialId": "None",
-					"IsHighlight": false,
-					"EmotionReasonTitleTextId": "",
-					"EmotionReasonDescTextId": ""
-				},
-				"AddScriptIdList": [],
-				"CancelScriptIdList": [],
-				"FinishScriptIdList": [],
-				"TickScriptIdList": [],
-				"IntervalScriptIdList": []
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Buff",
-			"Value": {
-				"Id": "BC_Buff_ElectricalCertified",
-				"Comment": "Blue Collar hidden flag: Certified electrician",
-				"BuffBasicInfo": {
-					"IsEssential": false,
-					"Duration": 1440,
-					"ExpireTime": {
-						"AfterDay": -1,
-						"TargetHour": -1,
-						"TargetMinute": -1
-					},
-					"TickInterval": 0,
-					"ScriptInterval": 0,
-					"EmotionId": "Normal",
-					"EmotionValue": 0,
-					"EmotionReasonPriority": "Invalid",
-					"Tags": [],
-					"TagIconId": "None"
-				},
-				"BuffDisplayInfo": {
-					"DisplayTextId": "Certified electrician",
-					"ReasonTextId": "Certified electrician",
-					"IconId": "None",
-					"EmotionColorId1": "None",
-					"EmotionColorId2": "None",
-					"HiddenFromUI": true,
-					"AlarmIconMaterialId": "None",
-					"IsHighlight": false,
-					"EmotionReasonTitleTextId": "",
-					"EmotionReasonDescTextId": ""
-				},
-				"AddScriptIdList": [],
-				"CancelScriptIdList": [],
-				"FinishScriptIdList": [],
-				"TickScriptIdList": [],
-				"IntervalScriptIdList": []
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Buff",
-			"Value": {
-				"Id": "BC_Buff_JobAccepted",
-				"Comment": "Blue Collar hidden flag: Accepted a call-out",
-				"BuffBasicInfo": {
-					"IsEssential": false,
+					"IsEssential": true,
 					"Duration": 60,
 					"ExpireTime": {
 						"AfterDay": -1,
@@ -187,19 +63,19 @@
 					},
 					"TickInterval": 0,
 					"ScriptInterval": 0,
-					"EmotionId": "Normal",
-					"EmotionValue": 0,
+					"EmotionId": "Convinced",
+					"EmotionValue": 1,
 					"EmotionReasonPriority": "Invalid",
 					"Tags": [],
-					"TagIconId": "None"
+					"TagIconId": "Buff_Icon_Convinced"
 				},
 				"BuffDisplayInfo": {
-					"DisplayTextId": "Accepted a call-out",
-					"ReasonTextId": "Accepted a call-out",
+					"DisplayTextId": "mod_Buff_BC_Buff_GetLicense_Plumbing_DisplayTextId",
+					"ReasonTextId": "mod_Buff_BC_Buff_GetLicense_Plumbing_ReasonTextId",
 					"IconId": "None",
 					"EmotionColorId1": "None",
 					"EmotionColorId2": "None",
-					"HiddenFromUI": true,
+					"HiddenFromUI": false,
 					"AlarmIconMaterialId": "None",
 					"IsHighlight": false,
 					"EmotionReasonTitleTextId": "",
@@ -217,11 +93,11 @@
 			"Method": "Append",
 			"Query": "Buff",
 			"Value": {
-				"Id": "BC_Buff_JobDeclined",
-				"Comment": "Blue Collar hidden flag: Declined a call-out",
+				"Id": "BC_Buff_ApplyLicense_Electrical",
+				"Comment": "Blue Collar license notice",
 				"BuffBasicInfo": {
-					"IsEssential": false,
-					"Duration": 60,
+					"IsEssential": true,
+					"Duration": 120,
 					"ExpireTime": {
 						"AfterDay": -1,
 						"TargetHour": -1,
@@ -229,19 +105,19 @@
 					},
 					"TickInterval": 0,
 					"ScriptInterval": 0,
-					"EmotionId": "Normal",
-					"EmotionValue": 0,
+					"EmotionId": "Uneasy",
+					"EmotionValue": 1,
 					"EmotionReasonPriority": "Invalid",
 					"Tags": [],
-					"TagIconId": "None"
+					"TagIconId": "Buff_Icon_Uneasy"
 				},
 				"BuffDisplayInfo": {
-					"DisplayTextId": "Declined a call-out",
-					"ReasonTextId": "Declined a call-out",
+					"DisplayTextId": "mod_Buff_BC_Buff_ApplyLicense_Electrical_DisplayTextId",
+					"ReasonTextId": "mod_Buff_BC_Buff_ApplyLicense_Electrical_ReasonTextId",
 					"IconId": "None",
 					"EmotionColorId1": "None",
 					"EmotionColorId2": "None",
-					"HiddenFromUI": true,
+					"HiddenFromUI": false,
 					"AlarmIconMaterialId": "None",
 					"IsHighlight": false,
 					"EmotionReasonTitleTextId": "",
@@ -249,7 +125,9 @@
 				},
 				"AddScriptIdList": [],
 				"CancelScriptIdList": [],
-				"FinishScriptIdList": [],
+				"FinishScriptIdList": [
+					"BC_Script_FinishElectricalReview"
+				],
 				"TickScriptIdList": [],
 				"IntervalScriptIdList": []
 			},
@@ -259,10 +137,10 @@
 			"Method": "Append",
 			"Query": "Buff",
 			"Value": {
-				"Id": "BC_Buff_JobArrived",
-				"Comment": "Blue Collar hidden flag: Arrived at a call-out",
+				"Id": "BC_Buff_GetLicense_Electrical",
+				"Comment": "Blue Collar license notice",
 				"BuffBasicInfo": {
-					"IsEssential": false,
+					"IsEssential": true,
 					"Duration": 60,
 					"ExpireTime": {
 						"AfterDay": -1,
@@ -271,61 +149,19 @@
 					},
 					"TickInterval": 0,
 					"ScriptInterval": 0,
-					"EmotionId": "Normal",
-					"EmotionValue": 0,
+					"EmotionId": "Convinced",
+					"EmotionValue": 1,
 					"EmotionReasonPriority": "Invalid",
 					"Tags": [],
-					"TagIconId": "None"
+					"TagIconId": "Buff_Icon_Convinced"
 				},
 				"BuffDisplayInfo": {
-					"DisplayTextId": "Arrived at a call-out",
-					"ReasonTextId": "Arrived at a call-out",
+					"DisplayTextId": "mod_Buff_BC_Buff_GetLicense_Electrical_DisplayTextId",
+					"ReasonTextId": "mod_Buff_BC_Buff_GetLicense_Electrical_ReasonTextId",
 					"IconId": "None",
 					"EmotionColorId1": "None",
 					"EmotionColorId2": "None",
-					"HiddenFromUI": true,
-					"AlarmIconMaterialId": "None",
-					"IsHighlight": false,
-					"EmotionReasonTitleTextId": "",
-					"EmotionReasonDescTextId": ""
-				},
-				"AddScriptIdList": [],
-				"CancelScriptIdList": [],
-				"FinishScriptIdList": [],
-				"TickScriptIdList": [],
-				"IntervalScriptIdList": []
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Buff",
-			"Value": {
-				"Id": "BC_Buff_JobVisitEnded",
-				"Comment": "Blue Collar hidden flag: Call-out visit ended",
-				"BuffBasicInfo": {
-					"IsEssential": false,
-					"Duration": 60,
-					"ExpireTime": {
-						"AfterDay": -1,
-						"TargetHour": -1,
-						"TargetMinute": -1
-					},
-					"TickInterval": 0,
-					"ScriptInterval": 0,
-					"EmotionId": "Normal",
-					"EmotionValue": 0,
-					"EmotionReasonPriority": "Invalid",
-					"Tags": [],
-					"TagIconId": "None"
-				},
-				"BuffDisplayInfo": {
-					"DisplayTextId": "Call-out visit ended",
-					"ReasonTextId": "Call-out visit ended",
-					"IconId": "None",
-					"EmotionColorId1": "None",
-					"EmotionColorId2": "None",
-					"HiddenFromUI": true,
+					"HiddenFromUI": false,
 					"AlarmIconMaterialId": "None",
 					"IsHighlight": false,
 					"EmotionReasonTitleTextId": "",

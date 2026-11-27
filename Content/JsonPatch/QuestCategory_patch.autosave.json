@@ -1,0 +1,22 @@
+{
+	"Struct": "QuestCategory",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "QuestCategory",
+			"Value": {
+				"Id": "BC_BlueCollar",
+				"Comment": "Blue Collar job tracker title",
+				"MainDisplayTextId": "mod_QuestCategory_BC_BlueCollar_MainDisplayTextId",
+				"MainCategoryIcon": "/Script/Engine.Texture2D'/Game/UI/Mobile/Tex/Mobile_AppIcon_Freelance.Mobile_AppIcon_Freelance'",
+				"SubDisplayTextId": "",
+				"SubCategoryIcon": "None",
+				"CategoryColorId": "Emotion_Bored1",
+				"MissionToolTipId": ""
+			},
+			"Enabled": true
+		}
+	]
+}

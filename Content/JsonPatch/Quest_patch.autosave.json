@@ -11,7 +11,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"IsLazyComplete": false,
 				"bIsSequentialMission": true,
-				"QuestCategoryId": "Freelance_Delivery",
+				"QuestCategoryId": "BC_BlueCollar",
 				"RandomSelectMin": 0,
 				"RandomSelectMax": 0,
 				"QuestList": [
@@ -47,7 +47,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"IsLazyComplete": false,
 				"bIsSequentialMission": true,
-				"QuestCategoryId": "Freelance_Delivery",
+				"QuestCategoryId": "BC_BlueCollar",
 				"RandomSelectMin": 0,
 				"RandomSelectMax": 0,
 				"QuestList": [
@@ -83,7 +83,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"IsLazyComplete": false,
 				"bIsSequentialMission": true,
-				"QuestCategoryId": "Freelance_Delivery",
+				"QuestCategoryId": "BC_BlueCollar",
 				"RandomSelectMin": 0,
 				"RandomSelectMax": 0,
 				"QuestList": [
@@ -119,7 +119,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"IsLazyComplete": false,
 				"bIsSequentialMission": true,
-				"QuestCategoryId": "Freelance_Delivery",
+				"QuestCategoryId": "BC_BlueCollar",
 				"RandomSelectMin": 0,
 				"RandomSelectMax": 0,
 				"QuestList": [
@@ -130,7 +130,7 @@
 						"QuestTask": [
 							{
 								"MissionDtId": "BC_Mission_CleanerQuick_Go",
-								"SuccessScriptId": "None",
+								"SuccessScriptId": "BC_Script_SpawnJobVacuum",
 								"FailScriptId": "None",
 								"TargetFilterId": "None"
 							},
@@ -155,7 +155,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"IsLazyComplete": false,
 				"bIsSequentialMission": true,
-				"QuestCategoryId": "Freelance_Delivery",
+				"QuestCategoryId": "BC_BlueCollar",
 				"RandomSelectMin": 0,
 				"RandomSelectMax": 0,
 				"QuestList": [
@@ -166,7 +166,7 @@
 						"QuestTask": [
 							{
 								"MissionDtId": "BC_Mission_CleanerStandard_Go",
-								"SuccessScriptId": "None",
+								"SuccessScriptId": "BC_Script_SpawnJobVacuum",
 								"FailScriptId": "None",
 								"TargetFilterId": "None"
 							},
@@ -197,7 +197,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"IsLazyComplete": false,
 				"bIsSequentialMission": true,
-				"QuestCategoryId": "Freelance_Delivery",
+				"QuestCategoryId": "BC_BlueCollar",
 				"RandomSelectMin": 0,
 				"RandomSelectMax": 0,
 				"QuestList": [
@@ -208,7 +208,7 @@
 						"QuestTask": [
 							{
 								"MissionDtId": "BC_Mission_CleanerDeep_Go",
-								"SuccessScriptId": "None",
+								"SuccessScriptId": "BC_Script_SpawnJobVacuum",
 								"FailScriptId": "None",
 								"TargetFilterId": "None"
 							},
@@ -239,7 +239,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"IsLazyComplete": false,
 				"bIsSequentialMission": true,
-				"QuestCategoryId": "Freelance_Delivery",
+				"QuestCategoryId": "BC_BlueCollar",
 				"RandomSelectMin": 0,
 				"RandomSelectMax": 0,
 				"QuestList": [
@@ -275,7 +275,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"IsLazyComplete": false,
 				"bIsSequentialMission": true,
-				"QuestCategoryId": "Freelance_Delivery",
+				"QuestCategoryId": "BC_BlueCollar",
 				"RandomSelectMin": 0,
 				"RandomSelectMax": 0,
 				"QuestList": [
@@ -311,7 +311,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"IsLazyComplete": false,
 				"bIsSequentialMission": true,
-				"QuestCategoryId": "Freelance_Delivery",
+				"QuestCategoryId": "BC_BlueCollar",
 				"RandomSelectMin": 0,
 				"RandomSelectMax": 0,
 				"QuestList": [
