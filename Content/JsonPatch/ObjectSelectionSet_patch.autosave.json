@@ -50,6 +50,48 @@
 			"Query": "ObjectSelectionSet[Id=Laptop01].SelectionSets[StateGroupId=OnOff].InteractionBagList",
 			"Value": "BC_Laptop_ApplyElectrical",
 			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ObjectSelectionSet[Id=Bath01].SelectionSets[StateGroupId=Normal].InteractionBagList",
+			"Value": "BC_Clean_Bath",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ObjectSelectionSet[Id=WashingMachine01].SelectionSets[StateGroupId=Normal].InteractionBagList",
+			"Value": "BC_Clean_Laundry",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ObjectSelectionSet[Id=Bed01].SelectionSets[StateGroupId=Normal].InteractionBagList",
+			"Value": "BC_Clean_Bed",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ObjectSelectionSet[Id=Bed02].SelectionSets[StateGroupId=Normal].InteractionBagList",
+			"Value": "BC_Clean_Bed",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ObjectSelectionSet[Id=Bed05].SelectionSets[StateGroupId=Normal].InteractionBagList",
+			"Value": "BC_Clean_Bed",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ObjectSelectionSet[Id=Bed06].SelectionSets[StateGroupId=Normal].InteractionBagList",
+			"Value": "BC_Clean_Bed",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ObjectSelectionSet[Id=SelfCharacter].SelectionSets[StateGroupId=Normal].InteractionBagList",
+			"Value": "BC_CleanHome",
+			"Enabled": true
 		}
 	]
 }

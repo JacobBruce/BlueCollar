@@ -100,11 +100,11 @@
 			"Method": "Append",
 			"Query": "FreelanceOrderTemplate",
 			"Value": {
-				"Id": "BC_Order_CleanerHome",
+				"Id": "BC_Order_CleanerQuick",
 				"Comment": "Blue Collar freelance listing",
 				"CategoryId": "BC_BlueCollar",
-				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_CleanerHome_OrderTitleTextId",
-				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_CleanerHome_OrderDescriptionTextId",
+				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_CleanerQuick_OrderTitleTextId",
+				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_CleanerQuick_OrderDescriptionTextId",
 				"Difficulty": "Easy",
 				"Condition": {
 					"RequiredLicenseId": "None",
@@ -113,7 +113,7 @@
 					"EndHour": 17
 				},
 				"OrderQuestIds": [
-					"BC_OrderQuest_CleanerHome"
+					"BC_OrderQuest_CleanerQuick"
 				],
 				"AvailableCityIds": [],
 				"DecisionFlowId": "None",
@@ -123,7 +123,69 @@
 				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
-				"TimeLimitMinutes": 300
+				"TimeLimitMinutes": 120
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderTemplate",
+			"Value": {
+				"Id": "BC_Order_CleanerStandard",
+				"Comment": "Blue Collar freelance listing",
+				"CategoryId": "BC_BlueCollar",
+				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_CleanerStandard_OrderTitleTextId",
+				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_CleanerStandard_OrderDescriptionTextId",
+				"Difficulty": "Easy",
+				"Condition": {
+					"RequiredLicenseId": "None",
+					"MinimumGrade": "None",
+					"StartHour": 8,
+					"EndHour": 17
+				},
+				"OrderQuestIds": [
+					"BC_OrderQuest_CleanerStandard"
+				],
+				"AvailableCityIds": [],
+				"DecisionFlowId": "None",
+				"StartScriptIds": [
+					"BC_Script_GrantClientDoor"
+				],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
+				"TimeLimitMinutes": 180
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderTemplate",
+			"Value": {
+				"Id": "BC_Order_CleanerDeep",
+				"Comment": "Blue Collar freelance listing",
+				"CategoryId": "BC_BlueCollar",
+				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_CleanerDeep_OrderTitleTextId",
+				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_CleanerDeep_OrderDescriptionTextId",
+				"Difficulty": "Normal",
+				"Condition": {
+					"RequiredLicenseId": "None",
+					"MinimumGrade": "None",
+					"StartHour": 8,
+					"EndHour": 17
+				},
+				"OrderQuestIds": [
+					"BC_OrderQuest_CleanerDeep"
+				],
+				"AvailableCityIds": [],
+				"DecisionFlowId": "None",
+				"StartScriptIds": [
+					"BC_Script_GrantClientDoor"
+				],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
+				"TimeLimitMinutes": 240
 			},
 			"Enabled": true
 		},

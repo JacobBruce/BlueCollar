@@ -103,7 +103,7 @@
 			"Method": "Append",
 			"Query": "FreelanceOrderQuest",
 			"Value": {
-				"Id": "BC_OrderQuest_CleanerHome",
+				"Id": "BC_OrderQuest_CleanerQuick",
 				"Comment": "Blue Collar freelance objective",
 				"ClientPool": {
 					"ClientRequestInfos": [
@@ -126,7 +126,71 @@
 				"RecipientPool": {
 					"RecipientInfos": []
 				},
-				"MissionQuestId": "BC_Quest_CleanerHome",
+				"MissionQuestId": "BC_Quest_CleanerQuick",
+				"WhiteListBuffId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderQuest",
+			"Value": {
+				"Id": "BC_OrderQuest_CleanerStandard",
+				"Comment": "Blue Collar freelance objective",
+				"ClientPool": {
+					"ClientRequestInfos": [
+						{
+							"ClientInfo": {
+								"ClientType": "NPC",
+								"S1": "None",
+								"S2": "None"
+							},
+							"RequestTargets": [
+								{
+									"TargetType": "SpecificObject",
+									"S1": "SinkBowl01",
+									"S2": "None"
+								}
+							]
+						}
+					]
+				},
+				"RecipientPool": {
+					"RecipientInfos": []
+				},
+				"MissionQuestId": "BC_Quest_CleanerStandard",
+				"WhiteListBuffId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderQuest",
+			"Value": {
+				"Id": "BC_OrderQuest_CleanerDeep",
+				"Comment": "Blue Collar freelance objective",
+				"ClientPool": {
+					"ClientRequestInfos": [
+						{
+							"ClientInfo": {
+								"ClientType": "NPC",
+								"S1": "None",
+								"S2": "None"
+							},
+							"RequestTargets": [
+								{
+									"TargetType": "SpecificObject",
+									"S1": "SinkBowl01",
+									"S2": "None"
+								}
+							]
+						}
+					]
+				},
+				"RecipientPool": {
+					"RecipientInfos": []
+				},
+				"MissionQuestId": "BC_Quest_CleanerDeep",
 				"WhiteListBuffId": "None"
 			},
 			"Enabled": true

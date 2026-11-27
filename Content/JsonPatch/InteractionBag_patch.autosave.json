@@ -8,6 +8,492 @@
 			"Query": "InteractionBag[Id=DeathByElectricShock].InteractionEnableConditionIds",
 			"Value": "BC_C_ElectricalShockRisk",
 			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag[Id=Object_SinkBowl01_Repair].InteractionBagTags",
+			"Value": "BC_Repair_Sink",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag[Id=Object_Washstand01_Repair].InteractionBagTags",
+			"Value": "BC_Repair_Washstand",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag[Id=Object_Toilet01_Repair].InteractionBagTags",
+			"Value": "BC_Repair_Toilet",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag[Id=TV01_Repair].InteractionBagTags",
+			"Value": "BC_Repair_Television",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag[Id=Object_Repair_Electric].InteractionBagTags",
+			"Value": "BC_Repair_Microwave",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag[Id=Object_Fridge_Repair].InteractionBagTags",
+			"Value": "BC_Repair_Fridge",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag[Id=Clean_Shower03].InteractionBagTags",
+			"Value": "BC_CleanChore",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag[Id=Clean_TrashCan02_Home].InteractionBagTags",
+			"Value": "BC_CleanChore",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag",
+			"Value": {
+				"Id": "BC_CleanHome",
+				"Comment": "Vacuum the home without a vacuum nearby",
+				"InteractionRewards": [
+					{
+						"StatId": "None",
+						"Reward": 0,
+						"Tier": "Invalid"
+					}
+				],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [
+					"BC_VacuumHome"
+				],
+				"AddOnAnimId": "None",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "Group_Using_Cleanning",
+				"PostureGroupId": "StandGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [
+					"BC_C_CleanHome"
+				],
+				"InteractionEnableConditionIds": [
+					"BC_C_CleanHome"
+				],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 504,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "None",
+						"Probability": 1,
+						"bSequencial": false,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "Self_Around_VC_InDoor_Area1",
+								"Label": "B",
+								"SuccessNextLabel": "C",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							},
+							{
+								"InteractionId": "Self_Around_VC_InDoor_Area1",
+								"Label": "C",
+								"SuccessNextLabel": "D",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							},
+							{
+								"InteractionId": "Self_Around_VC_InDoor_Area1",
+								"Label": "D",
+								"SuccessNextLabel": "E",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							},
+							{
+								"InteractionId": "Self_Around_VC_InDoor_Area1",
+								"Label": "E",
+								"SuccessNextLabel": "F",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							},
+							{
+								"InteractionId": "Self_Around_VC_InDoor_Area1",
+								"Label": "F",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "None",
+						"bIsTalk": false,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo": {
+					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Self_Vacuum_Home_DisplayCategoryTextId",
+					"DisplayTextId": "mod_InteractionBag_DisplayInfo_BC_CleanHome_DisplayTextId",
+					"OverrideQueueTextId": "",
+					"Icon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_CleanAround.Action_CleanAround'",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "Skill_Icon_Housework",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG": {
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": false,
+				"bForFixedDesk": false,
+				"bNonCancelable": false,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [],
+				"FinishScriptIds": [
+					"Add_Buff_Object_Clean"
+				],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "None",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag",
+			"Value": {
+				"Id": "BC_Clean_Bath",
+				"Comment": "Clean the bath",
+				"InteractionRewards": [
+					{
+						"StatId": "None",
+						"Reward": 0,
+						"Tier": "Invalid"
+					}
+				],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [
+					"BC_CleanChore"
+				],
+				"AddOnAnimId": "None",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "Group_Using_Cleanning",
+				"PostureGroupId": "StandGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [
+					"BC_C_OtherResidence"
+				],
+				"InteractionEnableConditionIds": [
+					"BC_C_OtherResidence"
+				],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 504,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "None",
+						"Probability": 1,
+						"bSequencial": false,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "Clean_Bath01",
+								"Label": "B",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "None",
+						"bIsTalk": false,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo": {
+					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Clean_Bath01_DisplayCategoryTextId",
+					"DisplayTextId": "InteractionBag_DisplayInfo_Clean_Bath01_DisplayTextId",
+					"OverrideQueueTextId": "",
+					"Icon": "None",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "Skill_Icon_Housework",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG": {
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": false,
+				"bForFixedDesk": false,
+				"bNonCancelable": false,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [],
+				"FinishScriptIds": [],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "None",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag",
+			"Value": {
+				"Id": "BC_Clean_Laundry",
+				"Comment": "Do the laundry",
+				"InteractionRewards": [
+					{
+						"StatId": "None",
+						"Reward": 0,
+						"Tier": "Invalid"
+					}
+				],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [
+					"BC_CleanChore"
+				],
+				"AddOnAnimId": "None",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "Group_Using_Cleanning",
+				"PostureGroupId": "StandGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [
+					"BC_C_OtherResidence"
+				],
+				"InteractionEnableConditionIds": [
+					"BC_C_OtherResidence"
+				],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 504,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "None",
+						"Probability": 1,
+						"bSequencial": false,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "Object_Start_WashingMachine",
+								"Label": "B",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "None",
+						"bIsTalk": false,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo": {
+					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Object_Start_WashingMachine_DisplayCategoryTextId",
+					"DisplayTextId": "InteractionBag_DisplayInfo_Object_Start_WashingMachine_DisplayTextId",
+					"OverrideQueueTextId": "",
+					"Icon": "None",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "Skill_Icon_Housework",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG": {
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": false,
+				"bForFixedDesk": false,
+				"bNonCancelable": false,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [],
+				"FinishScriptIds": [],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "None",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag",
+			"Value": {
+				"Id": "BC_Clean_Bed",
+				"Comment": "Freshen the bed",
+				"InteractionRewards": [
+					{
+						"StatId": "None",
+						"Reward": 0,
+						"Tier": "Invalid"
+					}
+				],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [
+					"BC_CleanChore"
+				],
+				"AddOnAnimId": "None",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "Group_Using_Cleanning",
+				"PostureGroupId": "StandGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [
+					"BC_C_OtherResidence"
+				],
+				"InteractionEnableConditionIds": [
+					"BC_C_OtherResidence"
+				],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 504,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "None",
+						"Probability": 1,
+						"bSequencial": false,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "Object_Bed_Disinfect_Normal",
+								"Label": "B",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "None",
+						"bIsTalk": false,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo": {
+					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Object_Bed_Disinfect_Normal_DisplayCategoryTextId",
+					"DisplayTextId": "InteractionBag_DisplayInfo_Object_Bed_Disinfect_Normal_DisplayTextId",
+					"OverrideQueueTextId": "",
+					"Icon": "None",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "None",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG": {
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": false,
+				"bForFixedDesk": false,
+				"bNonCancelable": false,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [],
+				"FinishScriptIds": [],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "None",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
 		}
 	]
 }

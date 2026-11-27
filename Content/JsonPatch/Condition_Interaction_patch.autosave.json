@@ -132,6 +132,82 @@
 				"OrConditionsList": []
 			},
 			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Condition_Interaction",
+			"Value": {
+				"Id": "BC_C_CleanHome",
+				"Comment": "At a home, with or without a vacuum",
+				"AndConditionsList": [],
+				"OrConditionsList": [
+					{
+						"Conditions": [
+							{
+								"BaseObject": "Self",
+								"Command": "EnteredSiteType",
+								"CompareType": "Equal",
+								"UseHand": "Default",
+								"S1": "Residence",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0
+							}
+						]
+					},
+					{
+						"Conditions": [
+							{
+								"BaseObject": "Self",
+								"Command": "IsHome",
+								"CompareType": "Equal",
+								"UseHand": "Default",
+								"S1": "None",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Condition_Interaction",
+			"Value": {
+				"Id": "BC_C_OtherResidence",
+				"Comment": "Someone else's home",
+				"AndConditionsList": [
+					{
+						"Conditions": [
+							{
+								"BaseObject": "Self",
+								"Command": "EnteredSiteType",
+								"CompareType": "Equal",
+								"UseHand": "Default",
+								"S1": "Residence",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0
+							},
+							{
+								"BaseObject": "Self",
+								"Command": "IsHome",
+								"CompareType": "NotEqual",
+								"UseHand": "Default",
+								"S1": "None",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0
+							}
+						]
+					}
+				],
+				"OrConditionsList": []
+			},
+			"Enabled": true
 		}
 	]
 }

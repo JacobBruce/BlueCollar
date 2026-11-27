@@ -8,12 +8,6 @@
 				"script": "BlueCollar.Controller"
 			}
 		],
-		"B1": [
-			{
-				"type": "Zoi",
-				"key": "ResidenceFamily",
-				"script": "BlueCollar.Notify"
-			}
-		]
+		"B1": []
 	}
 }
