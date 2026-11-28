@@ -130,7 +130,7 @@
 			"Query": "Script_ChoiceCard",
 			"Value": {
 				"Id": "BC_Script_SpawnJobVacuum",
-				"Comment": "Place a vacuum when the cleaner reaches the house",
+				"Comment": "Place a vacuum as the clean starts",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -140,6 +140,32 @@
 								"BaseObject": "Self",
 								"Command": "SpawnGameObjectToFront",
 								"S1": "VacuumCleaner01",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_ChoiceCard",
+			"Value": {
+				"Id": "BC_Script_RemoveJobVacuum",
+				"Comment": "Remove the vacuum when the clean finishes",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Target",
+								"Command": "DespawnGameObject",
+								"S1": "None",
 								"S2": "None",
 								"F1": 0,
 								"F2": 0,

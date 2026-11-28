@@ -11,6 +11,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
+						"listkey": "1",
 						"ConditionType": "EnterFreelanceOrderTargetSite",
 						"GoalCount": 1,
 						"ConditionId1": "Client",
@@ -31,6 +32,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
+						"listkey": "1",
 						"ConditionType": "InteractionBagCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_Repair_Sink",
@@ -51,6 +53,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
+						"listkey": "1",
 						"ConditionType": "EnterFreelanceOrderTargetSite",
 						"GoalCount": 1,
 						"ConditionId1": "Client",
@@ -71,6 +74,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
+						"listkey": "1",
 						"ConditionType": "InteractionBagCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_Repair_Washstand",
@@ -91,6 +95,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
+						"listkey": "1",
 						"ConditionType": "EnterFreelanceOrderTargetSite",
 						"GoalCount": 1,
 						"ConditionId1": "Client",
@@ -111,6 +116,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
+						"listkey": "1",
 						"ConditionType": "InteractionBagCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_Repair_Toilet",
@@ -131,6 +137,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
+						"listkey": "1",
 						"ConditionType": "EnterFreelanceOrderTargetSite",
 						"GoalCount": 1,
 						"ConditionId1": "Client",
@@ -151,6 +158,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
+						"listkey": "1",
 						"ConditionType": "InteractionBagCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_VacuumHome",
@@ -171,6 +179,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
+						"listkey": "1",
 						"ConditionType": "EnterFreelanceOrderTargetSite",
 						"GoalCount": 1,
 						"ConditionId1": "Client",
@@ -191,6 +200,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
+						"listkey": "1",
 						"ConditionType": "InteractionBagCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_VacuumHome",
@@ -211,6 +221,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
+						"listkey": "1",
 						"ConditionType": "InteractionBagCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_CleanChore",
@@ -231,6 +242,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
+						"listkey": "1",
 						"ConditionType": "EnterFreelanceOrderTargetSite",
 						"GoalCount": 1,
 						"ConditionId1": "Client",
@@ -251,6 +263,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
+						"listkey": "1",
 						"ConditionType": "InteractionBagCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_VacuumHome",
@@ -271,6 +284,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
+						"listkey": "1",
 						"ConditionType": "InteractionBagCount",
 						"GoalCount": 2,
 						"ConditionId1": "BC_CleanChore",
@@ -291,6 +305,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
+						"listkey": "1",
 						"ConditionType": "EnterFreelanceOrderTargetSite",
 						"GoalCount": 1,
 						"ConditionId1": "Client",
@@ -311,6 +326,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
+						"listkey": "1",
 						"ConditionType": "InteractionBagCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_Repair_Television",
@@ -331,6 +347,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
+						"listkey": "1",
 						"ConditionType": "EnterFreelanceOrderTargetSite",
 						"GoalCount": 1,
 						"ConditionId1": "Client",
@@ -351,6 +368,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
+						"listkey": "1",
 						"ConditionType": "InteractionBagCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_Repair_Microwave",
@@ -371,6 +389,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
+						"listkey": "1",
 						"ConditionType": "EnterFreelanceOrderTargetSite",
 						"GoalCount": 1,
 						"ConditionId1": "Client",
@@ -391,6 +410,7 @@
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
+						"listkey": "1",
 						"ConditionType": "InteractionBagCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_Repair_Fridge",

@@ -152,7 +152,27 @@ local function isAtSite(character, siteId)
 	local ok, located = pcall(function()
 		return character:GetLocatedSiteId()
 	end)
-	return ok and sameId(located, siteId)
+	if ok and sameId(located, siteId) then
+		return true
+	end
+	-- The inside of a house can be a different site from the lot the job picked.
+	local entities = manager("FB2EntityManager")
+	if entities == nil then
+		return false
+	end
+	local hereOk, here = pcall(function()
+		return character:GetLocatedSiteDtId()
+	end)
+	local siteOk, site = pcall(function()
+		return entities:FindSite(siteId)
+	end)
+	if not hereOk or not siteOk or site == nil or here == nil then
+		return false
+	end
+	local jobSiteOk, jobSite = pcall(function()
+		return site:GetSiteId()
+	end)
+	return jobSiteOk and tostring(here) == tostring(jobSite)
 end
 
 local function clearMark()

@@ -1,0 +1,33 @@
+{
+	"Struct": "ConditionFailTooltip",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "ConditionFailTooltip",
+			"Value": {
+				"Id": "BC_C_AtClientHome",
+				"Comment": "Shown when Clean Home is used away from the client's house",
+				"DefaultTooltipTextId": "mod_ConditionFailTooltip_BC_NotAtClient_TooltipTextId",
+				"ConditionTooltipDatas": [
+					{
+						"ListKey": "1",
+						"Condition": {
+							"BaseObject": "Self",
+							"Command": "Buff",
+							"CompareType": "Equal",
+							"UseHand": "Default",
+							"S1": "BC_Buff_AtClientHome",
+							"S2": "None",
+							"F1": 0,
+							"F2": 0
+						},
+						"TooltipTextId": "mod_ConditionFailTooltip_BC_NotAtClient_TooltipTextId"
+					}
+				]
+			},
+			"Enabled": true
+		}
+	]
+}

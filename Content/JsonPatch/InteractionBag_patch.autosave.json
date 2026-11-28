@@ -62,7 +62,7 @@
 			"Query": "InteractionBag",
 			"Value": {
 				"Id": "BC_CleanHome",
-				"Comment": "Vacuum the home without a vacuum nearby",
+				"Comment": "Vacuum the client's home",
 				"InteractionRewards": [
 					{
 						"StatId": "None",
@@ -78,14 +78,12 @@
 				"TPOTags": [],
 				"CustomTPOPlanTag": "None",
 				"AutonomyGroupTag": "None",
-				"GroupID": "Group_Using_Cleanning",
+				"GroupID": "None",
 				"PostureGroupId": "StandGroup",
 				"InteractionBagCategory": "None",
 				"StrongEmotionFilters": [],
 				"EnqueueConditionIds": [],
-				"InteractionVisibleConditionIds": [
-					"BC_C_AtClientHome"
-				],
+				"InteractionVisibleConditionIds": [],
 				"InteractionEnableConditionIds": [
 					"BC_C_AtClientHome"
 				],
@@ -148,7 +146,7 @@
 					}
 				],
 				"DisplayInfo": {
-					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Self_Vacuum_Home_DisplayCategoryTextId",
+					"DisplayCategoryTextId": "",
 					"DisplayTextId": "mod_InteractionBag_DisplayInfo_BC_CleanHome_DisplayTextId",
 					"OverrideQueueTextId": "",
 					"Icon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_CleanAround.Action_CleanAround'",
@@ -169,8 +167,11 @@
 				"bForFixedDesk": false,
 				"bNonCancelable": false,
 				"SelectedScriptId": "None",
-				"StartScriptIds": [],
+				"StartScriptIds": [
+					"BC_Script_SpawnJobVacuum"
+				],
 				"FinishScriptIds": [
+					"BC_Script_RemoveJobVacuum",
 					"Add_Buff_Object_Clean"
 				],
 				"StartHowlingInfos": [],
@@ -210,7 +211,7 @@
 				"TPOTags": [],
 				"CustomTPOPlanTag": "None",
 				"AutonomyGroupTag": "None",
-				"GroupID": "Group_Using_Cleanning",
+				"GroupID": "None",
 				"PostureGroupId": "StandGroup",
 				"InteractionBagCategory": "None",
 				"StrongEmotionFilters": [],
@@ -312,7 +313,7 @@
 				"TPOTags": [],
 				"CustomTPOPlanTag": "None",
 				"AutonomyGroupTag": "None",
-				"GroupID": "Group_Using_Cleanning",
+				"GroupID": "None",
 				"PostureGroupId": "StandGroup",
 				"InteractionBagCategory": "None",
 				"StrongEmotionFilters": [],
@@ -414,7 +415,7 @@
 				"TPOTags": [],
 				"CustomTPOPlanTag": "None",
 				"AutonomyGroupTag": "None",
-				"GroupID": "Group_Using_Cleanning",
+				"GroupID": "None",
 				"PostureGroupId": "StandGroup",
 				"InteractionBagCategory": "None",
 				"StrongEmotionFilters": [],

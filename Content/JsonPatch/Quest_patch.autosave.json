@@ -17,7 +17,7 @@
 				"QuestList": [
 					{
 						"StartTime": 0,
-						"EndTime": 150,
+						"EndTime": 0,
 						"ExpireTime": 150,
 						"QuestTask": [
 							{
@@ -25,7 +25,15 @@
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
 								"TargetFilterId": "FreelanceOrderClient"
-							},
+							}
+						],
+						"Conditions": []
+					},
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 150,
+						"QuestTask": [
 							{
 								"MissionDtId": "BC_Mission_PlumbingSink_Step1",
 								"SuccessScriptId": "None",
@@ -53,7 +61,7 @@
 				"QuestList": [
 					{
 						"StartTime": 0,
-						"EndTime": 120,
+						"EndTime": 0,
 						"ExpireTime": 120,
 						"QuestTask": [
 							{
@@ -61,7 +69,15 @@
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
 								"TargetFilterId": "FreelanceOrderClient"
-							},
+							}
+						],
+						"Conditions": []
+					},
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 120,
+						"QuestTask": [
 							{
 								"MissionDtId": "BC_Mission_PlumbingWashstand_Step1",
 								"SuccessScriptId": "None",
@@ -89,7 +105,7 @@
 				"QuestList": [
 					{
 						"StartTime": 0,
-						"EndTime": 180,
+						"EndTime": 0,
 						"ExpireTime": 180,
 						"QuestTask": [
 							{
@@ -97,7 +113,15 @@
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
 								"TargetFilterId": "FreelanceOrderClient"
-							},
+							}
+						],
+						"Conditions": []
+					},
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 180,
+						"QuestTask": [
 							{
 								"MissionDtId": "BC_Mission_PlumbingToilet_Step1",
 								"SuccessScriptId": "None",
@@ -125,15 +149,23 @@
 				"QuestList": [
 					{
 						"StartTime": 0,
-						"EndTime": 120,
+						"EndTime": 0,
 						"ExpireTime": 120,
 						"QuestTask": [
 							{
 								"MissionDtId": "BC_Mission_CleanerQuick_Go",
-								"SuccessScriptId": "BC_Script_SpawnJobVacuum",
+								"SuccessScriptId": "None",
 								"FailScriptId": "None",
 								"TargetFilterId": "FreelanceOrderClient"
-							},
+							}
+						],
+						"Conditions": []
+					},
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 120,
+						"QuestTask": [
 							{
 								"MissionDtId": "BC_Mission_CleanerQuick_Step1",
 								"SuccessScriptId": "None",
@@ -161,21 +193,37 @@
 				"QuestList": [
 					{
 						"StartTime": 0,
-						"EndTime": 180,
+						"EndTime": 0,
 						"ExpireTime": 180,
 						"QuestTask": [
 							{
 								"MissionDtId": "BC_Mission_CleanerStandard_Go",
-								"SuccessScriptId": "BC_Script_SpawnJobVacuum",
+								"SuccessScriptId": "None",
 								"FailScriptId": "None",
 								"TargetFilterId": "FreelanceOrderClient"
-							},
+							}
+						],
+						"Conditions": []
+					},
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 180,
+						"QuestTask": [
 							{
 								"MissionDtId": "BC_Mission_CleanerStandard_Step1",
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
 								"TargetFilterId": "None"
-							},
+							}
+						],
+						"Conditions": []
+					},
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 180,
+						"QuestTask": [
 							{
 								"MissionDtId": "BC_Mission_CleanerStandard_Step2",
 								"SuccessScriptId": "None",
@@ -203,21 +251,37 @@
 				"QuestList": [
 					{
 						"StartTime": 0,
-						"EndTime": 240,
+						"EndTime": 0,
 						"ExpireTime": 240,
 						"QuestTask": [
 							{
 								"MissionDtId": "BC_Mission_CleanerDeep_Go",
-								"SuccessScriptId": "BC_Script_SpawnJobVacuum",
+								"SuccessScriptId": "None",
 								"FailScriptId": "None",
 								"TargetFilterId": "FreelanceOrderClient"
-							},
+							}
+						],
+						"Conditions": []
+					},
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 240,
+						"QuestTask": [
 							{
 								"MissionDtId": "BC_Mission_CleanerDeep_Step1",
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
 								"TargetFilterId": "None"
-							},
+							}
+						],
+						"Conditions": []
+					},
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 240,
+						"QuestTask": [
 							{
 								"MissionDtId": "BC_Mission_CleanerDeep_Step2",
 								"SuccessScriptId": "None",
@@ -245,7 +309,7 @@
 				"QuestList": [
 					{
 						"StartTime": 0,
-						"EndTime": 150,
+						"EndTime": 0,
 						"ExpireTime": 150,
 						"QuestTask": [
 							{
@@ -253,7 +317,15 @@
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
 								"TargetFilterId": "FreelanceOrderClient"
-							},
+							}
+						],
+						"Conditions": []
+					},
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 150,
+						"QuestTask": [
 							{
 								"MissionDtId": "BC_Mission_ElectricalTelevision_Step1",
 								"SuccessScriptId": "None",
@@ -281,7 +353,7 @@
 				"QuestList": [
 					{
 						"StartTime": 0,
-						"EndTime": 120,
+						"EndTime": 0,
 						"ExpireTime": 120,
 						"QuestTask": [
 							{
@@ -289,7 +361,15 @@
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
 								"TargetFilterId": "FreelanceOrderClient"
-							},
+							}
+						],
+						"Conditions": []
+					},
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 120,
+						"QuestTask": [
 							{
 								"MissionDtId": "BC_Mission_ElectricalMicrowave_Step1",
 								"SuccessScriptId": "None",
@@ -317,7 +397,7 @@
 				"QuestList": [
 					{
 						"StartTime": 0,
-						"EndTime": 180,
+						"EndTime": 0,
 						"ExpireTime": 180,
 						"QuestTask": [
 							{
@@ -325,7 +405,15 @@
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
 								"TargetFilterId": "FreelanceOrderClient"
-							},
+							}
+						],
+						"Conditions": []
+					},
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 180,
+						"QuestTask": [
 							{
 								"MissionDtId": "BC_Mission_ElectricalFridge_Step1",
 								"SuccessScriptId": "None",
