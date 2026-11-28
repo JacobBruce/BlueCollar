@@ -7,41 +7,11 @@
 			"Method": "Append",
 			"Query": "ScheduleInfo",
 			"Value": {
-				"Id": "BC_Event_PlumbingSink",
-				"Comment": "Blue Collar plumbing visit",
+				"Id": "BC_Schedule_Job",
+				"Comment": "Blue Collar house visit",
 				"Icon": "/Script/Engine.Texture2D'/Game/UI/Common/Tex/Shape/Common_Alarm_001.Common_Alarm_001'",
-				"TitleText": "mod_ScheduleInfo_BC_PlumbingJob_TitleText",
-				"DescText": "mod_ScheduleInfo_BC_Sink_DescText",
-				"OverideScheduleImage": "None",
-				"bIsNeedConvertTitleText": false,
-				"bIsNeedConvertDescText": false
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "ScheduleInfo",
-			"Value": {
-				"Id": "BC_Event_PlumbingWashstand",
-				"Comment": "Blue Collar plumbing visit",
-				"Icon": "/Script/Engine.Texture2D'/Game/UI/Common/Tex/Shape/Common_Alarm_001.Common_Alarm_001'",
-				"TitleText": "mod_ScheduleInfo_BC_PlumbingJob_TitleText",
-				"DescText": "mod_ScheduleInfo_BC_Washstand_DescText",
-				"OverideScheduleImage": "None",
-				"bIsNeedConvertTitleText": false,
-				"bIsNeedConvertDescText": false
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "ScheduleInfo",
-			"Value": {
-				"Id": "BC_Event_PlumbingToilet",
-				"Comment": "Blue Collar plumbing visit",
-				"Icon": "/Script/Engine.Texture2D'/Game/UI/Common/Tex/Shape/Common_Alarm_001.Common_Alarm_001'",
-				"TitleText": "mod_ScheduleInfo_BC_PlumbingJob_TitleText",
-				"DescText": "mod_ScheduleInfo_BC_Toilet_DescText",
+				"TitleText": "mod_ScheduleInfo_BC_Job_TitleText",
+				"DescText": "mod_ScheduleInfo_BC_Job_DescText",
 				"OverideScheduleImage": "None",
 				"bIsNeedConvertTitleText": false,
 				"bIsNeedConvertDescText": false

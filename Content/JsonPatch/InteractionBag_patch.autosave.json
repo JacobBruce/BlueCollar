@@ -84,9 +84,7 @@
 				"StrongEmotionFilters": [],
 				"EnqueueConditionIds": [],
 				"InteractionVisibleConditionIds": [],
-				"InteractionEnableConditionIds": [
-					"BC_C_AtClientHome"
-				],
+				"InteractionEnableConditionIds": [],
 				"AutonomyTimeRanges": [],
 				"AgingConditionFlags": 504,
 				"AutonomyAgingConditionFlags": 0,
@@ -167,11 +165,8 @@
 				"bForFixedDesk": false,
 				"bNonCancelable": false,
 				"SelectedScriptId": "None",
-				"StartScriptIds": [
-					"BC_Script_SpawnJobVacuum"
-				],
+				"StartScriptIds": [],
 				"FinishScriptIds": [
-					"BC_Script_RemoveJobVacuum",
 					"Add_Buff_Object_Clean"
 				],
 				"StartHowlingInfos": [],
