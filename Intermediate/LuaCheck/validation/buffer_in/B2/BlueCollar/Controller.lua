@@ -4,6 +4,7 @@
 local M = {}
 
 local AT_CLIENT_BUFF = "BC_Buff_AtClientHome"
+local DOOR_BUFF = "Ignore_Door_Permission"
 local BUFF_REFRESH_SECONDS = 10
 local HOUSES = {
 	Gangnam_Residence_Free01 = true, Gangnam_Residence_Free02 = true, Gangnam_Residence_Free03 = true, Gangnam_Residence_Free04 = true,
@@ -306,6 +307,12 @@ end
 
 local function goCompleted(character, _templateId)
 	local quest = component(character, "Quest", 53)
+	local nativeOk, native = pcall(function()
+		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Quest)
+	end)
+	if nativeOk and native ~= nil then
+		quest = native
+	end
 	if quest == nil then
 		return false
 	end
@@ -428,18 +435,47 @@ local function prepareCleanHouse(order, character, siteId)
 	preparedOrders[key] = true
 end
 
+local function addBuffNow(character, buffId)
+	local buffsOk, buffs = pcall(function()
+		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Buff)
+	end)
+	if buffsOk and buffs ~= nil then
+		local added = pcall(function()
+			buffs:AddBuffImmediately(buffId, nil, "None")
+		end)
+		if added then
+			return nil
+		end
+	end
+	local _, problem = runCli("buff.add entity_id=" .. idValue(character:GetEntityId()) .. " buff_id=" .. buffId)
+	return problem
+end
+
+local function removeBuffNow(character, buffId)
+	local buffsOk, buffs = pcall(function()
+		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Buff)
+	end)
+	if buffsOk and buffs ~= nil then
+		pcall(function()
+			buffs:RemoveBuff(buffId)
+		end)
+	end
+	runCli("buff.remove entity_id=" .. idValue(character:GetEntityId()) .. " buff_id=" .. buffId)
+end
+
 local function setAtClient(character, inside)
-	local workerId = idValue(character:GetEntityId())
 	if inside then
 		if job.buffTimer <= 0 then
-			local _, problem = runCli("buff.add entity_id=" .. workerId .. " buff_id=" .. AT_CLIENT_BUFF)
+			local problem = addBuffNow(character, AT_CLIENT_BUFF)
+			addBuffNow(character, DOOR_BUFF)
 			job.buffTimer = BUFF_REFRESH_SECONDS
 			job.flagged = true
 			return problem or "added"
 		end
 		return "holding"
 	elseif job.flagged then
-		runCli("buff.remove entity_id=" .. workerId .. " buff_id=" .. AT_CLIENT_BUFF)
+		removeBuffNow(character, AT_CLIENT_BUFF)
+		removeBuffNow(character, DOOR_BUFF)
 		job.flagged = false
 		job.buffTimer = 0
 	end
@@ -456,7 +492,8 @@ local function endJob()
 			character:RevokeKnockDoorVisitSitePrivilege()
 		end)
 		if job.flagged then
-			runCli("buff.remove entity_id=" .. idValue(job.worker) .. " buff_id=" .. AT_CLIENT_BUFF)
+			removeBuffNow(character, AT_CLIENT_BUFF)
+			removeBuffNow(character, DOOR_BUFF)
 		end
 	end
 	clearMark()
