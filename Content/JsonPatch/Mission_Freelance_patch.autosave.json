@@ -5,7 +5,7 @@
 	"PatchList": [
 		{
 			"Method": "Append",
-			"Query": "Mission",
+			"Query": "Mission_Freelance",
 			"Value": {
 				"Id": "BC_Mission_PlumbingSink_Go",
 				"Comment": "Blue Collar freelance objective",
@@ -26,7 +26,7 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "Mission",
+			"Query": "Mission_Freelance",
 			"Value": {
 				"Id": "BC_Mission_PlumbingSink_Step1",
 				"Comment": "Blue Collar freelance objective",
@@ -47,7 +47,7 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "Mission",
+			"Query": "Mission_Freelance",
 			"Value": {
 				"Id": "BC_Mission_PlumbingWashstand_Go",
 				"Comment": "Blue Collar freelance objective",
@@ -68,7 +68,7 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "Mission",
+			"Query": "Mission_Freelance",
 			"Value": {
 				"Id": "BC_Mission_PlumbingWashstand_Step1",
 				"Comment": "Blue Collar freelance objective",
@@ -89,7 +89,7 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "Mission",
+			"Query": "Mission_Freelance",
 			"Value": {
 				"Id": "BC_Mission_PlumbingToilet_Go",
 				"Comment": "Blue Collar freelance objective",
@@ -110,7 +110,7 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "Mission",
+			"Query": "Mission_Freelance",
 			"Value": {
 				"Id": "BC_Mission_PlumbingToilet_Step1",
 				"Comment": "Blue Collar freelance objective",
@@ -131,7 +131,7 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "Mission",
+			"Query": "Mission_Freelance",
 			"Value": {
 				"Id": "BC_Mission_CleanerQuick_Go",
 				"Comment": "Blue Collar freelance objective",
@@ -152,7 +152,7 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "Mission",
+			"Query": "Mission_Freelance",
 			"Value": {
 				"Id": "BC_Mission_CleanerQuick_Step1",
 				"Comment": "Blue Collar freelance objective",
@@ -173,7 +173,7 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "Mission",
+			"Query": "Mission_Freelance",
 			"Value": {
 				"Id": "BC_Mission_CleanerStandard_Go",
 				"Comment": "Blue Collar freelance objective",
@@ -194,7 +194,7 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "Mission",
+			"Query": "Mission_Freelance",
 			"Value": {
 				"Id": "BC_Mission_CleanerStandard_Step1",
 				"Comment": "Blue Collar freelance objective",
@@ -215,7 +215,7 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "Mission",
+			"Query": "Mission_Freelance",
 			"Value": {
 				"Id": "BC_Mission_CleanerStandard_Step2",
 				"Comment": "Blue Collar freelance objective",
@@ -236,7 +236,7 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "Mission",
+			"Query": "Mission_Freelance",
 			"Value": {
 				"Id": "BC_Mission_CleanerDeep_Go",
 				"Comment": "Blue Collar freelance objective",
@@ -257,7 +257,7 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "Mission",
+			"Query": "Mission_Freelance",
 			"Value": {
 				"Id": "BC_Mission_CleanerDeep_Step1",
 				"Comment": "Blue Collar freelance objective",
@@ -278,7 +278,7 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "Mission",
+			"Query": "Mission_Freelance",
 			"Value": {
 				"Id": "BC_Mission_CleanerDeep_Step2",
 				"Comment": "Blue Collar freelance objective",
@@ -299,7 +299,7 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "Mission",
+			"Query": "Mission_Freelance",
 			"Value": {
 				"Id": "BC_Mission_ElectricalTelevision_Go",
 				"Comment": "Blue Collar freelance objective",
@@ -320,7 +320,7 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "Mission",
+			"Query": "Mission_Freelance",
 			"Value": {
 				"Id": "BC_Mission_ElectricalTelevision_Step1",
 				"Comment": "Blue Collar freelance objective",
@@ -341,7 +341,7 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "Mission",
+			"Query": "Mission_Freelance",
 			"Value": {
 				"Id": "BC_Mission_ElectricalMicrowave_Go",
 				"Comment": "Blue Collar freelance objective",
@@ -362,7 +362,7 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "Mission",
+			"Query": "Mission_Freelance",
 			"Value": {
 				"Id": "BC_Mission_ElectricalMicrowave_Step1",
 				"Comment": "Blue Collar freelance objective",
@@ -383,7 +383,7 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "Mission",
+			"Query": "Mission_Freelance",
 			"Value": {
 				"Id": "BC_Mission_ElectricalFridge_Go",
 				"Comment": "Blue Collar freelance objective",
@@ -404,7 +404,7 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "Mission",
+			"Query": "Mission_Freelance",
 			"Value": {
 				"Id": "BC_Mission_ElectricalFridge_Step1",
 				"Comment": "Blue Collar freelance objective",

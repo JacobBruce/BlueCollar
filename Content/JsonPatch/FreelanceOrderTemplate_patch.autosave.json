@@ -30,15 +30,9 @@
 				"StartScriptIds": [
 					"BC_Script_GrantDoorPass"
 				],
-				"SuccessScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
-				"FailScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
-				"CancelScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
 				"TimeLimitMinutes": 150
 			},
 			"Enabled": true
@@ -70,15 +64,9 @@
 				"StartScriptIds": [
 					"BC_Script_GrantDoorPass"
 				],
-				"SuccessScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
-				"FailScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
-				"CancelScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
 				"TimeLimitMinutes": 120
 			},
 			"Enabled": true
@@ -110,15 +98,9 @@
 				"StartScriptIds": [
 					"BC_Script_GrantDoorPass"
 				],
-				"SuccessScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
-				"FailScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
-				"CancelScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
 				"TimeLimitMinutes": 180
 			},
 			"Enabled": true
@@ -150,15 +132,9 @@
 				"StartScriptIds": [
 					"BC_Script_GrantDoorPass"
 				],
-				"SuccessScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
-				"FailScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
-				"CancelScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
 				"TimeLimitMinutes": 120
 			},
 			"Enabled": true
@@ -190,15 +166,9 @@
 				"StartScriptIds": [
 					"BC_Script_GrantDoorPass"
 				],
-				"SuccessScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
-				"FailScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
-				"CancelScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
 				"TimeLimitMinutes": 180
 			},
 			"Enabled": true
@@ -230,15 +200,9 @@
 				"StartScriptIds": [
 					"BC_Script_GrantDoorPass"
 				],
-				"SuccessScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
-				"FailScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
-				"CancelScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
 				"TimeLimitMinutes": 240
 			},
 			"Enabled": true
@@ -270,15 +234,9 @@
 				"StartScriptIds": [
 					"BC_Script_GrantDoorPass"
 				],
-				"SuccessScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
-				"FailScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
-				"CancelScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
 				"TimeLimitMinutes": 150
 			},
 			"Enabled": true
@@ -310,15 +268,9 @@
 				"StartScriptIds": [
 					"BC_Script_GrantDoorPass"
 				],
-				"SuccessScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
-				"FailScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
-				"CancelScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
 				"TimeLimitMinutes": 120
 			},
 			"Enabled": true
@@ -350,15 +302,9 @@
 				"StartScriptIds": [
 					"BC_Script_GrantDoorPass"
 				],
-				"SuccessScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
-				"FailScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
-				"CancelScriptIds": [
-					"BC_Script_RevokeDoorPass"
-				],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
 				"TimeLimitMinutes": 180
 			},
 			"Enabled": true

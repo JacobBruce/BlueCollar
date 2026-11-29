@@ -43,7 +43,7 @@
 			"Query": "Script_Quest",
 			"Value": {
 				"Id": "BC_Script_RevokeDoorPass",
-				"Comment": "Remove the door pass and end a leftover house visit",
+				"Comment": "Remove the door pass when the worker has left the house",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -61,15 +61,6 @@
 							{
 								"BaseObject": "Self",
 								"Command": "SetDoorPrivilege",
-								"S1": "None",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0,
-								"Prob": 1
-							},
-							{
-								"BaseObject": "Self",
-								"Command": "FinishSiteEvent",
 								"S1": "None",
 								"S2": "None",
 								"F1": 0,

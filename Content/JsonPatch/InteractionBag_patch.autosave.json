@@ -187,6 +187,12 @@
 		},
 		{
 			"Method": "Append",
+			"Query": "InteractionBag[Id=BC_CleanHome].InteractionEnableConditionIds",
+			"Value": "BC_C_AtClientHome",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
 			"Query": "InteractionBag",
 			"Value": {
 				"Id": "BC_Clean_Bath",

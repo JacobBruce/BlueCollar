@@ -221,6 +221,48 @@
 			"Method": "Append",
 			"Query": "Buff",
 			"Value": {
+				"Id": "BC_Buff_PrankJob",
+				"Comment": "Blue Collar license notice",
+				"BuffBasicInfo": {
+					"IsEssential": true,
+					"Duration": 5,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Uneasy",
+					"EmotionValue": 1,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "Buff_Icon_Uneasy"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "mod_Buff_BC_Buff_PrankJob_DisplayTextId",
+					"ReasonTextId": "mod_Buff_BC_Buff_PrankJob_ReasonTextId",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": false,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
 				"Id": "BC_Buff_AtClientHome",
 				"Comment": "Blue Collar hidden flag: ",
 				"BuffBasicInfo": {

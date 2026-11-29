@@ -54,7 +54,7 @@
 				],
 				"PerformanceData": {
 					"FastCompletionTiers": [],
-					"CancellationTrustPenalty": -5,
+					"CancellationTrustPenalty": 0,
 					"QualityScoreDatas": []
 				}
 			},

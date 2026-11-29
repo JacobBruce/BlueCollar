@@ -92,6 +92,23 @@
 			"Method": "Append",
 			"Query": "ActivityFeed",
 			"Value": {
+				"Id": "BC_Buff_PrankJob",
+				"Comment": "Blue Collar status update",
+				"Trigger": "Buff",
+				"Category": "Category_Personal",
+				"Type": "IconAndReceiver",
+				"IconId": "Buff_Icon_Uneasy",
+				"TitleTextId": "mod_Buff_BC_Buff_PrankJob_DisplayTextId",
+				"DescriptionTextId": "mod_Buff_BC_Buff_PrankJob_ReasonTextId",
+				"SpeechBubbleTextId": "",
+				"ButtonId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ActivityFeed",
+			"Value": {
 				"Id": "BC_Feed_Success",
 				"Comment": "Blue Collar status update",
 				"Trigger": "Custom",
