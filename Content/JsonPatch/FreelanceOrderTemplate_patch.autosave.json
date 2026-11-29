@@ -22,12 +22,23 @@
 				"OrderQuestIds": [
 					"BC_OrderQuest_PlumbingSink"
 				],
-				"AvailableCityIds": [],
+				"AvailableCityIds": [
+					"Gangnam_Map",
+					"RedCity_Map"
+				],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [],
-				"SuccessScriptIds": [],
-				"FailScriptIds": [],
-				"CancelScriptIds": [],
+				"StartScriptIds": [
+					"BC_Script_GrantDoorPass"
+				],
+				"SuccessScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
+				"FailScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
+				"CancelScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
 				"TimeLimitMinutes": 150
 			},
 			"Enabled": true
@@ -51,12 +62,23 @@
 				"OrderQuestIds": [
 					"BC_OrderQuest_PlumbingWashstand"
 				],
-				"AvailableCityIds": [],
+				"AvailableCityIds": [
+					"Gangnam_Map",
+					"RedCity_Map"
+				],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [],
-				"SuccessScriptIds": [],
-				"FailScriptIds": [],
-				"CancelScriptIds": [],
+				"StartScriptIds": [
+					"BC_Script_GrantDoorPass"
+				],
+				"SuccessScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
+				"FailScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
+				"CancelScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
 				"TimeLimitMinutes": 120
 			},
 			"Enabled": true
@@ -80,12 +102,23 @@
 				"OrderQuestIds": [
 					"BC_OrderQuest_PlumbingToilet"
 				],
-				"AvailableCityIds": [],
+				"AvailableCityIds": [
+					"Gangnam_Map",
+					"RedCity_Map"
+				],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [],
-				"SuccessScriptIds": [],
-				"FailScriptIds": [],
-				"CancelScriptIds": [],
+				"StartScriptIds": [
+					"BC_Script_GrantDoorPass"
+				],
+				"SuccessScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
+				"FailScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
+				"CancelScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
 				"TimeLimitMinutes": 180
 			},
 			"Enabled": true
@@ -109,12 +142,23 @@
 				"OrderQuestIds": [
 					"BC_OrderQuest_CleanerQuick"
 				],
-				"AvailableCityIds": [],
+				"AvailableCityIds": [
+					"Gangnam_Map",
+					"RedCity_Map"
+				],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [],
-				"SuccessScriptIds": [],
-				"FailScriptIds": [],
-				"CancelScriptIds": [],
+				"StartScriptIds": [
+					"BC_Script_GrantDoorPass"
+				],
+				"SuccessScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
+				"FailScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
+				"CancelScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
 				"TimeLimitMinutes": 120
 			},
 			"Enabled": true
@@ -138,12 +182,23 @@
 				"OrderQuestIds": [
 					"BC_OrderQuest_CleanerStandard"
 				],
-				"AvailableCityIds": [],
+				"AvailableCityIds": [
+					"Gangnam_Map",
+					"RedCity_Map"
+				],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [],
-				"SuccessScriptIds": [],
-				"FailScriptIds": [],
-				"CancelScriptIds": [],
+				"StartScriptIds": [
+					"BC_Script_GrantDoorPass"
+				],
+				"SuccessScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
+				"FailScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
+				"CancelScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
 				"TimeLimitMinutes": 180
 			},
 			"Enabled": true
@@ -167,12 +222,23 @@
 				"OrderQuestIds": [
 					"BC_OrderQuest_CleanerDeep"
 				],
-				"AvailableCityIds": [],
+				"AvailableCityIds": [
+					"Gangnam_Map",
+					"RedCity_Map"
+				],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [],
-				"SuccessScriptIds": [],
-				"FailScriptIds": [],
-				"CancelScriptIds": [],
+				"StartScriptIds": [
+					"BC_Script_GrantDoorPass"
+				],
+				"SuccessScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
+				"FailScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
+				"CancelScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
 				"TimeLimitMinutes": 240
 			},
 			"Enabled": true
@@ -196,12 +262,23 @@
 				"OrderQuestIds": [
 					"BC_OrderQuest_ElectricalTelevision"
 				],
-				"AvailableCityIds": [],
+				"AvailableCityIds": [
+					"Gangnam_Map",
+					"RedCity_Map"
+				],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [],
-				"SuccessScriptIds": [],
-				"FailScriptIds": [],
-				"CancelScriptIds": [],
+				"StartScriptIds": [
+					"BC_Script_GrantDoorPass"
+				],
+				"SuccessScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
+				"FailScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
+				"CancelScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
 				"TimeLimitMinutes": 150
 			},
 			"Enabled": true
@@ -225,12 +302,23 @@
 				"OrderQuestIds": [
 					"BC_OrderQuest_ElectricalMicrowave"
 				],
-				"AvailableCityIds": [],
+				"AvailableCityIds": [
+					"Gangnam_Map",
+					"RedCity_Map"
+				],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [],
-				"SuccessScriptIds": [],
-				"FailScriptIds": [],
-				"CancelScriptIds": [],
+				"StartScriptIds": [
+					"BC_Script_GrantDoorPass"
+				],
+				"SuccessScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
+				"FailScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
+				"CancelScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
 				"TimeLimitMinutes": 120
 			},
 			"Enabled": true
@@ -254,12 +342,23 @@
 				"OrderQuestIds": [
 					"BC_OrderQuest_ElectricalFridge"
 				],
-				"AvailableCityIds": [],
+				"AvailableCityIds": [
+					"Gangnam_Map",
+					"RedCity_Map"
+				],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [],
-				"SuccessScriptIds": [],
-				"FailScriptIds": [],
-				"CancelScriptIds": [],
+				"StartScriptIds": [
+					"BC_Script_GrantDoorPass"
+				],
+				"SuccessScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
+				"FailScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
+				"CancelScriptIds": [
+					"BC_Script_RevokeDoorPass"
+				],
 				"TimeLimitMinutes": 180
 			},
 			"Enabled": true

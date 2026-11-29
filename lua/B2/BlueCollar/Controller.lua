@@ -4,16 +4,7 @@
 local M = {}
 
 local AT_CLIENT_BUFF = "BC_Buff_AtClientHome"
-local DOOR_BUFF = "Ignore_Door_Permission"
 local BUFF_REFRESH_SECONDS = 10
-local HOUSES = {
-	Gangnam_Residence_Free01 = true, Gangnam_Residence_Free02 = true, Gangnam_Residence_Free03 = true, Gangnam_Residence_Free04 = true,
-	Gangnam_Residence_Free05 = true, Gangnam_Residence_Free06 = true, Gangnam_Residence_Free07 = true, Gangnam_Residence_Free08 = true,
-	Gangnam_Residence_CentralAPT = true, Gangnam_Residence_CentralAPT105 = true, Gangnam_Residence_SkyBD = true, Gangnam_Residence_DowonVilla = true,
-	RedCity_Residence_Free01 = true, RedCity_Residence_Free02 = true, RedCity_Residence_Free03 = true, RedCity_Residence_Free04 = true,
-	RedCity_Residence_Low1_APT = true, RedCity_Residence_Mid3_Free = true, RedCity_Residence_Mid4_APT = true, RedCity_Residence_Mid5_APT = true,
-	RedCity_Residence_Up2_Free = true, RedCity_Residence_Up3_Free = true, RedCity_Residence_Up6_Free = true, RedCity_Residence_Up7_Pent = true,
-}
 
 local trackedSite = nil
 local preparedOrders = {}
@@ -89,12 +80,34 @@ local function findCharacter(id)
 end
 
 local function possessedCharacter()
-	local data = runCli("entity.get_possessed")
-	local entityId = data and data:match('"entity_id"%s*:%s*(%-?%d+)')
-	if entityId == nil then
-		return nil
+	local idOk, entityId = pcall(function()
+		return inzoi.FB2ControllerSystem.GetPossessEntityId()
+	end)
+	if idOk and validId(entityId) then
+		local character = findCharacter(entityId)
+		if character ~= nil then
+			return character
+		end
 	end
-	return findCharacter(tonumber(entityId))
+	local controller = manager("FB2ControllerSystem")
+	if controller ~= nil then
+		local fieldOk, fieldId = pcall(function()
+			return controller.PossessEntityId
+		end)
+		if fieldOk and validId(fieldId) then
+			local character = findCharacter(fieldId)
+			if character ~= nil then
+				return character
+			end
+		end
+		local cachedOk, cached = pcall(function()
+			return controller.CachedPossessedCharacter
+		end)
+		if cachedOk and cached ~= nil then
+			return cached
+		end
+	end
+	return nil
 end
 
 local function component(object, name, index)
@@ -232,79 +245,6 @@ local function markSite(siteId)
 	end
 end
 
--- Same walk the map's "Go Here" button queues.
-local function walkToSite(character, siteId)
-	local workerId = idValue(character:GetEntityId())
-	local data, problem = runCli("movement.get_site_move_interaction target_entity_id=" .. idValue(siteId) .. " entity_id=" .. workerId)
-	print("[BlueCollar] Walk to " .. describe(siteId) .. ": " .. tostring(data or problem))
-	local bagId = data and data:match('"interaction_bag_id"%s*:%s*"([^"]+)"')
-	local targetId = data and data:match('"target_entity_id"%s*:%s*(%-?%d+)')
-	if bagId == nil or targetId == nil then
-		print("[BlueCollar] Could not plan the walk to the client's home")
-		return
-	end
-	runCli("interaction.execute entity_id=" .. workerId .. " interaction_bag_id=" .. bagId .. " target_entity_id=" .. targetId)
-end
-
-local function isDoor(object)
-	local tagsOk, tags = pcall(function()
-		return object:GetObjectTags()
-	end)
-	if tagsOk and tags ~= nil then
-		local found = false
-		pcall(function()
-			for _, tag in pairs(tags) do
-				if tostring(tag) == "Door" then
-					found = true
-				end
-			end
-		end)
-		if found then
-			return true
-		end
-	end
-	local idOk, tableId = pcall(function()
-		return object:GetObjectTableId()
-	end)
-	return idOk and tostring(tableId):find("Door") ~= nil
-end
-
--- Doors only load with the house, so this keeps trying until at least one door is found.
-local function unlockDoors(character, siteId)
-	if siteId == nil then
-		return false
-	end
-	local unlocked = 0
-	local everyone = inzoi.EB1DoorPermissionGroup and inzoi.EB1DoorPermissionGroup.All or 0
-	local workerId = character:GetEntityId()
-	forEachSiteObject(siteId, function(object, objectId)
-		if not isDoor(object) then
-			return
-		end
-		pcall(function()
-			object:SetAccessiblePermissionGroup(everyone)
-		end)
-		pcall(function()
-			local members = object.AllowedMemberEntityIds
-			if members ~= nil then
-				members[#members + 1] = workerId
-			end
-		end)
-		local doorSite = siteId
-		local siteOk, located = pcall(function()
-			return object:GetLocatedSiteId()
-		end)
-		if siteOk and validId(located) then
-			doorSite = located
-		end
-		pcall(function()
-			character:GrantKnockDoorVisitSitePrivilege(objectId, doorSite)
-		end)
-		unlocked = unlocked + 1
-	end)
-	return unlocked > 0
-end
-
 local function goCompleted(character, _templateId)
 	local quest = component(character, "Quest", 53)
 	local nativeOk, native = pcall(function()
@@ -370,29 +310,22 @@ local function siteDataId(siteEntityId)
 	return nil
 end
 
-local function startHouseVisit(character, siteName)
+local function finishHouseVisit(character)
+	local selfId = character:GetEntityId()
 	local contextOk, context = pcall(function()
-		return inzoi.FB2ScriptContext()
+		return inzoi.FB2ScriptContext(selfId, selfId, inzoi.EB1ScriptReason.Job)
 	end)
 	local executeOk, execute = pcall(function()
 		return inzoi.FB1Execute()
 	end)
 	if not contextOk or not executeOk or context == nil or execute == nil then
-		print("[BlueCollar] Could not start the house visit")
 		return
 	end
-	context.SelfEntityId = character:GetEntityId()
-	execute.S1 = "BC_Event_" .. siteName
-	execute.S2 = "DaysFromNow"
-	execute.F1 = 0
-	local hourOk, hour = pcall(function()
-		return manager("FB2TimeManager"):GetHour()
-	end)
-	execute.F2 = hourOk and hour or 0
+	execute.BaseObject = inzoi.EB1BaseObject.Self
+	execute.Command = inzoi.EB1ExecuteType.FinishSiteEvent
 	pcall(function()
-		inzoi.B2Script_SiteEvent:Execute_CreateSiteEvent(context, execute)
+		inzoi.B2Script_SiteEvent.Execute_FinishSiteEvent(context, execute)
 	end)
-	print("[BlueCollar] House visit " .. siteName)
 end
 
 local function callOffEmptyLot(character)
@@ -441,7 +374,7 @@ local function addBuffNow(character, buffId)
 	end)
 	if buffsOk and buffs ~= nil then
 		local added = pcall(function()
-			buffs:AddBuffImmediately(buffId, nil, "None")
+			buffs:AddBuff(buffId, nil, "None")
 		end)
 		if added then
 			return nil
@@ -467,7 +400,6 @@ local function setAtClient(character, inside)
 	if inside then
 		if job.buffTimer <= 0 then
 			local problem = addBuffNow(character, AT_CLIENT_BUFF)
-			addBuffNow(character, DOOR_BUFF)
 			job.buffTimer = BUFF_REFRESH_SECONDS
 			job.flagged = true
 			return problem or "added"
@@ -475,11 +407,20 @@ local function setAtClient(character, inside)
 		return "holding"
 	elseif job.flagged then
 		removeBuffNow(character, AT_CLIENT_BUFF)
-		removeBuffNow(character, DOOR_BUFF)
 		job.flagged = false
 		job.buffTimer = 0
 	end
 	return "not-inside"
+end
+
+local reported = {}
+
+local function report(key, message)
+	if reported[key] then
+		return
+	end
+	reported[key] = true
+	print("[BlueCollar] " .. message)
 end
 
 local function endJob()
@@ -488,12 +429,9 @@ local function endJob()
 	end
 	local character = findCharacter(job.worker)
 	if character ~= nil then
-		pcall(function()
-			character:RevokeKnockDoorVisitSitePrivilege()
-		end)
+		finishHouseVisit(character)
 		if job.flagged then
 			removeBuffNow(character, AT_CLIENT_BUFF)
-			removeBuffNow(character, DOOR_BUFF)
 		end
 	end
 	clearMark()
@@ -519,7 +457,12 @@ end
 
 local function updateJob(seconds)
 	local character = possessedCharacter()
-	local order = character and activeOrder(character)
+	if character == nil then
+		report("no-character", "The player character was not found")
+		endJob()
+		return
+	end
+	local order = activeOrder(character)
 	if order == nil then
 		endJob()
 		return
@@ -530,35 +473,18 @@ local function updateJob(seconds)
 	end
 	local siteId = clientSite(order)
 	if job == nil then
-		job = { key = key, worker = character:GetEntityId(), site = siteId, doorsOpen = false, flagged = false, buffTimer = 0 }
+		job = { key = key, worker = character:GetEntityId(), site = siteId, flagged = false, buffTimer = 0 }
+		finishHouseVisit(character)
 		local clientSpawn = order.ClientInfo and order.ClientInfo.SpawnSiteEntityId
 		local recipientSpawn = order.RecipientInfo and order.RecipientInfo.SpawnSiteEntityId
 		print("[BlueCollar] Job " .. tostring(order.TemplateId) .. " using=" .. describe(siteId) .. " clientSite=" .. describe(clientSpawn) .. " recipientSite=" .. describe(recipientSpawn))
 		local siteName = siteDataId(siteId)
-		if siteName ~= nil and HOUSES[siteName] then
-			startHouseVisit(character, siteName)
-		elseif siteName ~= nil and tostring(siteName):find("Empty", 1, true) then
+		if siteName ~= nil and tostring(siteName):find("Empty", 1, true) then
 			callOffEmptyLot(character)
-		end
-		if siteId ~= nil then
-			walkToSite(character, siteId)
 		end
 	end
 	markSite(siteId)
 	local arrived = goCompleted(character, order.TemplateId)
-	if arrived and not job.doorsOpen then
-		local doorSite = siteId
-		local locatedOk, located = pcall(function()
-			return character:GetLocatedSiteId()
-		end)
-		if locatedOk and validId(located) then
-			doorSite = located
-		end
-		job.doorsOpen = unlockDoors(character, doorSite)
-		if not job.doorsOpen and doorSite ~= siteId then
-			job.doorsOpen = unlockDoors(character, siteId)
-		end
-	end
 	if arrived and tostring(order.TemplateId):sub(1, 16) == "BC_Order_Cleaner" then
 		prepareCleanHouse(order, character, siteId)
 	end

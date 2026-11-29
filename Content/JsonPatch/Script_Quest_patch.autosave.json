@@ -1,0 +1,86 @@
+{
+	"Struct": "Script",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "Script_Quest",
+			"Value": {
+				"Id": "BC_Script_GrantDoorPass",
+				"Comment": "Let the worker through locked doors for this job",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "Ignore_Door_Permission",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							},
+							{
+								"BaseObject": "Self",
+								"Command": "SetDoorPrivilege",
+								"S1": "None",
+								"S2": "None",
+								"F1": 1,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_Quest",
+			"Value": {
+				"Id": "BC_Script_RevokeDoorPass",
+				"Comment": "Remove the door pass and end a leftover house visit",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "RemoveBuff",
+								"S1": "Ignore_Door_Permission",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							},
+							{
+								"BaseObject": "Self",
+								"Command": "SetDoorPrivilege",
+								"S1": "None",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							},
+							{
+								"BaseObject": "Self",
+								"Command": "FinishSiteEvent",
+								"S1": "None",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		}
+	]
+}
