@@ -7,9 +7,9 @@
 		{
 			"hasTypeReceiverAccess": true,
 			"typeAccessSites": [
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:473",
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:480",
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:507"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:547",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:554",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:581"
 			],
 			"properties":
 			{
@@ -41,7 +41,7 @@
 						"owner"
 					],
 					"definedAt": [
-						"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:589"
+						"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:679"
 					]
 				},
 				"on_tick":
@@ -54,7 +54,7 @@
 						"dt"
 					],
 					"definedAt": [
-						"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:596"
+						"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:686"
 					]
 				},
 				"on_end":
@@ -66,7 +66,7 @@
 						"owner"
 					],
 					"definedAt": [
-						"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:605"
+						"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:695"
 					]
 				}
 			}
@@ -159,11 +159,11 @@
 				"count": 7,
 				"callsites": [
 					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:118",
-					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:252",
-					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:316",
-					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:361",
-					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:444",
-					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:460"
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:265",
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:329",
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:386",
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:518",
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:534"
 				]
 			},
 			"EB1MinimapMarkColorType":
@@ -171,7 +171,7 @@
 				"luaName": "EB1MinimapMarkColorType",
 				"count": 1,
 				"callsites": [
-					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:242"
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:255"
 				]
 			},
 			"FB2Entity":
@@ -179,11 +179,11 @@
 				"luaName": "FB2Entity",
 				"count": 5,
 				"callsites": [
-					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:252",
-					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:316",
-					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:361",
-					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:444",
-					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:460"
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:265",
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:329",
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:386",
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:518",
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:534"
 				]
 			},
 			"FB2ScriptContext":
@@ -191,7 +191,7 @@
 				"luaName": "FB2ScriptContext",
 				"count": 1,
 				"callsites": [
-					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:326"
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:347"
 				]
 			},
 			"EB1ScriptReason":
@@ -199,7 +199,7 @@
 				"luaName": "EB1ScriptReason",
 				"count": 1,
 				"callsites": [
-					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:326"
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:347"
 				]
 			},
 			"FB1Execute":
@@ -207,7 +207,7 @@
 				"luaName": "FB1Execute",
 				"count": 1,
 				"callsites": [
-					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:329"
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:350"
 				]
 			},
 			"EB1BaseObject":
@@ -215,7 +215,7 @@
 				"luaName": "EB1BaseObject",
 				"count": 1,
 				"callsites": [
-					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:334"
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:355"
 				]
 			},
 			"EB1ExecuteType":
@@ -223,7 +223,7 @@
 				"luaName": "EB1ExecuteType",
 				"count": 1,
 				"callsites": [
-					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:335"
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:356"
 				]
 			},
 			"FB2Script_Character":
@@ -231,7 +231,7 @@
 				"luaName": "FB2Script_Character",
 				"count": 1,
 				"callsites": [
-					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:339"
+					"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:360"
 				]
 			}
 		}
@@ -272,7 +272,7 @@
 			},
 			"callsites": [
 				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B1/Main.lua:3",
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:589",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:679",
 				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/Main.lua:3"
 			]
 		},
@@ -311,7 +311,7 @@
 			"callsites": [
 				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:134",
 				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:208",
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:300"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:313"
 			]
 		},
 		"GetObjects":
@@ -348,20 +348,21 @@
 			},
 			"callsites": [
 				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:185",
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:559"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:632"
 			]
 		},
 		"GetLocatedSiteId":
 		{
 			"luaName": "GetLocatedSiteId",
-			"count": 2,
+			"count": 3,
 			"callStyleHistogram":
 			{
-				"colon": 2
+				"colon": 3
 			},
 			"callsites": [
 				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:199",
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:351"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:376",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:648"
 			]
 		},
 		"GetLocatedSiteDtId":
@@ -386,7 +387,7 @@
 			},
 			"callsites": [
 				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:209",
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:306"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:319"
 			]
 		},
 		"RemoveTrackedEntity":
@@ -401,6 +402,38 @@
 				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:226"
 			]
 		},
+		"GetEntityId":
+		{
+			"luaName": "GetEntityId",
+			"count": 8,
+			"callStyleHistogram":
+			{
+				"colon": 8
+			},
+			"callsites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:233",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:341",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:343",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:345",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:393",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:528",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:541",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:627"
+			]
+		},
+		"match":
+		{
+			"luaName": "match",
+			"count": 2,
+			"callStyleHistogram":
+			{
+				"colon": 2
+			},
+			"callsites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:236",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:237"
+			]
+		},
 		"AddTrackedEntity":
 		{
 			"luaName": "AddTrackedEntity",
@@ -410,31 +443,47 @@
 				"colon": 1
 			},
 			"callsites": [
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:242"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:255"
 			]
 		},
 		"find":
 		{
 			"luaName": "find",
-			"count": 1,
+			"count": 2,
 			"callStyleHistogram":
 			{
-				"colon": 1
+				"colon": 2
 			},
 			"callsites": [
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:263"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:276",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:420"
 			]
 		},
 		"sub":
 		{
 			"luaName": "sub",
-			"count": 1,
+			"count": 2,
 			"callStyleHistogram":
 			{
-				"colon": 1
+				"colon": 2
 			},
 			"callsites": [
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:266"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:279",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:432"
+			]
+		},
+		"AddBuff":
+		{
+			"luaName": "AddBuff",
+			"count": 3,
+			"callStyleHistogram":
+			{
+				"colon": 3
+			},
+			"callsites": [
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:334",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:390",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:522"
 			]
 		},
 		"RemoveBuff":
@@ -446,25 +495,8 @@
 				"colon": 2
 			},
 			"callsites": [
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:320",
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:464"
-			]
-		},
-		"GetEntityId":
-		{
-			"luaName": "GetEntityId",
-			"count": 6,
-			"callStyleHistogram":
-			{
-				"colon": 6
-			},
-			"callsites": [
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:323",
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:324",
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:368",
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:454",
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:467",
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:553"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:336",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:538"
 			]
 		},
 		"FB2ScriptContext":
@@ -476,7 +508,7 @@
 				"dot": 1
 			},
 			"callsites": [
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:326"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:347"
 			]
 		},
 		"FB1Execute":
@@ -488,7 +520,7 @@
 				"dot": 1
 			},
 			"callsites": [
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:329"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:350"
 			]
 		},
 		"IsIndoor":
@@ -500,20 +532,7 @@
 				"colon": 1
 			},
 			"callsites": [
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:345"
-			]
-		},
-		"AddBuff":
-		{
-			"luaName": "AddBuff",
-			"count": 2,
-			"callStyleHistogram":
-			{
-				"colon": 2
-			},
-			"callsites": [
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:365",
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:448"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:370"
 			]
 		},
 		"TryCancelFreelanceOrderByEntityId":
@@ -525,20 +544,21 @@
 				"colon": 1
 			},
 			"callsites": [
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:372"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:397"
 			]
 		},
 		"GetObjectSelectionSetId":
 		{
 			"luaName": "GetObjectSelectionSetId",
-			"count": 2,
+			"count": 3,
 			"callStyleHistogram":
 			{
-				"colon": 2
+				"colon": 3
 			},
 			"callsites": [
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:401",
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:419"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:418",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:468",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:493"
 			]
 		},
 		"ChangeState":
@@ -550,8 +570,8 @@
 				"colon": 2
 			},
 			"callsites": [
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:406",
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:428"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:480",
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:502"
 			]
 		},
 		"SetDustyValue":
@@ -563,7 +583,7 @@
 				"colon": 1
 			},
 			"callsites": [
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:423"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:497"
 			]
 		},
 		"SpawnDusty":
@@ -575,7 +595,7 @@
 				"colon": 1
 			},
 			"callsites": [
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:437"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:511"
 			]
 		},
 		"GetActiveOrderInstance":
@@ -587,7 +607,7 @@
 				"colon": 1
 			},
 			"callsites": [
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:520"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:594"
 			]
 		},
 		"GetBoundSiteId":
@@ -599,7 +619,7 @@
 				"colon": 1
 			},
 			"callsites": [
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:563"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:636"
 			]
 		},
 		"on_tick":
@@ -611,7 +631,7 @@
 				"dot": 1
 			},
 			"callsites": [
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:596"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:686"
 			]
 		},
 		"on_end":
@@ -623,7 +643,7 @@
 				"dot": 1
 			},
 			"callsites": [
-				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:605"
+				"F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/workspace/lua/B2/BlueCollar/Controller.lua:695"
 			]
 		}
 	}

@@ -305,6 +305,308 @@
 			"Method": "Append",
 			"Query": "Buff",
 			"Value": {
+				"Id": "BC_Buff_CleanReview_3",
+				"Comment": "Blue Collar license notice",
+				"BuffBasicInfo": {
+					"IsEssential": true,
+					"Duration": 120,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "Mobile_Icon_Freelance_UIT"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "mod_ActivityFeed_BC_CleanReview_TitleTextId",
+					"ReasonTextId": "mod_ActivityFeed_BC_CleanReview_DescriptionTextId",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [
+					"BC_Script_CleanVerdict_3"
+				],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_CleanReview_4",
+				"Comment": "Blue Collar license notice",
+				"BuffBasicInfo": {
+					"IsEssential": true,
+					"Duration": 120,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "Mobile_Icon_Freelance_UIT"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "mod_ActivityFeed_BC_CleanReview_TitleTextId",
+					"ReasonTextId": "mod_ActivityFeed_BC_CleanReview_DescriptionTextId",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [
+					"BC_Script_CleanVerdict_4"
+				],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_CleanReview_5",
+				"Comment": "Blue Collar license notice",
+				"BuffBasicInfo": {
+					"IsEssential": true,
+					"Duration": 120,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "Mobile_Icon_Freelance_UIT"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "mod_ActivityFeed_BC_CleanReview_TitleTextId",
+					"ReasonTextId": "mod_ActivityFeed_BC_CleanReview_DescriptionTextId",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [
+					"BC_Script_CleanVerdict_5"
+				],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_CleanReview_6",
+				"Comment": "Blue Collar license notice",
+				"BuffBasicInfo": {
+					"IsEssential": true,
+					"Duration": 120,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "Mobile_Icon_Freelance_UIT"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "mod_ActivityFeed_BC_CleanReview_TitleTextId",
+					"ReasonTextId": "mod_ActivityFeed_BC_CleanReview_DescriptionTextId",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [
+					"BC_Script_CleanVerdict_6"
+				],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_CleanPleased",
+				"Comment": "Blue Collar license notice",
+				"BuffBasicInfo": {
+					"IsEssential": true,
+					"Duration": 5,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "Mobile_Icon_Freelance_UIT"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "mod_ActivityFeed_BC_CleanPleased_TitleTextId",
+					"ReasonTextId": "mod_ActivityFeed_BC_CleanPleased_DescriptionTextId",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_CleanUnhappy",
+				"Comment": "Blue Collar license notice",
+				"BuffBasicInfo": {
+					"IsEssential": true,
+					"Duration": 5,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "Mobile_Icon_Freelance_UIT"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "mod_ActivityFeed_BC_CleanUnhappy_TitleTextId",
+					"ReasonTextId": "mod_ActivityFeed_BC_CleanUnhappy_DescriptionTextId",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_TradeSuccess",
+				"Comment": "Blue Collar license notice",
+				"BuffBasicInfo": {
+					"IsEssential": true,
+					"Duration": 5,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "Mobile_Icon_Freelance_UIT"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "mod_ActivityFeed_BC_Success_TitleTextId",
+					"ReasonTextId": "mod_ActivityFeed_BC_Success_DescriptionTextId",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
 				"Id": "BC_Buff_AtClientHome",
 				"Comment": "Blue Collar hidden flag: ",
 				"BuffBasicInfo": {

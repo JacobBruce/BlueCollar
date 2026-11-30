@@ -11,7 +11,7 @@
 				"Comment": "Blue Collar freelance tab",
 				"NameTextId": "mod_FreelanceCategory_BC_BlueCollar_NameTextId",
 				"IconId": "None",
-				"SuccessActivityFeedId": "BC_Feed_Success",
+				"SuccessActivityFeedId": "None",
 				"FailActivityFeedId": "BC_Feed_Fail",
 				"CancelActivityFeedId": "BC_Feed_Cancel",
 				"DifficultyRules": [

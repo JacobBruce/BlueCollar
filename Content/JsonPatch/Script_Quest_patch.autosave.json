@@ -72,6 +72,424 @@
 				]
 			},
 			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_Quest",
+			"Value": {
+				"Id": "BC_Script_TradeSuccess",
+				"Comment": "Tell a licensed worker the client was pleased",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_TradeSuccess",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_Quest",
+			"Value": {
+				"Id": "BC_Script_CleanReview_3",
+				"Comment": "Start the review for a clean that expects Housework 3",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_CleanReview_3",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_Quest",
+			"Value": {
+				"Id": "BC_Script_CleanVerdict_3",
+				"Comment": "Review a clean when Housework is below 3",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [
+							{
+								"BaseObject": "Self",
+								"Command": "CompareSkill",
+								"CompareType": "Less",
+								"UseHand": "Default",
+								"S1": "Housework",
+								"S2": "None",
+								"F1": 3,
+								"F2": 0
+							}
+						],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_CleanUnhappy",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							},
+							{
+								"BaseObject": "Self",
+								"Command": "AddCurrency",
+								"S1": "Money",
+								"S2": "None",
+								"F1": -100,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					},
+					{
+						"IfType": "If",
+						"Conditions": [
+							{
+								"BaseObject": "Self",
+								"Command": "CompareSkill",
+								"CompareType": "GreaterOrEqual",
+								"UseHand": "Default",
+								"S1": "Housework",
+								"S2": "None",
+								"F1": 3,
+								"F2": 0
+							}
+						],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_CleanPleased",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_Quest",
+			"Value": {
+				"Id": "BC_Script_CleanReview_4",
+				"Comment": "Start the review for a clean that expects Housework 4",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_CleanReview_4",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_Quest",
+			"Value": {
+				"Id": "BC_Script_CleanVerdict_4",
+				"Comment": "Review a clean when Housework is below 4",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [
+							{
+								"BaseObject": "Self",
+								"Command": "CompareSkill",
+								"CompareType": "Less",
+								"UseHand": "Default",
+								"S1": "Housework",
+								"S2": "None",
+								"F1": 4,
+								"F2": 0
+							}
+						],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_CleanUnhappy",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							},
+							{
+								"BaseObject": "Self",
+								"Command": "AddCurrency",
+								"S1": "Money",
+								"S2": "None",
+								"F1": -100,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					},
+					{
+						"IfType": "If",
+						"Conditions": [
+							{
+								"BaseObject": "Self",
+								"Command": "CompareSkill",
+								"CompareType": "GreaterOrEqual",
+								"UseHand": "Default",
+								"S1": "Housework",
+								"S2": "None",
+								"F1": 4,
+								"F2": 0
+							}
+						],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_CleanPleased",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_Quest",
+			"Value": {
+				"Id": "BC_Script_CleanReview_5",
+				"Comment": "Start the review for a clean that expects Housework 5",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_CleanReview_5",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_Quest",
+			"Value": {
+				"Id": "BC_Script_CleanVerdict_5",
+				"Comment": "Review a clean when Housework is below 5",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [
+							{
+								"BaseObject": "Self",
+								"Command": "CompareSkill",
+								"CompareType": "Less",
+								"UseHand": "Default",
+								"S1": "Housework",
+								"S2": "None",
+								"F1": 5,
+								"F2": 0
+							}
+						],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_CleanUnhappy",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							},
+							{
+								"BaseObject": "Self",
+								"Command": "AddCurrency",
+								"S1": "Money",
+								"S2": "None",
+								"F1": -100,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					},
+					{
+						"IfType": "If",
+						"Conditions": [
+							{
+								"BaseObject": "Self",
+								"Command": "CompareSkill",
+								"CompareType": "GreaterOrEqual",
+								"UseHand": "Default",
+								"S1": "Housework",
+								"S2": "None",
+								"F1": 5,
+								"F2": 0
+							}
+						],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_CleanPleased",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_Quest",
+			"Value": {
+				"Id": "BC_Script_CleanReview_6",
+				"Comment": "Start the review for a clean that expects Housework 6",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_CleanReview_6",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_Quest",
+			"Value": {
+				"Id": "BC_Script_CleanVerdict_6",
+				"Comment": "Review a clean when Housework is below 6",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [
+							{
+								"BaseObject": "Self",
+								"Command": "CompareSkill",
+								"CompareType": "Less",
+								"UseHand": "Default",
+								"S1": "Housework",
+								"S2": "None",
+								"F1": 6,
+								"F2": 0
+							}
+						],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_CleanUnhappy",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							},
+							{
+								"BaseObject": "Self",
+								"Command": "AddCurrency",
+								"S1": "Money",
+								"S2": "None",
+								"F1": -100,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					},
+					{
+						"IfType": "If",
+						"Conditions": [
+							{
+								"BaseObject": "Self",
+								"Command": "CompareSkill",
+								"CompareType": "GreaterOrEqual",
+								"UseHand": "Default",
+								"S1": "Housework",
+								"S2": "None",
+								"F1": 6,
+								"F2": 0
+							}
+						],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_CleanPleased",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
 		}
 	]
 }

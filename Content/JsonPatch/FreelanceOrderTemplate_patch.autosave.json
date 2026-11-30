@@ -28,7 +28,9 @@
 				],
 				"DecisionFlowId": "None",
 				"StartScriptIds": [],
-				"SuccessScriptIds": [],
+				"SuccessScriptIds": [
+					"BC_Script_TradeSuccess"
+				],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
 				"TimeLimitMinutes": 150
@@ -60,7 +62,9 @@
 				],
 				"DecisionFlowId": "None",
 				"StartScriptIds": [],
-				"SuccessScriptIds": [],
+				"SuccessScriptIds": [
+					"BC_Script_TradeSuccess"
+				],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
 				"TimeLimitMinutes": 120
@@ -92,7 +96,9 @@
 				],
 				"DecisionFlowId": "None",
 				"StartScriptIds": [],
-				"SuccessScriptIds": [],
+				"SuccessScriptIds": [
+					"BC_Script_TradeSuccess"
+				],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
 				"TimeLimitMinutes": 180
@@ -124,7 +130,9 @@
 				],
 				"DecisionFlowId": "None",
 				"StartScriptIds": [],
-				"SuccessScriptIds": [],
+				"SuccessScriptIds": [
+					"BC_Script_TradeSuccess"
+				],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
 				"TimeLimitMinutes": 240
@@ -156,7 +164,9 @@
 				],
 				"DecisionFlowId": "None",
 				"StartScriptIds": [],
-				"SuccessScriptIds": [],
+				"SuccessScriptIds": [
+					"BC_Script_CleanReview_3"
+				],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
 				"TimeLimitMinutes": 120
@@ -188,7 +198,9 @@
 				],
 				"DecisionFlowId": "None",
 				"StartScriptIds": [],
-				"SuccessScriptIds": [],
+				"SuccessScriptIds": [
+					"BC_Script_CleanReview_4"
+				],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
 				"TimeLimitMinutes": 180
@@ -220,7 +232,9 @@
 				],
 				"DecisionFlowId": "None",
 				"StartScriptIds": [],
-				"SuccessScriptIds": [],
+				"SuccessScriptIds": [
+					"BC_Script_CleanReview_5"
+				],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
 				"TimeLimitMinutes": 240
@@ -252,7 +266,9 @@
 				],
 				"DecisionFlowId": "None",
 				"StartScriptIds": [],
-				"SuccessScriptIds": [],
+				"SuccessScriptIds": [
+					"BC_Script_CleanReview_6"
+				],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
 				"TimeLimitMinutes": 300
@@ -284,7 +300,9 @@
 				],
 				"DecisionFlowId": "None",
 				"StartScriptIds": [],
-				"SuccessScriptIds": [],
+				"SuccessScriptIds": [
+					"BC_Script_TradeSuccess"
+				],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
 				"TimeLimitMinutes": 120
@@ -316,7 +334,9 @@
 				],
 				"DecisionFlowId": "None",
 				"StartScriptIds": [],
-				"SuccessScriptIds": [],
+				"SuccessScriptIds": [
+					"BC_Script_TradeSuccess"
+				],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
 				"TimeLimitMinutes": 120
@@ -348,7 +368,9 @@
 				],
 				"DecisionFlowId": "None",
 				"StartScriptIds": [],
-				"SuccessScriptIds": [],
+				"SuccessScriptIds": [
+					"BC_Script_TradeSuccess"
+				],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
 				"TimeLimitMinutes": 150
@@ -380,7 +402,9 @@
 				],
 				"DecisionFlowId": "None",
 				"StartScriptIds": [],
-				"SuccessScriptIds": [],
+				"SuccessScriptIds": [
+					"BC_Script_TradeSuccess"
+				],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
 				"TimeLimitMinutes": 180
@@ -412,7 +436,9 @@
 				],
 				"DecisionFlowId": "None",
 				"StartScriptIds": [],
-				"SuccessScriptIds": [],
+				"SuccessScriptIds": [
+					"BC_Script_TradeSuccess"
+				],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
 				"TimeLimitMinutes": 240

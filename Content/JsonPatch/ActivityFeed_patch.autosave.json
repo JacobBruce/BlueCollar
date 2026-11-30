@@ -126,6 +126,125 @@
 			"Method": "Append",
 			"Query": "ActivityFeed",
 			"Value": {
+				"Id": "BC_Buff_CleanReview_3",
+				"Comment": "Blue Collar status update",
+				"Trigger": "Buff",
+				"Category": "Category_Personal",
+				"Type": "IconAndReceiver",
+				"IconId": "Mobile_Icon_Freelance_UIT",
+				"TitleTextId": "mod_ActivityFeed_BC_CleanReview_TitleTextId",
+				"DescriptionTextId": "mod_ActivityFeed_BC_CleanReview_DescriptionTextId",
+				"SpeechBubbleTextId": "",
+				"ButtonId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ActivityFeed",
+			"Value": {
+				"Id": "BC_Buff_CleanReview_4",
+				"Comment": "Blue Collar status update",
+				"Trigger": "Buff",
+				"Category": "Category_Personal",
+				"Type": "IconAndReceiver",
+				"IconId": "Mobile_Icon_Freelance_UIT",
+				"TitleTextId": "mod_ActivityFeed_BC_CleanReview_TitleTextId",
+				"DescriptionTextId": "mod_ActivityFeed_BC_CleanReview_DescriptionTextId",
+				"SpeechBubbleTextId": "",
+				"ButtonId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ActivityFeed",
+			"Value": {
+				"Id": "BC_Buff_CleanReview_5",
+				"Comment": "Blue Collar status update",
+				"Trigger": "Buff",
+				"Category": "Category_Personal",
+				"Type": "IconAndReceiver",
+				"IconId": "Mobile_Icon_Freelance_UIT",
+				"TitleTextId": "mod_ActivityFeed_BC_CleanReview_TitleTextId",
+				"DescriptionTextId": "mod_ActivityFeed_BC_CleanReview_DescriptionTextId",
+				"SpeechBubbleTextId": "",
+				"ButtonId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ActivityFeed",
+			"Value": {
+				"Id": "BC_Buff_CleanReview_6",
+				"Comment": "Blue Collar status update",
+				"Trigger": "Buff",
+				"Category": "Category_Personal",
+				"Type": "IconAndReceiver",
+				"IconId": "Mobile_Icon_Freelance_UIT",
+				"TitleTextId": "mod_ActivityFeed_BC_CleanReview_TitleTextId",
+				"DescriptionTextId": "mod_ActivityFeed_BC_CleanReview_DescriptionTextId",
+				"SpeechBubbleTextId": "",
+				"ButtonId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ActivityFeed",
+			"Value": {
+				"Id": "BC_Buff_CleanPleased",
+				"Comment": "Blue Collar status update",
+				"Trigger": "Buff",
+				"Category": "Category_Personal",
+				"Type": "IconAndReceiver",
+				"IconId": "Mobile_Icon_Freelance_UIT",
+				"TitleTextId": "mod_ActivityFeed_BC_CleanPleased_TitleTextId",
+				"DescriptionTextId": "mod_ActivityFeed_BC_CleanPleased_DescriptionTextId",
+				"SpeechBubbleTextId": "",
+				"ButtonId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ActivityFeed",
+			"Value": {
+				"Id": "BC_Buff_CleanUnhappy",
+				"Comment": "Blue Collar status update",
+				"Trigger": "Buff",
+				"Category": "Category_Personal",
+				"Type": "IconAndReceiver",
+				"IconId": "Mobile_Icon_Freelance_UIT",
+				"TitleTextId": "mod_ActivityFeed_BC_CleanUnhappy_TitleTextId",
+				"DescriptionTextId": "mod_ActivityFeed_BC_CleanUnhappy_DescriptionTextId",
+				"SpeechBubbleTextId": "",
+				"ButtonId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ActivityFeed",
+			"Value": {
+				"Id": "BC_Buff_TradeSuccess",
+				"Comment": "Blue Collar status update",
+				"Trigger": "Buff",
+				"Category": "Category_Personal",
+				"Type": "IconAndReceiver",
+				"IconId": "Mobile_Icon_Freelance_UIT",
+				"TitleTextId": "mod_ActivityFeed_BC_Success_TitleTextId",
+				"DescriptionTextId": "mod_ActivityFeed_BC_Success_DescriptionTextId",
+				"SpeechBubbleTextId": "",
+				"ButtonId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ActivityFeed",
+			"Value": {
 				"Id": "BC_Feed_Success",
 				"Comment": "Blue Collar status update",
 				"Trigger": "Custom",
