@@ -41,11 +41,11 @@
 			"Method": "Append",
 			"Query": "FreelanceOrderTemplate",
 			"Value": {
-				"Id": "BC_Order_PlumbingWashstand",
+				"Id": "BC_Order_PlumbingBath",
 				"Comment": "Blue Collar freelance listing",
 				"CategoryId": "BC_BlueCollar",
-				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_PlumbingWashstand_OrderTitleTextId",
-				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_PlumbingWashstand_OrderDescriptionTextId",
+				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_PlumbingBath_OrderTitleTextId",
+				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_PlumbingBath_OrderDescriptionTextId",
 				"Difficulty": "Easy",
 				"Condition": {
 					"RequiredLicenseId": "BC_License_Plumbing",
@@ -54,7 +54,7 @@
 					"EndHour": 17
 				},
 				"OrderQuestIds": [
-					"BC_OrderQuest_PlumbingWashstand"
+					"BC_OrderQuest_PlumbingBath"
 				],
 				"AvailableCityIds": [
 					"Gangnam_Map",

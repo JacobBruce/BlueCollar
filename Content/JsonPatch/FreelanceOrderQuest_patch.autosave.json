@@ -39,7 +39,7 @@
 			"Method": "Append",
 			"Query": "FreelanceOrderQuest",
 			"Value": {
-				"Id": "BC_OrderQuest_PlumbingWashstand",
+				"Id": "BC_OrderQuest_PlumbingBath",
 				"Comment": "Blue Collar freelance objective",
 				"ClientPool": {
 					"ClientRequestInfos": [
@@ -52,7 +52,7 @@
 							"RequestTargets": [
 								{
 									"TargetType": "SpecificObject",
-									"S1": "Washstand01",
+									"S1": "Bath01",
 									"S2": "None"
 								}
 							]
@@ -62,7 +62,7 @@
 				"RecipientPool": {
 					"RecipientInfos": []
 				},
-				"MissionQuestId": "BC_Quest_PlumbingWashstand",
+				"MissionQuestId": "BC_Quest_PlumbingBath",
 				"WhiteListBuffId": "None"
 			},
 			"Enabled": true

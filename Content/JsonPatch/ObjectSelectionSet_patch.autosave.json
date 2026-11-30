@@ -53,12 +53,6 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "ObjectSelectionSet[Id=Bath01].SelectionSets[StateGroupId=Normal].InteractionBagList",
-			"Value": "BC_Clean_Bath",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
 			"Query": "ObjectSelectionSet[Id=WashingMachine01].SelectionSets[StateGroupId=Normal].InteractionBagList",
 			"Value": "BC_Clean_Laundry",
 			"Enabled": true

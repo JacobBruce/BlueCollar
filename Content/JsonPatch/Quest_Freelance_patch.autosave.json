@@ -51,7 +51,7 @@
 			"Method": "Append",
 			"Query": "Quest_Freelance",
 			"Value": {
-				"Id": "BC_Quest_PlumbingWashstand",
+				"Id": "BC_Quest_PlumbingBath",
 				"Comment": "Blue Collar freelance objective",
 				"IsLazyComplete": false,
 				"bIsSequentialMission": true,
@@ -65,7 +65,7 @@
 						"ExpireTime": 120,
 						"QuestTask": [
 							{
-								"MissionDtId": "BC_Mission_PlumbingWashstand_Go",
+								"MissionDtId": "BC_Mission_PlumbingBath_Go",
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
 								"TargetFilterId": "FreelanceOrderClient"
@@ -79,7 +79,7 @@
 						"ExpireTime": 120,
 						"QuestTask": [
 							{
-								"MissionDtId": "BC_Mission_PlumbingWashstand_Step1",
+								"MissionDtId": "BC_Mission_PlumbingBath_Step1",
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
 								"TargetFilterId": "None"

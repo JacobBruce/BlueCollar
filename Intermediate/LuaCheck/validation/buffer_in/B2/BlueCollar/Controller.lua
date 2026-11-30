@@ -375,6 +375,41 @@ local function callOff(character, buffId)
 	print("[BlueCollar] Job called off: " .. buffId)
 end
 
+local REPAIRS = {
+	BC_Order_PlumbingSink = "SinkBowl01",
+	BC_Order_PlumbingBath = "Bath01",
+	BC_Order_PlumbingToilet = "Toilet01",
+	BC_Order_ElectricalTelevision = "TV01",
+	BC_Order_ElectricalMicrowave = "Microwave01",
+	BC_Order_ElectricalFridge = "Fridge01",
+}
+
+local function prepareRepair(order, character, siteId)
+	local selection = REPAIRS[tostring(order.TemplateId)]
+	if selection == nil then
+		return
+	end
+	local key = tostring(idValue(order.OrderInstanceId) or order.TemplateId) .. ":repair"
+	if preparedOrders[key] then
+		return
+	end
+	local broke = false
+	forEachSiteObject(siteId, function(object)
+		if broke then
+			return
+		end
+		if tostring(object:GetObjectSelectionSetId() or "") ~= selection then
+			return
+		end
+		local state = component(object, "State", 12)
+		if state ~= nil then
+			state:ChangeState("Broken", "Broken", character:GetEntityId())
+			broke = true
+		end
+	end)
+	preparedOrders[key] = true
+end
+
 local function prepareCleanHouse(order, character, siteId)
 	local key = tostring(idValue(order.OrderInstanceId) or order.TemplateId)
 	if preparedOrders[key] then
@@ -531,6 +566,8 @@ local function updateJob(seconds)
 		if homeOk and sameId(homeId, siteId) then
 			callOff(character, "BC_Buff_PrankJob")
 		elseif siteName == "RedCity_Residence_Free04" or (siteName ~= nil and tostring(siteName):find("Empty", 1, true)) then
+			-- Free04 is 2008 Oakridge Drive. Its id says Free, but the lot is blank.
+			-- A house built on that lot keeps this id, so the job stays called off.
 			callOff(character, "BC_Buff_WrongAddress")
 		end
 	end
@@ -539,6 +576,9 @@ local function updateJob(seconds)
 	local atClient = arrived and indoorsAt(character, siteId)
 	if atClient and tostring(order.TemplateId):sub(1, 16) == "BC_Order_Cleaner" then
 		prepareCleanHouse(order, character, siteId)
+	end
+	if atClient then
+		prepareRepair(order, character, siteId)
 	end
 	job.buffTimer = job.buffTimer - seconds
 	logPlace(character, siteId, atClient, setAtClient(character, atClient))

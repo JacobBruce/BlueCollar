@@ -17,8 +17,8 @@
 		},
 		{
 			"Method": "Append",
-			"Query": "InteractionBag[Id=Object_Washstand01_Repair].InteractionBagTags",
-			"Value": "BC_Repair_Washstand",
+			"Query": "InteractionBag[Id=Object_Bath01_Repair].InteractionBagTags",
+			"Value": "BC_Repair_Bath",
 			"Enabled": true
 		},
 		{
@@ -31,12 +31,6 @@
 			"Method": "Append",
 			"Query": "InteractionBag[Id=TV01_Repair].InteractionBagTags",
 			"Value": "BC_Repair_Television",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag[Id=Object_Repair_Electric].InteractionBagTags",
-			"Value": "BC_Repair_Microwave",
 			"Enabled": true
 		},
 		{
@@ -55,6 +49,18 @@
 			"Method": "Append",
 			"Query": "InteractionBag[Id=Clean_TrashCan02_Home].InteractionBagTags",
 			"Value": "BC_CleanChore",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag[Id=Clean_Bath01].InteractionBagTags",
+			"Value": "BC_CleanChore",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag[Id=Object_SinkBowl01_Repair].InteractionBagTags",
+			"Value": "BC_Repair_Microwave",
 			"Enabled": true
 		},
 		{
@@ -189,108 +195,6 @@
 			"Method": "Append",
 			"Query": "InteractionBag[Id=BC_CleanHome].InteractionEnableConditionIds",
 			"Value": "BC_C_AtClientHome",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag",
-			"Value": {
-				"Id": "BC_Clean_Bath",
-				"Comment": "Clean the bath",
-				"InteractionRewards": [
-					{
-						"StatId": "None",
-						"Reward": 0,
-						"Tier": "Invalid"
-					}
-				],
-				"PreferenceRewards": [],
-				"InteractionBagTags": [
-					"BC_CleanChore"
-				],
-				"AddOnAnimId": "None",
-				"TPOTags": [],
-				"CustomTPOPlanTag": "None",
-				"AutonomyGroupTag": "None",
-				"GroupID": "None",
-				"PostureGroupId": "StandGroup",
-				"InteractionBagCategory": "None",
-				"StrongEmotionFilters": [],
-				"EnqueueConditionIds": [],
-				"InteractionVisibleConditionIds": [
-					"BC_C_AtClientHome"
-				],
-				"InteractionEnableConditionIds": [
-					"BC_C_AtClientHome"
-				],
-				"AutonomyTimeRanges": [],
-				"AgingConditionFlags": 504,
-				"AutonomyAgingConditionFlags": 0,
-				"ZoiGroupFlags": 0,
-				"ZoiGroupRotationCoopId": "None",
-				"bAddSameInteractionToGroupMember": false,
-				"CompetitionRuleId": "None",
-				"RepeatCount": 1,
-				"InteractionSequence": [
-					{
-						"Id": "None",
-						"Probability": 1,
-						"bSequencial": false,
-						"EnableConditionId": "None",
-						"SequenceStartInfos": [],
-						"MainInteractionId": "None",
-						"InteractionInfos": [
-							{
-								"InteractionId": "Clean_Bath01",
-								"Label": "B",
-								"SuccessNextLabel": "None",
-								"FailNextLabel": "None",
-								"bIsOptional": false
-							}
-						],
-						"CoopId": "None",
-						"bIsTalk": false,
-						"NextInteractionBagId": "None"
-					}
-				],
-				"DisplayInfo": {
-					"DisplayCategoryTextId": "InteractionBag_DisplayInfo_Clean_Bath01_DisplayCategoryTextId",
-					"DisplayTextId": "InteractionBag_DisplayInfo_Clean_Bath01_DisplayTextId",
-					"OverrideQueueTextId": "",
-					"Icon": "None",
-					"InteractionQueueIcon": "None",
-					"PanelIcon": "None",
-					"PanelIconId": "Skill_Icon_Housework",
-					"PanelIconColorId": "None",
-					"LeftMarkerId": "None",
-					"PanelIconWithBG": {
-						"IconId": "None",
-						"BGColor1Id": "None",
-						"BGColor2Id": "None"
-					},
-					"bHideUI": false
-				},
-				"bRejectable": false,
-				"bUniqueInQueue": false,
-				"bForFixedDesk": false,
-				"bNonCancelable": false,
-				"SelectedScriptId": "None",
-				"StartScriptIds": [],
-				"FinishScriptIds": [],
-				"StartHowlingInfos": [],
-				"ConsumeCurrencyId": "None",
-				"ConsumeCurrencyValue": 0,
-				"bIgnoreConsumeCurrencyCheck": false,
-				"bGhostAvailable": false,
-				"AutonomyCooltimeMin": 0,
-				"bAlwaysExposeToSLM": false,
-				"AutonomySLMCooltimeMin": 0,
-				"ActionsPerformedInThePastHourText": "None",
-				"ActionHintText": "None",
-				"CurrentStateHintText": "None",
-				"ActionHintTextForSLM": "None",
-				"ActionHintTextList": "None"
-			},
 			"Enabled": true
 		},
 		{

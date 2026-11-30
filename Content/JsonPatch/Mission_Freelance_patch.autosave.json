@@ -49,7 +49,7 @@
 			"Method": "Append",
 			"Query": "Mission_Freelance",
 			"Value": {
-				"Id": "BC_Mission_PlumbingWashstand_Go",
+				"Id": "BC_Mission_PlumbingBath_Go",
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
@@ -70,17 +70,17 @@
 			"Method": "Append",
 			"Query": "Mission_Freelance",
 			"Value": {
-				"Id": "BC_Mission_PlumbingWashstand_Step1",
+				"Id": "BC_Mission_PlumbingBath_Step1",
 				"Comment": "Blue Collar freelance objective",
 				"Conditions": [
 					{
 						"listkey": "1",
 						"ConditionType": "InteractionBagCount",
 						"GoalCount": 1,
-						"ConditionId1": "BC_Repair_Washstand",
+						"ConditionId1": "BC_Repair_Bath",
 						"ConditionId2": "None",
 						"ConditionInt": 0,
-						"DescTextId": "mod_Mission_BC_PlumbingWashstand_DescTextId"
+						"DescTextId": "mod_Mission_BC_PlumbingBath_DescTextId"
 					}
 				],
 				"IsTargetEntityMission": false
