@@ -103,6 +103,38 @@
 			"Method": "Append",
 			"Query": "FreelanceOrderQuest",
 			"Value": {
+				"Id": "BC_OrderQuest_PlumbingBoth",
+				"Comment": "Blue Collar freelance objective",
+				"ClientPool": {
+					"ClientRequestInfos": [
+						{
+							"ClientInfo": {
+								"ClientType": "NPC",
+								"S1": "None",
+								"S2": "TPO_Site_Home"
+							},
+							"RequestTargets": [
+								{
+									"TargetType": "SpecificObject",
+									"S1": "SinkBowl01",
+									"S2": "None"
+								}
+							]
+						}
+					]
+				},
+				"RecipientPool": {
+					"RecipientInfos": []
+				},
+				"MissionQuestId": "BC_Quest_PlumbingBoth",
+				"WhiteListBuffId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderQuest",
+			"Value": {
 				"Id": "BC_OrderQuest_CleanerQuick",
 				"Comment": "Blue Collar freelance objective",
 				"ClientPool": {
@@ -199,7 +231,7 @@
 			"Method": "Append",
 			"Query": "FreelanceOrderQuest",
 			"Value": {
-				"Id": "BC_OrderQuest_ElectricalTelevision",
+				"Id": "BC_OrderQuest_CleanerFull",
 				"Comment": "Blue Collar freelance objective",
 				"ClientPool": {
 					"ClientRequestInfos": [
@@ -212,7 +244,7 @@
 							"RequestTargets": [
 								{
 									"TargetType": "SpecificObject",
-									"S1": "TV01",
+									"S1": "SinkBowl01",
 									"S2": "None"
 								}
 							]
@@ -222,39 +254,7 @@
 				"RecipientPool": {
 					"RecipientInfos": []
 				},
-				"MissionQuestId": "BC_Quest_ElectricalTelevision",
-				"WhiteListBuffId": "None"
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "FreelanceOrderQuest",
-			"Value": {
-				"Id": "BC_OrderQuest_ElectricalMicrowave",
-				"Comment": "Blue Collar freelance objective",
-				"ClientPool": {
-					"ClientRequestInfos": [
-						{
-							"ClientInfo": {
-								"ClientType": "NPC",
-								"S1": "None",
-								"S2": "TPO_Site_Home"
-							},
-							"RequestTargets": [
-								{
-									"TargetType": "SpecificObject",
-									"S1": "Microwave01",
-									"S2": "None"
-								}
-							]
-						}
-					]
-				},
-				"RecipientPool": {
-					"RecipientInfos": []
-				},
-				"MissionQuestId": "BC_Quest_ElectricalMicrowave",
+				"MissionQuestId": "BC_Quest_CleanerFull",
 				"WhiteListBuffId": "None"
 			},
 			"Enabled": true
@@ -287,6 +287,134 @@
 					"RecipientInfos": []
 				},
 				"MissionQuestId": "BC_Quest_ElectricalFridge",
+				"WhiteListBuffId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderQuest",
+			"Value": {
+				"Id": "BC_OrderQuest_ElectricalPC",
+				"Comment": "Blue Collar freelance objective",
+				"ClientPool": {
+					"ClientRequestInfos": [
+						{
+							"ClientInfo": {
+								"ClientType": "NPC",
+								"S1": "None",
+								"S2": "TPO_Site_Home"
+							},
+							"RequestTargets": [
+								{
+									"TargetType": "SpecificObject",
+									"S1": "Computer01",
+									"S2": "None"
+								}
+							]
+						}
+					]
+				},
+				"RecipientPool": {
+					"RecipientInfos": []
+				},
+				"MissionQuestId": "BC_Quest_ElectricalPC",
+				"WhiteListBuffId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderQuest",
+			"Value": {
+				"Id": "BC_OrderQuest_ElectricalTelevision",
+				"Comment": "Blue Collar freelance objective",
+				"ClientPool": {
+					"ClientRequestInfos": [
+						{
+							"ClientInfo": {
+								"ClientType": "NPC",
+								"S1": "None",
+								"S2": "TPO_Site_Home"
+							},
+							"RequestTargets": [
+								{
+									"TargetType": "SpecificObject",
+									"S1": "TV01",
+									"S2": "None"
+								}
+							]
+						}
+					]
+				},
+				"RecipientPool": {
+					"RecipientInfos": []
+				},
+				"MissionQuestId": "BC_Quest_ElectricalTelevision",
+				"WhiteListBuffId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderQuest",
+			"Value": {
+				"Id": "BC_OrderQuest_ElectricalRange",
+				"Comment": "Blue Collar freelance objective",
+				"ClientPool": {
+					"ClientRequestInfos": [
+						{
+							"ClientInfo": {
+								"ClientType": "NPC",
+								"S1": "None",
+								"S2": "TPO_Site_Home"
+							},
+							"RequestTargets": [
+								{
+									"TargetType": "SpecificObject",
+									"S1": "KitchenRange01",
+									"S2": "None"
+								}
+							]
+						}
+					]
+				},
+				"RecipientPool": {
+					"RecipientInfos": []
+				},
+				"MissionQuestId": "BC_Quest_ElectricalRange",
+				"WhiteListBuffId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderQuest",
+			"Value": {
+				"Id": "BC_OrderQuest_ElectricalBoth",
+				"Comment": "Blue Collar freelance objective",
+				"ClientPool": {
+					"ClientRequestInfos": [
+						{
+							"ClientInfo": {
+								"ClientType": "NPC",
+								"S1": "None",
+								"S2": "TPO_Site_Home"
+							},
+							"RequestTargets": [
+								{
+									"TargetType": "SpecificObject",
+									"S1": "Fridge01",
+									"S2": "None"
+								}
+							]
+						}
+					]
+				},
+				"RecipientPool": {
+					"RecipientInfos": []
+				},
+				"MissionQuestId": "BC_Quest_ElectricalBoth",
 				"WhiteListBuffId": "None"
 			},
 			"Enabled": true

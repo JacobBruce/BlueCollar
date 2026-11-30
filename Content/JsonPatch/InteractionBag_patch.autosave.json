@@ -35,6 +35,18 @@
 		},
 		{
 			"Method": "Append",
+			"Query": "InteractionBag[Id=Object_PC_Repair_Home].InteractionBagTags",
+			"Value": "BC_Repair_PC",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag[Id=Object_KitchenRange_Repair].InteractionBagTags",
+			"Value": "BC_Repair_Range",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
 			"Query": "InteractionBag[Id=Object_Fridge_Repair].InteractionBagTags",
 			"Value": "BC_Repair_Fridge",
 			"Enabled": true
@@ -55,12 +67,6 @@
 			"Method": "Append",
 			"Query": "InteractionBag[Id=Clean_Bath01].InteractionBagTags",
 			"Value": "BC_CleanChore",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag[Id=Object_SinkBowl01_Repair].InteractionBagTags",
-			"Value": "BC_Repair_Microwave",
 			"Enabled": true
 		},
 		{

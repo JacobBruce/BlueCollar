@@ -50,12 +50,55 @@
 							"FailureTrust": -10
 						},
 						"PenaltyPriceMultiplier": 1
+					},
+					{
+						"Difficulty": "Expert",
+						"RewardRule": {
+							"BaseCurrencyMin": 580,
+							"BaseCurrencyMax": 740
+						},
+						"TrustRule": {
+							"SuccessTrust": 5,
+							"FailureTrust": -10
+						},
+						"PenaltyPriceMultiplier": 1
 					}
 				],
 				"PerformanceData": {
 					"FastCompletionTiers": [],
 					"CancellationTrustPenalty": 0,
-					"QualityScoreDatas": []
+					"QualityScoreDatas": [
+						{
+							"Quality": "Superb",
+							"Score": 1,
+							"CurrencyBonus": 0.15,
+							"TrustBonus": 2
+						},
+						{
+							"Quality": "High",
+							"Score": 0.8,
+							"CurrencyBonus": 0.14,
+							"TrustBonus": 2
+						},
+						{
+							"Quality": "Good",
+							"Score": 0.6,
+							"CurrencyBonus": 0.13,
+							"TrustBonus": 2
+						},
+						{
+							"Quality": "Fair",
+							"Score": 0.4,
+							"CurrencyBonus": 0.12,
+							"TrustBonus": 1
+						},
+						{
+							"Quality": "Bad",
+							"Score": 0.2,
+							"CurrencyBonus": 0.1,
+							"TrustBonus": 1
+						}
+					]
 				}
 			},
 			"Enabled": true

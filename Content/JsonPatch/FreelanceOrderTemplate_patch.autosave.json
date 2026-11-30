@@ -27,9 +27,7 @@
 					"RedCity_Map"
 				],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [
-					"BC_Script_GrantDoorPass"
-				],
+				"StartScriptIds": [],
 				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
@@ -61,9 +59,7 @@
 					"RedCity_Map"
 				],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [
-					"BC_Script_GrantDoorPass"
-				],
+				"StartScriptIds": [],
 				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
@@ -95,13 +91,43 @@
 					"RedCity_Map"
 				],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [
-					"BC_Script_GrantDoorPass"
-				],
+				"StartScriptIds": [],
 				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
 				"TimeLimitMinutes": 180
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderTemplate",
+			"Value": {
+				"Id": "BC_Order_PlumbingBoth",
+				"Comment": "Blue Collar freelance listing",
+				"CategoryId": "BC_BlueCollar",
+				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_PlumbingBoth_OrderTitleTextId",
+				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_PlumbingBoth_OrderDescriptionTextId",
+				"Difficulty": "Expert",
+				"Condition": {
+					"RequiredLicenseId": "BC_License_Plumbing",
+					"MinimumGrade": "Expert",
+					"StartHour": 8,
+					"EndHour": 17
+				},
+				"OrderQuestIds": [
+					"BC_OrderQuest_PlumbingBoth"
+				],
+				"AvailableCityIds": [
+					"Gangnam_Map",
+					"RedCity_Map"
+				],
+				"DecisionFlowId": "None",
+				"StartScriptIds": [],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
+				"TimeLimitMinutes": 240
 			},
 			"Enabled": true
 		},
@@ -129,9 +155,7 @@
 					"RedCity_Map"
 				],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [
-					"BC_Script_GrantDoorPass"
-				],
+				"StartScriptIds": [],
 				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
@@ -163,9 +187,7 @@
 					"RedCity_Map"
 				],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [
-					"BC_Script_GrantDoorPass"
-				],
+				"StartScriptIds": [],
 				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
@@ -197,13 +219,107 @@
 					"RedCity_Map"
 				],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [
-					"BC_Script_GrantDoorPass"
-				],
+				"StartScriptIds": [],
 				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
 				"TimeLimitMinutes": 240
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderTemplate",
+			"Value": {
+				"Id": "BC_Order_CleanerFull",
+				"Comment": "Blue Collar freelance listing",
+				"CategoryId": "BC_BlueCollar",
+				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_CleanerFull_OrderTitleTextId",
+				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_CleanerFull_OrderDescriptionTextId",
+				"Difficulty": "Expert",
+				"Condition": {
+					"RequiredLicenseId": "None",
+					"MinimumGrade": "Expert",
+					"StartHour": 8,
+					"EndHour": 17
+				},
+				"OrderQuestIds": [
+					"BC_OrderQuest_CleanerFull"
+				],
+				"AvailableCityIds": [
+					"Gangnam_Map",
+					"RedCity_Map"
+				],
+				"DecisionFlowId": "None",
+				"StartScriptIds": [],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
+				"TimeLimitMinutes": 300
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderTemplate",
+			"Value": {
+				"Id": "BC_Order_ElectricalFridge",
+				"Comment": "Blue Collar freelance listing",
+				"CategoryId": "BC_BlueCollar",
+				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_ElectricalFridge_OrderTitleTextId",
+				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_ElectricalFridge_OrderDescriptionTextId",
+				"Difficulty": "Easy",
+				"Condition": {
+					"RequiredLicenseId": "BC_License_Electrical",
+					"MinimumGrade": "Beginner",
+					"StartHour": 8,
+					"EndHour": 17
+				},
+				"OrderQuestIds": [
+					"BC_OrderQuest_ElectricalFridge"
+				],
+				"AvailableCityIds": [
+					"Gangnam_Map",
+					"RedCity_Map"
+				],
+				"DecisionFlowId": "None",
+				"StartScriptIds": [],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
+				"TimeLimitMinutes": 120
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderTemplate",
+			"Value": {
+				"Id": "BC_Order_ElectricalPC",
+				"Comment": "Blue Collar freelance listing",
+				"CategoryId": "BC_BlueCollar",
+				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_ElectricalPC_OrderTitleTextId",
+				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_ElectricalPC_OrderDescriptionTextId",
+				"Difficulty": "Easy",
+				"Condition": {
+					"RequiredLicenseId": "BC_License_Electrical",
+					"MinimumGrade": "Beginner",
+					"StartHour": 8,
+					"EndHour": 17
+				},
+				"OrderQuestIds": [
+					"BC_OrderQuest_ElectricalPC"
+				],
+				"AvailableCityIds": [
+					"Gangnam_Map",
+					"RedCity_Map"
+				],
+				"DecisionFlowId": "None",
+				"StartScriptIds": [],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
+				"TimeLimitMinutes": 120
 			},
 			"Enabled": true
 		},
@@ -231,9 +347,7 @@
 					"RedCity_Map"
 				],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [
-					"BC_Script_GrantDoorPass"
-				],
+				"StartScriptIds": [],
 				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
@@ -245,45 +359,11 @@
 			"Method": "Append",
 			"Query": "FreelanceOrderTemplate",
 			"Value": {
-				"Id": "BC_Order_ElectricalMicrowave",
+				"Id": "BC_Order_ElectricalRange",
 				"Comment": "Blue Collar freelance listing",
 				"CategoryId": "BC_BlueCollar",
-				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_ElectricalMicrowave_OrderTitleTextId",
-				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_ElectricalMicrowave_OrderDescriptionTextId",
-				"Difficulty": "Easy",
-				"Condition": {
-					"RequiredLicenseId": "BC_License_Electrical",
-					"MinimumGrade": "Beginner",
-					"StartHour": 8,
-					"EndHour": 17
-				},
-				"OrderQuestIds": [
-					"BC_OrderQuest_ElectricalMicrowave"
-				],
-				"AvailableCityIds": [
-					"Gangnam_Map",
-					"RedCity_Map"
-				],
-				"DecisionFlowId": "None",
-				"StartScriptIds": [
-					"BC_Script_GrantDoorPass"
-				],
-				"SuccessScriptIds": [],
-				"FailScriptIds": [],
-				"CancelScriptIds": [],
-				"TimeLimitMinutes": 120
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "FreelanceOrderTemplate",
-			"Value": {
-				"Id": "BC_Order_ElectricalFridge",
-				"Comment": "Blue Collar freelance listing",
-				"CategoryId": "BC_BlueCollar",
-				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_ElectricalFridge_OrderTitleTextId",
-				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_ElectricalFridge_OrderDescriptionTextId",
+				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_ElectricalRange_OrderTitleTextId",
+				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_ElectricalRange_OrderDescriptionTextId",
 				"Difficulty": "Hard",
 				"Condition": {
 					"RequiredLicenseId": "BC_License_Electrical",
@@ -292,20 +372,50 @@
 					"EndHour": 17
 				},
 				"OrderQuestIds": [
-					"BC_OrderQuest_ElectricalFridge"
+					"BC_OrderQuest_ElectricalRange"
 				],
 				"AvailableCityIds": [
 					"Gangnam_Map",
 					"RedCity_Map"
 				],
 				"DecisionFlowId": "None",
-				"StartScriptIds": [
-					"BC_Script_GrantDoorPass"
-				],
+				"StartScriptIds": [],
 				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
 				"TimeLimitMinutes": 180
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "FreelanceOrderTemplate",
+			"Value": {
+				"Id": "BC_Order_ElectricalBoth",
+				"Comment": "Blue Collar freelance listing",
+				"CategoryId": "BC_BlueCollar",
+				"OrderTitleTextId": "mod_FreelanceOrderTemplate_BC_ElectricalBoth_OrderTitleTextId",
+				"OrderDescriptionTextId": "mod_FreelanceOrderTemplate_BC_ElectricalBoth_OrderDescriptionTextId",
+				"Difficulty": "Expert",
+				"Condition": {
+					"RequiredLicenseId": "BC_License_Electrical",
+					"MinimumGrade": "Expert",
+					"StartHour": 8,
+					"EndHour": 17
+				},
+				"OrderQuestIds": [
+					"BC_OrderQuest_ElectricalBoth"
+				],
+				"AvailableCityIds": [
+					"Gangnam_Map",
+					"RedCity_Map"
+				],
+				"DecisionFlowId": "None",
+				"StartScriptIds": [],
+				"SuccessScriptIds": [],
+				"FailScriptIds": [],
+				"CancelScriptIds": [],
+				"TimeLimitMinutes": 240
 			},
 			"Enabled": true
 		}

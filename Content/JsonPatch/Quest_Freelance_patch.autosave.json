@@ -139,6 +139,64 @@
 			"Method": "Append",
 			"Query": "Quest_Freelance",
 			"Value": {
+				"Id": "BC_Quest_PlumbingBoth",
+				"Comment": "Blue Collar freelance objective",
+				"IsLazyComplete": false,
+				"bIsSequentialMission": true,
+				"QuestCategoryId": "BC_BlueCollar",
+				"RandomSelectMin": 0,
+				"RandomSelectMax": 0,
+				"QuestList": [
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 240,
+						"QuestTask": [
+							{
+								"MissionDtId": "BC_Mission_PlumbingBoth_Go",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "FreelanceOrderClient"
+							}
+						],
+						"Conditions": []
+					},
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 240,
+						"QuestTask": [
+							{
+								"MissionDtId": "BC_Mission_PlumbingBoth_Step1",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "None"
+							}
+						],
+						"Conditions": []
+					},
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 240,
+						"QuestTask": [
+							{
+								"MissionDtId": "BC_Mission_PlumbingBoth_Step2",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "None"
+							}
+						],
+						"Conditions": []
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Quest_Freelance",
+			"Value": {
 				"Id": "BC_Quest_CleanerQuick",
 				"Comment": "Blue Collar freelance objective",
 				"IsLazyComplete": false,
@@ -299,6 +357,152 @@
 			"Method": "Append",
 			"Query": "Quest_Freelance",
 			"Value": {
+				"Id": "BC_Quest_CleanerFull",
+				"Comment": "Blue Collar freelance objective",
+				"IsLazyComplete": false,
+				"bIsSequentialMission": true,
+				"QuestCategoryId": "BC_BlueCollar",
+				"RandomSelectMin": 0,
+				"RandomSelectMax": 0,
+				"QuestList": [
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 300,
+						"QuestTask": [
+							{
+								"MissionDtId": "BC_Mission_CleanerFull_Go",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "FreelanceOrderClient"
+							}
+						],
+						"Conditions": []
+					},
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 300,
+						"QuestTask": [
+							{
+								"MissionDtId": "BC_Mission_CleanerFull_Step1",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "None"
+							}
+						],
+						"Conditions": []
+					},
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 300,
+						"QuestTask": [
+							{
+								"MissionDtId": "BC_Mission_CleanerFull_Step2",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "None"
+							}
+						],
+						"Conditions": []
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Quest_Freelance",
+			"Value": {
+				"Id": "BC_Quest_ElectricalFridge",
+				"Comment": "Blue Collar freelance objective",
+				"IsLazyComplete": false,
+				"bIsSequentialMission": true,
+				"QuestCategoryId": "BC_BlueCollar",
+				"RandomSelectMin": 0,
+				"RandomSelectMax": 0,
+				"QuestList": [
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 120,
+						"QuestTask": [
+							{
+								"MissionDtId": "BC_Mission_ElectricalFridge_Go",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "FreelanceOrderClient"
+							}
+						],
+						"Conditions": []
+					},
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 120,
+						"QuestTask": [
+							{
+								"MissionDtId": "BC_Mission_ElectricalFridge_Step1",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "None"
+							}
+						],
+						"Conditions": []
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Quest_Freelance",
+			"Value": {
+				"Id": "BC_Quest_ElectricalPC",
+				"Comment": "Blue Collar freelance objective",
+				"IsLazyComplete": false,
+				"bIsSequentialMission": true,
+				"QuestCategoryId": "BC_BlueCollar",
+				"RandomSelectMin": 0,
+				"RandomSelectMax": 0,
+				"QuestList": [
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 120,
+						"QuestTask": [
+							{
+								"MissionDtId": "BC_Mission_ElectricalPC_Go",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "FreelanceOrderClient"
+							}
+						],
+						"Conditions": []
+					},
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 120,
+						"QuestTask": [
+							{
+								"MissionDtId": "BC_Mission_ElectricalPC_Step1",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "None"
+							}
+						],
+						"Conditions": []
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Quest_Freelance",
+			"Value": {
 				"Id": "BC_Quest_ElectricalTelevision",
 				"Comment": "Blue Collar freelance objective",
 				"IsLazyComplete": false,
@@ -343,7 +547,7 @@
 			"Method": "Append",
 			"Query": "Quest_Freelance",
 			"Value": {
-				"Id": "BC_Quest_ElectricalMicrowave",
+				"Id": "BC_Quest_ElectricalRange",
 				"Comment": "Blue Collar freelance objective",
 				"IsLazyComplete": false,
 				"bIsSequentialMission": true,
@@ -354,10 +558,10 @@
 					{
 						"StartTime": 0,
 						"EndTime": 0,
-						"ExpireTime": 120,
+						"ExpireTime": 180,
 						"QuestTask": [
 							{
-								"MissionDtId": "BC_Mission_ElectricalMicrowave_Go",
+								"MissionDtId": "BC_Mission_ElectricalRange_Go",
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
 								"TargetFilterId": "FreelanceOrderClient"
@@ -368,10 +572,10 @@
 					{
 						"StartTime": 0,
 						"EndTime": 0,
-						"ExpireTime": 120,
+						"ExpireTime": 180,
 						"QuestTask": [
 							{
-								"MissionDtId": "BC_Mission_ElectricalMicrowave_Step1",
+								"MissionDtId": "BC_Mission_ElectricalRange_Step1",
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
 								"TargetFilterId": "None"
@@ -387,7 +591,7 @@
 			"Method": "Append",
 			"Query": "Quest_Freelance",
 			"Value": {
-				"Id": "BC_Quest_ElectricalFridge",
+				"Id": "BC_Quest_ElectricalBoth",
 				"Comment": "Blue Collar freelance objective",
 				"IsLazyComplete": false,
 				"bIsSequentialMission": true,
@@ -398,10 +602,10 @@
 					{
 						"StartTime": 0,
 						"EndTime": 0,
-						"ExpireTime": 180,
+						"ExpireTime": 240,
 						"QuestTask": [
 							{
-								"MissionDtId": "BC_Mission_ElectricalFridge_Go",
+								"MissionDtId": "BC_Mission_ElectricalBoth_Go",
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
 								"TargetFilterId": "FreelanceOrderClient"
@@ -412,10 +616,24 @@
 					{
 						"StartTime": 0,
 						"EndTime": 0,
-						"ExpireTime": 180,
+						"ExpireTime": 240,
 						"QuestTask": [
 							{
-								"MissionDtId": "BC_Mission_ElectricalFridge_Step1",
+								"MissionDtId": "BC_Mission_ElectricalBoth_Step1",
+								"SuccessScriptId": "None",
+								"FailScriptId": "None",
+								"TargetFilterId": "None"
+							}
+						],
+						"Conditions": []
+					},
+					{
+						"StartTime": 0,
+						"EndTime": 0,
+						"ExpireTime": 240,
+						"QuestTask": [
+							{
+								"MissionDtId": "BC_Mission_ElectricalBoth_Step2",
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
 								"TargetFilterId": "None"

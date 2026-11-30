@@ -229,6 +229,19 @@ local function clearMark()
 	trackedSite = nil
 end
 
+local function walkToSite(character, siteId)
+	local workerId = idValue(character:GetEntityId())
+	local data, problem = runCli("movement.get_site_move_interaction target_entity_id=" .. idValue(siteId) .. " entity_id=" .. workerId)
+	print("[BlueCollar] Walk to " .. describe(siteId) .. ": " .. tostring(data or problem))
+	local bagId = data and data:match('"interaction_bag_id"%s*:%s*"([^"]+)"')
+	local targetId = data and data:match('"target_entity_id"%s*:%s*(%-?%d+)')
+	if bagId == nil or targetId == nil then
+		print("[BlueCollar] Could not plan the walk to the client's home")
+		return
+	end
+	runCli("interaction.execute entity_id=" .. workerId .. " interaction_bag_id=" .. bagId .. " target_entity_id=" .. targetId)
+end
+
 local function markSite(siteId)
 	if sameId(siteId, trackedSite) then
 		return
@@ -311,16 +324,24 @@ local function siteDataId(siteEntityId)
 	return nil
 end
 
-local function revokeDoorPass(character)
+local function setDoorPrivilege(character, grant)
 	local buffsOk, buffs = pcall(function()
 		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Buff)
 	end)
 	if buffsOk and buffs ~= nil then
 		pcall(function()
-			buffs:RemoveBuff("Ignore_Door_Permission")
+			if grant then
+				buffs:AddBuff("Ignore_Door_Permission", nil, "None")
+			else
+				buffs:RemoveBuff("Ignore_Door_Permission")
+			end
 		end)
 	end
-	runCli("buff.remove entity_id=" .. idValue(character:GetEntityId()) .. " buff_id=Ignore_Door_Permission")
+	if grant then
+		runCli("buff.add entity_id=" .. idValue(character:GetEntityId()) .. " buff_id=Ignore_Door_Permission")
+	else
+		runCli("buff.remove entity_id=" .. idValue(character:GetEntityId()) .. " buff_id=Ignore_Door_Permission")
+	end
 	local selfId = character:GetEntityId()
 	local contextOk, context = pcall(function()
 		return inzoi.FB2ScriptContext(selfId, selfId, inzoi.EB1ScriptReason.Job)
@@ -333,11 +354,15 @@ local function revokeDoorPass(character)
 	end
 	execute.BaseObject = inzoi.EB1BaseObject.Self
 	execute.Command = inzoi.EB1ExecuteType.SetDoorPrivilege
-	execute.F1 = 0
+	execute.F1 = grant and 1 or 0
 	execute.Prob = 1
 	pcall(function()
 		inzoi.FB2Script_Character.Execute_SetDoorPrivilege(context, execute)
 	end)
+end
+
+local function revokeDoorPass(character)
+	setDoorPrivilege(character, false)
 end
 
 local function indoorsAt(character, siteId)
@@ -376,35 +401,84 @@ local function callOff(character, buffId)
 end
 
 local REPAIRS = {
-	BC_Order_PlumbingSink = "SinkBowl01",
-	BC_Order_PlumbingBath = "Bath01",
-	BC_Order_PlumbingToilet = "Toilet01",
-	BC_Order_ElectricalTelevision = "TV01",
-	BC_Order_ElectricalMicrowave = "Microwave01",
-	BC_Order_ElectricalFridge = "Fridge01",
+	BC_Order_PlumbingSink = { "SinkBowl01" },
+	BC_Order_PlumbingBath = { "Bath01" },
+	BC_Order_PlumbingToilet = { "Toilet01" },
+	BC_Order_PlumbingBoth = { "SinkBowl01", "Toilet01" },
+	BC_Order_ElectricalFridge = { "Fridge01" },
+	BC_Order_ElectricalPC = { "Computer01" },
+	BC_Order_ElectricalTelevision = { "TV01" },
+	BC_Order_ElectricalRange = { "KitchenRange01" },
+	BC_Order_ElectricalBoth = { "TV01", "Fridge01" },
 }
 
+local function siteHas(siteId, wanted)
+	local found = false
+	forEachSiteObject(siteId, function(object)
+		local selection = tostring(object:GetObjectSelectionSetId() or "")
+		if wanted == "Vacuum" then
+			if selection:find("Vacuum", 1, true) ~= nil then
+				found = true
+			end
+		elseif selection == wanted then
+			found = true
+		end
+	end)
+	return found
+end
+
+local function requirementsMet(order, siteId)
+	local template = tostring(order.TemplateId)
+	if template:sub(1, 16) == "BC_Order_Cleaner" then
+		return siteHas(siteId, "Vacuum")
+	end
+	local needed = REPAIRS[template]
+	if needed == nil then
+		return true
+	end
+	for _, selection in ipairs(needed) do
+		if not siteHas(siteId, selection) then
+			return false
+		end
+	end
+	return true
+end
+
+local function blankLot(siteName)
+	if siteName == nil then
+		return false
+	end
+	if siteName == "RedCity_Residence_Free04" then
+		return true
+	end
+	return tostring(siteName):find("Empty", 1, true) ~= nil
+end
+
 local function prepareRepair(order, character, siteId)
-	local selection = REPAIRS[tostring(order.TemplateId)]
-	if selection == nil then
+	local needed = REPAIRS[tostring(order.TemplateId)]
+	if needed == nil then
 		return
 	end
 	local key = tostring(idValue(order.OrderInstanceId) or order.TemplateId) .. ":repair"
 	if preparedOrders[key] then
 		return
 	end
-	local broke = false
+	local broken = {}
 	forEachSiteObject(siteId, function(object)
-		if broke then
-			return
+		local selection = tostring(object:GetObjectSelectionSetId() or "")
+		local wanted = false
+		for _, name in ipairs(needed) do
+			if selection == name and not broken[name] then
+				wanted = true
+			end
 		end
-		if tostring(object:GetObjectSelectionSetId() or "") ~= selection then
+		if not wanted then
 			return
 		end
 		local state = component(object, "State", 12)
 		if state ~= nil then
 			state:ChangeState("Broken", "Broken", character:GetEntityId())
-			broke = true
+			broken[selection] = true
 		end
 	end)
 	preparedOrders[key] = true
@@ -550,11 +624,10 @@ local function updateJob(seconds)
 	end
 	local siteId = clientSite(order)
 	if job == nil then
-		job = { key = key, worker = character:GetEntityId(), site = siteId, flagged = false, buffTimer = 0 }
+		job = { key = key, worker = character:GetEntityId(), site = siteId, flagged = false, buffTimer = 0, checked = false, doorGranted = false }
 		local clientSpawn = order.ClientInfo and order.ClientInfo.SpawnSiteEntityId
 		local recipientSpawn = order.RecipientInfo and order.RecipientInfo.SpawnSiteEntityId
 		print("[BlueCollar] Job " .. tostring(order.TemplateId) .. " using=" .. describe(siteId) .. " clientSite=" .. describe(clientSpawn) .. " recipientSite=" .. describe(recipientSpawn))
-		local siteName = siteDataId(siteId)
 		local homeOk, homeId = pcall(function()
 			return character:GetHomeSiteEntityId(false)
 		end)
@@ -564,16 +637,33 @@ local function updateJob(seconds)
 			end)
 		end
 		if homeOk and sameId(homeId, siteId) then
+			job.checked = true
 			callOff(character, "BC_Buff_PrankJob")
-		elseif siteName == "RedCity_Residence_Free04" or (siteName ~= nil and tostring(siteName):find("Empty", 1, true)) then
-			-- Free04 is 2008 Oakridge Drive. Its id says Free, but the lot is blank.
-			-- A house built on that lot keeps this id, so the job stays called off.
-			callOff(character, "BC_Buff_WrongAddress")
+		elseif siteId ~= nil then
+			walkToSite(character, siteId)
 		end
 	end
 	markSite(siteId)
+	local locatedOk, located = pcall(function()
+		return character:GetLocatedSiteId()
+	end)
+	if not job.doorGranted and locatedOk and sameId(located, siteId) then
+		setDoorPrivilege(character, true)
+		job.doorGranted = true
+	end
 	local arrived = goCompleted(character, order.TemplateId)
-	local atClient = arrived and indoorsAt(character, siteId)
+	if arrived and not job.checked then
+		job.checked = true
+		local siteName = siteDataId(siteId)
+		if not requirementsMet(order, siteId) then
+			if blankLot(siteName) then
+				callOff(character, "BC_Buff_WrongAddress")
+			else
+				callOff(character, "BC_Buff_ChangedMind")
+			end
+		end
+	end
+	local atClient = arrived and indoorsAt(character, siteId) and requirementsMet(order, siteId)
 	if atClient and tostring(order.TemplateId):sub(1, 16) == "BC_Order_Cleaner" then
 		prepareCleanHouse(order, character, siteId)
 	end
