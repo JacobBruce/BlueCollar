@@ -471,9 +471,14 @@ local function selectionMatches(selection, wanted)
 		return selection:find("Fridge", 1, true) ~= nil and selection:find("IceCream", 1, true) == nil
 	end
 	if wanted == "TV" then
-		return selection:find("TV", 1, true) ~= nil
-			or selection:find("OLED", 1, true) ~= nil
-			or selection:find("Television", 1, true) ~= nil
+		local name = selection:lower()
+		if name:find("tvtable", 1, true) ~= nil or name:find("tvstand", 1, true) ~= nil then
+			return false
+		end
+		return name:find("tv", 1, true) ~= nil
+			or name:find("oled", 1, true) ~= nil
+			or name:find("television", 1, true) ~= nil
+			or name:find("stanby", 1, true) ~= nil
 	end
 	if wanted == "Range" then
 		return selection == "KitchenRange01" or selection == "Induction01"
@@ -718,6 +723,17 @@ end
 
 local function creditRepair(character, tag)
 	setRepairCount(character, tag, "goal")
+	local quest = questComponent(character)
+	local missions = TAG_MISSIONS[tag]
+	if quest == nil or missions == nil then
+		return
+	end
+	for _, missionDtId in ipairs(missions) do
+		pcall(function()
+			quest:OnFinishMission(inzoi.EB1MissionType.Quest, missionDtId, true)
+		end)
+	end
+	print("[BlueCollar] Repair step finished for " .. tostring(tag))
 end
 
 -- Wait 10 seconds after the break, then look every 2 seconds. Two repaired results in a row
@@ -1128,8 +1144,11 @@ local function updateJob(seconds)
 	end
 	local order = activeOrder(character)
 	if order == nil then
-		-- The pass stays only while they are still inside the job house.
-		if heldDoorSite ~= nil and indoorsAt(character, heldDoorSite) then
+		local indoorOk, indoor = pcall(function()
+			return character:IsIndoor()
+		end)
+		-- Keep the pass until they walk outside. Taking it at the moment the job ends locks them in.
+		if heldDoorSite ~= nil and indoorOk and indoor == true then
 			setDoorPrivilege(character, true)
 		elseif heldDoorSite ~= nil then
 			revokeDoorPass(character)

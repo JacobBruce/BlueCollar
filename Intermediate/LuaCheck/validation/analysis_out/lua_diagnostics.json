@@ -1,19 +1,5 @@
 {
 	"schemaVersion": "1",
 	"luaRoot": "F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/Intermediate/LuaCheck/validation/buffer_in",
-	"diagnostics": [
-		{
-			"severity": "warning",
-			"rule": "luacheck-211",
-			"message": "unused variable 'doorAway'",
-			"data":
-			{
-				"file": "F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/Intermediate/LuaCheck/validation/buffer_in/B2/BlueCollar/Controller.lua",
-				"line": 13,
-				"column": 7,
-				"code": "211",
-				"location": "F:/Epic Games/inZOIModKit/inZOIModKit/Mods/BlueCollar_D3DAAAC8/Intermediate/LuaCheck/validation/buffer_in/B2/BlueCollar/Controller.lua:13"
-			}
-		}
-	]
+	"diagnostics": []
 }
