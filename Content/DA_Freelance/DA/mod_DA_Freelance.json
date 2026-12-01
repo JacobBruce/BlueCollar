@@ -1,0 +1,16 @@
+{
+	"meta":
+	{
+		"schema": "DataAssetPatch",
+		"scriptPath": "/Script/BlueUtils.B1FreelanceDataAsset",
+		"typeId": "DA_Freelance"
+	},
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "DA_Freelance.freelanceQuestCategoryIds",
+			"Value": "BC_BlueCollar",
+			"Enabled": true
+		}
+	]
+}

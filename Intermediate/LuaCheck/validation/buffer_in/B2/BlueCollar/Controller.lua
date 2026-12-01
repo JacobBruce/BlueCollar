@@ -10,6 +10,7 @@ local trackedSite = nil
 local heldDoorSite = nil
 local preparedOrders = {}
 local job = nil
+local rolledListings = {}
 
 local function runCli(command)
 	local ok, success, message, data = pcall(inzoi.cli.execute, command)
@@ -169,26 +170,21 @@ local function spawnSite(info)
 end
 
 local function clientSite(order)
-	-- The go-to-house task completes at the client's site. Delivery uses the
-	-- recipient only as a second stop, and a Blue Collar job does not have one.
-	local client = spawnSite(order.ClientInfo)
-	if client ~= nil then
-		return client
-	end
+	-- The address on the card is the client's home. SpawnSiteEntityId is only
+	-- where the client was standing, which can be a different lot.
 	local person = order.ClientInfo
-	if person == nil then
-		return nil
-	end
-	local character = findCharacter(person.EntityId)
-	if character ~= nil then
-		local ok, home = pcall(function()
-			return character:GetHomeSiteEntityId(false)
-		end)
-		if ok and validId(home) then
-			return home
+	if person ~= nil then
+		local character = findCharacter(person.EntityId)
+		if character ~= nil then
+			local ok, home = pcall(function()
+				return character:GetHomeSiteEntityId(false)
+			end)
+			if ok and validId(home) then
+				return home
+			end
 		end
 	end
-	return nil
+	return spawnSite(order.ClientInfo)
 end
 
 local lastPlaceLog = ""
@@ -365,6 +361,58 @@ local function revokeDoorPass(character)
 	setDoorPrivilege(character, false)
 end
 
+local function characterLocation(character)
+	local ok, location = pcall(function()
+		return character:GetLocation()
+	end)
+	if ok then
+		return location
+	end
+	return nil
+end
+
+local function findSite(siteId)
+	local entities = manager("FB2EntityManager")
+	if entities == nil or not validId(siteId) then
+		return nil
+	end
+	local ok, site = pcall(function()
+		return entities:FindSite(siteId)
+	end)
+	if ok then
+		return site
+	end
+	return nil
+end
+
+local function standingAt(character, siteId)
+	if not validId(siteId) then
+		return false
+	end
+	local locatedOk, located = pcall(function()
+		return character:GetLocatedSiteId()
+	end)
+	if locatedOk and sameId(located, siteId) then
+		return true
+	end
+	local site = findSite(siteId)
+	local location = characterLocation(character)
+	if site == nil or location == nil then
+		return false
+	end
+	local insideOk, inside = pcall(function()
+		return site:IsIn(location)
+	end)
+	if insideOk and inside then
+		return true
+	end
+	-- The front door sits on the lot line, so the located site can still be the street.
+	local marginOk, margin = pcall(function()
+		return site:IsIn2D(location, 1.25)
+	end)
+	return marginOk and margin == true
+end
+
 local function indoorsAt(character, siteId)
 	local indoorOk, indoor = pcall(function()
 		return character:IsIndoor()
@@ -375,13 +423,21 @@ local function indoorsAt(character, siteId)
 	local locatedOk, located = pcall(function()
 		return character:GetLocatedSiteId()
 	end)
-	if locatedOk and validId(located) and validId(siteId) then
-		return sameId(located, siteId)
+	if locatedOk and sameId(located, siteId) then
+		return true
 	end
-	return true
+	local site = findSite(siteId)
+	local location = characterLocation(character)
+	if site == nil or location == nil then
+		return false
+	end
+	local insideOk, inside = pcall(function()
+		return site:IsIn(location)
+	end)
+	return insideOk and inside == true
 end
 
-local function callOff(character, buffId)
+local function callOff(character, buffId, order)
 	local buffsOk, buffs = pcall(function()
 		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Buff)
 	end)
@@ -393,34 +449,58 @@ local function callOff(character, buffId)
 	runCli("buff.add entity_id=" .. idValue(character:GetEntityId()) .. " buff_id=" .. buffId)
 	local freelance = manager("FB2FreelanceManager")
 	if freelance ~= nil then
+		local cancelled = false
 		pcall(function()
-			freelance:TryCancelFreelanceOrderByEntityId(character:GetEntityId())
+			cancelled = freelance:TryCancelFreelanceOrderByEntityId(character:GetEntityId())
 		end)
+		if not cancelled and order ~= nil then
+			pcall(function()
+				freelance:TryCancelFreelanceOrderByInstanceId(order.OrderInstanceId)
+			end)
+		end
 	end
 	print("[BlueCollar] Job called off: " .. buffId)
 end
 
 local REPAIRS = {
 	BC_Order_PlumbingSink = { "SinkBowl01" },
-	BC_Order_PlumbingBath = { "Bath01" },
+	BC_Order_PlumbingBath = { "Bath" },
 	BC_Order_PlumbingToilet = { "Toilet01" },
 	BC_Order_PlumbingBoth = { "SinkBowl01", "Toilet01" },
-	BC_Order_ElectricalFridge = { "Fridge01" },
+	BC_Order_ElectricalFridge = { "Fridge" },
 	BC_Order_ElectricalPC = { "Computer01" },
-	BC_Order_ElectricalTelevision = { "TV01" },
-	BC_Order_ElectricalRange = { "KitchenRange01" },
-	BC_Order_ElectricalBoth = { "TV01", "Fridge01" },
+	BC_Order_ElectricalTelevision = { "TV" },
+	BC_Order_ElectricalRange = { "Range" },
+	BC_Order_ElectricalBoth = { "TV", "Fridge" },
 }
+
+local function selectionMatches(selection, wanted)
+	if wanted == "Fridge" then
+		return selection:find("Fridge", 1, true) ~= nil and selection:find("IceCream", 1, true) == nil
+	end
+	if wanted == "TV" then
+		return selection:find("TV", 1, true) ~= nil or selection:find("OLED", 1, true) ~= nil
+	end
+	if wanted == "Range" then
+		return selection == "KitchenRange01" or selection == "Induction01"
+	end
+	if wanted == "Bath" then
+		return selection:find("Bath", 1, true) ~= nil and selection:find("Baby", 1, true) == nil
+	end
+	if wanted == "CleanTool" then
+		-- Clean Surroundings plays a different animation for a vacuum, a broom, or a mop.
+		return selection:find("Vacuum", 1, true) ~= nil
+			or selection:find("Broom", 1, true) ~= nil
+			or selection:find("Mop", 1, true) ~= nil
+	end
+	return selection == wanted
+end
 
 local function siteHas(siteId, wanted)
 	local found = false
 	forEachSiteObject(siteId, function(object)
 		local selection = tostring(object:GetObjectSelectionSetId() or "")
-		if wanted == "Vacuum" then
-			if selection:find("Vacuum", 1, true) ~= nil then
-				found = true
-			end
-		elseif selection == wanted then
+		if selectionMatches(selection, wanted) then
 			found = true
 		end
 	end)
@@ -430,7 +510,7 @@ end
 local function requirementsMet(order, siteId)
 	local template = tostring(order.TemplateId)
 	if template:sub(1, 16) == "BC_Order_Cleaner" then
-		return siteHas(siteId, "Vacuum")
+		return siteHas(siteId, "CleanTool")
 	end
 	local needed = REPAIRS[template]
 	if needed == nil then
@@ -448,10 +528,10 @@ local function blankLot(siteName)
 	if siteName == nil then
 		return false
 	end
-	if siteName == "RedCity_Residence_Free04" then
-		return true
-	end
-	return tostring(siteName):find("Empty", 1, true) ~= nil
+	-- These ids have no house. Other lots with Empty in the name are unoccupied houses.
+	return siteName == "RedCity_Residence_Free04"
+		or siteName == "RedCity_Residence_Mid1_Empty"
+		or siteName == "RedCity_Residence_Up5_Empty"
 end
 
 local function prepareRepair(order, character, siteId)
@@ -466,19 +546,19 @@ local function prepareRepair(order, character, siteId)
 	local broken = {}
 	forEachSiteObject(siteId, function(object)
 		local selection = tostring(object:GetObjectSelectionSetId() or "")
-		local wanted = false
+		local matched = nil
 		for _, name in ipairs(needed) do
-			if selection == name and not broken[name] then
-				wanted = true
+			if selectionMatches(selection, name) and not broken[name] then
+				matched = name
 			end
 		end
-		if not wanted then
+		if matched == nil then
 			return
 		end
 		local state = component(object, "State", 12)
 		if state ~= nil then
 			state:ChangeState("Broken", "Broken", character:GetEntityId())
-			broken[selection] = true
+			broken[matched] = true
 		end
 	end)
 	preparedOrders[key] = true
@@ -602,6 +682,85 @@ local function activeOrder(character)
 	return order
 end
 
+local function keepListing(summaryId, generatedTicks)
+	local mixed = (tonumber(summaryId) or 0) + (tonumber(generatedTicks) or 0)
+	return (mixed % 2) == 0
+end
+
+local function listingPresent(map, summaryId)
+	local found, value = pcall(function()
+		return map[summaryId]
+	end)
+	return found and value ~= nil
+end
+
+local function dropListing(map, summaryId)
+	pcall(function()
+		map:Remove(summaryId)
+	end)
+	if not listingPresent(map, summaryId) then
+		return true
+	end
+	pcall(function()
+		map[summaryId] = nil
+	end)
+	return not listingPresent(map, summaryId)
+end
+
+-- The shared generator creates one order for every template. Delivery listings still
+-- disappear when no free client and recipient remain. Blue Collar has no recipient,
+-- so each generated listing is kept or left off once, and that choice lasts until
+-- the next refresh.
+local function thinListings()
+	local freelance = manager("FB2FreelanceManager")
+	if freelance == nil then
+		return
+	end
+	local ok, map = pcall(function()
+		return freelance:GetOrderSummaryMap()
+	end)
+	if not ok or map == nil then
+		return
+	end
+	local pending = {}
+	local seen = {}
+	for summaryId, summary in pairs(map) do
+		local id = tonumber(summaryId) or (summary and tonumber(summary.SummaryId)) or summaryId
+		seen[id] = true
+		local template = summary and tostring(summary.TemplateId or "") or ""
+		if template:sub(1, 9) == "BC_Order_" and rolledListings[id] == nil then
+			pending[#pending + 1] = {
+				id = id,
+				template = template,
+				ticks = summary.GeneratedTicks,
+			}
+		end
+	end
+	local changed = false
+	for _, listing in ipairs(pending) do
+		if keepListing(listing.id, listing.ticks) then
+			rolledListings[listing.id] = true
+		elseif dropListing(map, listing.id) then
+			rolledListings[listing.id] = false
+			changed = true
+			print("[BlueCollar] Listing left off this refresh: " .. listing.template)
+		else
+			rolledListings[listing.id] = true
+			print("[BlueCollar] Listing could not be left off: " .. listing.template)
+		end
+	end
+	for id in pairs(rolledListings) do
+		if not seen[id] then
+			rolledListings[id] = nil
+		end
+	end
+	if changed then
+		pcall(function()
+			freelance:SendOrderSummaryList()
+		end)
+	end
+end
+
 local function updateJob(seconds)
 	local character = possessedCharacter()
 	if character == nil then
@@ -638,37 +797,57 @@ local function updateJob(seconds)
 		end
 		if homeOk and sameId(homeId, siteId) then
 			job.checked = true
-			callOff(character, "BC_Buff_PrankJob")
+			callOff(character, "BC_Buff_PrankJob", order)
 		elseif siteId ~= nil then
 			walkToSite(character, siteId)
 		end
 	end
 	markSite(siteId)
-	local locatedOk, located = pcall(function()
-		return character:GetLocatedSiteId()
-	end)
-	if not job.doorGranted and locatedOk and sameId(located, siteId) then
-		setDoorPrivilege(character, true)
-		job.doorGranted = true
+	local spawnId = spawnSite(order.ClientInfo)
+	local onSite = standingAt(character, siteId) or standingAt(character, spawnId)
+	local activeSite = standingAt(character, siteId) and siteId or (standingAt(character, spawnId) and spawnId or siteId)
+	-- The pass has to be on before the Zoi reaches the door. Standing on the lot is already too late.
+	if onSite then
+		job.doorTimer = (job.doorTimer or 0) - seconds
+		if not job.doorGranted or job.doorTimer <= 0 then
+			setDoorPrivilege(character, true)
+			job.doorGranted = true
+			job.doorTimer = 8
+			heldDoorSite = activeSite
+		end
 	end
 	local arrived = goCompleted(character, order.TemplateId)
-	if arrived and not job.checked then
-		job.checked = true
-		local siteName = siteDataId(siteId)
-		if not requirementsMet(order, siteId) then
-			if blankLot(siteName) then
-				callOff(character, "BC_Buff_WrongAddress")
-			else
-				callOff(character, "BC_Buff_ChangedMind")
+	if onSite and not job.checked then
+		local seen = 0
+		forEachSiteObject(activeSite, function()
+			seen = seen + 1
+		end)
+		local siteName = siteDataId(activeSite)
+		if seen > 0 then
+			job.checked = true
+			job.emptyWait = 0
+			if not requirementsMet(order, activeSite) then
+				if blankLot(siteName) then
+					callOff(character, "BC_Buff_WrongAddress", order)
+				else
+					callOff(character, "BC_Buff_ChangedMind", order)
+				end
+			end
+		elseif blankLot(siteName) then
+			-- A blank lot stays at zero objects. A house built on that same id streams objects in.
+			job.emptyWait = (job.emptyWait or 0) + seconds
+			if job.emptyWait >= 5 then
+				job.checked = true
+				callOff(character, "BC_Buff_WrongAddress", order)
 			end
 		end
 	end
-	local atClient = arrived and indoorsAt(character, siteId) and requirementsMet(order, siteId)
+	local atClient = arrived and (indoorsAt(character, siteId) or indoorsAt(character, spawnId))
 	if atClient and tostring(order.TemplateId):sub(1, 16) == "BC_Order_Cleaner" then
-		prepareCleanHouse(order, character, siteId)
+		prepareCleanHouse(order, character, activeSite)
 	end
 	if atClient then
-		prepareRepair(order, character, siteId)
+		prepareRepair(order, character, activeSite)
 	end
 	job.buffTimer = job.buffTimer - seconds
 	logPlace(character, siteId, atClient, setAtClient(character, atClient))
@@ -687,6 +866,10 @@ function M.on_tick(self, owner, dt)
 	local ok, problem = pcall(updateJob, dt or 0)
 	if not ok then
 		print("[BlueCollar] Job update failed: " .. tostring(problem))
+	end
+	local listed, listProblem = pcall(thinListings)
+	if not listed then
+		print("[BlueCollar] Listing update failed: " .. tostring(listProblem))
 	end
 end
 

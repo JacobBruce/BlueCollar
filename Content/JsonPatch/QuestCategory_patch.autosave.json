@@ -14,7 +14,7 @@
 				"SubDisplayTextId": "",
 				"SubCategoryIcon": "None",
 				"CategoryColorId": "Emotion_Bored1",
-				"MissionToolTipId": ""
+				"MissionToolTipId": "Quest_Freelance_Delivery_ToolTip"
 			},
 			"Enabled": true
 		}
