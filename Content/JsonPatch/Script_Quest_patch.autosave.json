@@ -104,7 +104,7 @@
 			"Query": "Script_Quest",
 			"Value": {
 				"Id": "BC_Script_CleanReview_3",
-				"Comment": "Start the review for a clean that expects Housework 3",
+				"Comment": "Review a clean when Housework is below 3",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -120,18 +120,7 @@
 								"Prob": 1
 							}
 						]
-					}
-				]
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Script_Quest",
-			"Value": {
-				"Id": "BC_Script_CleanVerdict_3",
-				"Comment": "Review a clean when Housework is below 3",
-				"Scripts": [
+					},
 					{
 						"IfType": "If",
 						"Conditions": [
@@ -159,7 +148,7 @@
 							{
 								"BaseObject": "Self",
 								"Command": "AddCurrency",
-								"S1": "Money",
+								"S1": "Mew",
 								"S2": "None",
 								"F1": -100,
 								"F2": 0,
@@ -202,7 +191,7 @@
 			"Query": "Script_Quest",
 			"Value": {
 				"Id": "BC_Script_CleanReview_4",
-				"Comment": "Start the review for a clean that expects Housework 4",
+				"Comment": "Review a clean when Housework is below 4",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -218,18 +207,7 @@
 								"Prob": 1
 							}
 						]
-					}
-				]
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Script_Quest",
-			"Value": {
-				"Id": "BC_Script_CleanVerdict_4",
-				"Comment": "Review a clean when Housework is below 4",
-				"Scripts": [
+					},
 					{
 						"IfType": "If",
 						"Conditions": [
@@ -257,7 +235,7 @@
 							{
 								"BaseObject": "Self",
 								"Command": "AddCurrency",
-								"S1": "Money",
+								"S1": "Mew",
 								"S2": "None",
 								"F1": -100,
 								"F2": 0,
@@ -300,7 +278,7 @@
 			"Query": "Script_Quest",
 			"Value": {
 				"Id": "BC_Script_CleanReview_5",
-				"Comment": "Start the review for a clean that expects Housework 5",
+				"Comment": "Review a clean when Housework is below 5",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -316,18 +294,7 @@
 								"Prob": 1
 							}
 						]
-					}
-				]
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Script_Quest",
-			"Value": {
-				"Id": "BC_Script_CleanVerdict_5",
-				"Comment": "Review a clean when Housework is below 5",
-				"Scripts": [
+					},
 					{
 						"IfType": "If",
 						"Conditions": [
@@ -355,7 +322,7 @@
 							{
 								"BaseObject": "Self",
 								"Command": "AddCurrency",
-								"S1": "Money",
+								"S1": "Mew",
 								"S2": "None",
 								"F1": -100,
 								"F2": 0,
@@ -398,7 +365,7 @@
 			"Query": "Script_Quest",
 			"Value": {
 				"Id": "BC_Script_CleanReview_6",
-				"Comment": "Start the review for a clean that expects Housework 6",
+				"Comment": "Review a clean when Housework is below 6",
 				"Scripts": [
 					{
 						"IfType": "If",
@@ -414,18 +381,7 @@
 								"Prob": 1
 							}
 						]
-					}
-				]
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Script_Quest",
-			"Value": {
-				"Id": "BC_Script_CleanVerdict_6",
-				"Comment": "Review a clean when Housework is below 6",
-				"Scripts": [
+					},
 					{
 						"IfType": "If",
 						"Conditions": [
@@ -453,7 +409,7 @@
 							{
 								"BaseObject": "Self",
 								"Command": "AddCurrency",
-								"S1": "Money",
+								"S1": "Mew",
 								"S2": "None",
 								"F1": -100,
 								"F2": 0,

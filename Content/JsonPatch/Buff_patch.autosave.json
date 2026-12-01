@@ -309,7 +309,7 @@
 				"Comment": "Blue Collar license notice",
 				"BuffBasicInfo": {
 					"IsEssential": true,
-					"Duration": 120,
+					"Duration": 5,
 					"ExpireTime": {
 						"AfterDay": -1,
 						"TargetHour": -1,
@@ -337,9 +337,7 @@
 				},
 				"AddScriptIdList": [],
 				"CancelScriptIdList": [],
-				"FinishScriptIdList": [
-					"BC_Script_CleanVerdict_3"
-				],
+				"FinishScriptIdList": [],
 				"TickScriptIdList": [],
 				"IntervalScriptIdList": []
 			},
@@ -353,7 +351,7 @@
 				"Comment": "Blue Collar license notice",
 				"BuffBasicInfo": {
 					"IsEssential": true,
-					"Duration": 120,
+					"Duration": 5,
 					"ExpireTime": {
 						"AfterDay": -1,
 						"TargetHour": -1,
@@ -381,9 +379,7 @@
 				},
 				"AddScriptIdList": [],
 				"CancelScriptIdList": [],
-				"FinishScriptIdList": [
-					"BC_Script_CleanVerdict_4"
-				],
+				"FinishScriptIdList": [],
 				"TickScriptIdList": [],
 				"IntervalScriptIdList": []
 			},
@@ -397,7 +393,7 @@
 				"Comment": "Blue Collar license notice",
 				"BuffBasicInfo": {
 					"IsEssential": true,
-					"Duration": 120,
+					"Duration": 5,
 					"ExpireTime": {
 						"AfterDay": -1,
 						"TargetHour": -1,
@@ -425,9 +421,7 @@
 				},
 				"AddScriptIdList": [],
 				"CancelScriptIdList": [],
-				"FinishScriptIdList": [
-					"BC_Script_CleanVerdict_5"
-				],
+				"FinishScriptIdList": [],
 				"TickScriptIdList": [],
 				"IntervalScriptIdList": []
 			},
@@ -441,7 +435,7 @@
 				"Comment": "Blue Collar license notice",
 				"BuffBasicInfo": {
 					"IsEssential": true,
-					"Duration": 120,
+					"Duration": 5,
 					"ExpireTime": {
 						"AfterDay": -1,
 						"TargetHour": -1,
@@ -469,9 +463,7 @@
 				},
 				"AddScriptIdList": [],
 				"CancelScriptIdList": [],
-				"FinishScriptIdList": [
-					"BC_Script_CleanVerdict_6"
-				],
+				"FinishScriptIdList": [],
 				"TickScriptIdList": [],
 				"IntervalScriptIdList": []
 			},

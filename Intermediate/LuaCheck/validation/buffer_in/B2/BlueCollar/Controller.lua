@@ -10,7 +10,14 @@ local trackedSite = nil
 local heldDoorSite = nil
 local preparedOrders = {}
 local job = nil
-local rolledListings = {}
+local doorHoldTimer = 0
+
+local CLEAN_REVIEW = {
+	BC_Order_CleanerQuick = 3,
+	BC_Order_CleanerStandard = 4,
+	BC_Order_CleanerDeep = 5,
+	BC_Order_CleanerFull = 6,
+}
 
 local function runCli(command)
 	local ok, success, message, data = pcall(inzoi.cli.execute, command)
@@ -682,82 +689,154 @@ local function activeOrder(character)
 	return order
 end
 
-local function keepListing(summaryId, generatedTicks)
-	local mixed = (tonumber(summaryId) or 0) + (tonumber(generatedTicks) or 0)
-	return (mixed % 2) == 0
+local function playerHome(character)
+	local ok, homeId = pcall(function()
+		return character:GetHomeSiteEntityId(false)
+	end)
+	if ok and validId(homeId) then
+		return homeId
+	end
+	ok, homeId = pcall(function()
+		return character:GetBoundSiteId()
+	end)
+	if ok and validId(homeId) then
+		return homeId
+	end
+	return nil
 end
 
-local function listingPresent(map, summaryId)
-	local found, value = pcall(function()
-		return map[summaryId]
-	end)
-	return found and value ~= nil
-end
-
-local function dropListing(map, summaryId)
-	pcall(function()
-		map:Remove(summaryId)
-	end)
-	if not listingPresent(map, summaryId) then
+local function samePlace(left, right)
+	if sameId(left, right) then
 		return true
 	end
-	pcall(function()
-		map[summaryId] = nil
-	end)
-	return not listingPresent(map, summaryId)
+	local leftName = siteDataId(left)
+	local rightName = siteDataId(right)
+	return leftName ~= nil and leftName == rightName
 end
 
--- The shared generator creates one order for every template. Delivery listings still
--- disappear when no free client and recipient remain. Blue Collar has no recipient,
--- so each generated listing is kept or left off once, and that choice lasts until
--- the next refresh.
-local function thinListings()
-	local freelance = manager("FB2FreelanceManager")
-	if freelance == nil then
-		return
+local function ownHomeJob(character, siteId, spawnId)
+	local home = playerHome(character)
+	if home == nil then
+		return false
 	end
-	local ok, map = pcall(function()
-		return freelance:GetOrderSummaryMap()
+	return samePlace(home, siteId) or samePlace(home, spawnId)
+end
+
+local function buffComponent(character)
+	local nativeOk, native = pcall(function()
+		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Buff)
 	end)
-	if not ok or map == nil then
+	if nativeOk and native ~= nil then
+		return native
+	end
+	return nil
+end
+
+local function hasBuff(character, buffId)
+	local buffs = buffComponent(character)
+	if buffs == nil then
+		return false
+	end
+	local ok, has = pcall(function()
+		return buffs:HasBuff(buffId)
+	end)
+	return ok and has == true
+end
+
+local function houseworkLevel(character)
+	local skill = component(character, "Skill", 34)
+	local nativeOk, native = pcall(function()
+		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Skill)
+	end)
+	if nativeOk and native ~= nil then
+		skill = native
+	end
+	if skill == nil then
+		return nil
+	end
+	local ok, level = pcall(function()
+		return skill:GetSkillLevel("Housework")
+	end)
+	if ok then
+		return tonumber(level)
+	end
+	return nil
+end
+
+local function addCurrency(character, currencyId, amount)
+	local selfId = character:GetEntityId()
+	local contextOk, context = pcall(function()
+		return inzoi.FB2ScriptContext(selfId, selfId, inzoi.EB1ScriptReason.Job)
+	end)
+	local executeOk, execute = pcall(function()
+		return inzoi.FB1Execute()
+	end)
+	if not contextOk or not executeOk or context == nil or execute == nil then
 		return
 	end
-	local pending = {}
-	local seen = {}
-	for summaryId, summary in pairs(map) do
-		local id = tonumber(summaryId) or (summary and tonumber(summary.SummaryId)) or summaryId
-		seen[id] = true
-		local template = summary and tostring(summary.TemplateId or "") or ""
-		if template:sub(1, 9) == "BC_Order_" and rolledListings[id] == nil then
-			pending[#pending + 1] = {
-				id = id,
-				template = template,
-				ticks = summary.GeneratedTicks,
-			}
-		end
+	execute.BaseObject = inzoi.EB1BaseObject.Self
+	execute.Command = inzoi.EB1ExecuteType.AddCurrency
+	execute.S1 = currencyId
+	execute.F1 = amount
+	execute.Prob = 1
+	pcall(function()
+		inzoi.FB2Script_Currency.Execute_AddCurrency(context, execute)
+	end)
+end
+
+local function latestCleanStep(character, template)
+	local needle = ("bc_mission_" .. template:sub(10) .. "_step"):lower()
+	local bestTick = -1
+	local success = false
+	local quest = component(character, "Quest", 53)
+	local nativeOk, native = pcall(function()
+		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Quest)
+	end)
+	if nativeOk and native ~= nil then
+		quest = native
 	end
-	local changed = false
-	for _, listing in ipairs(pending) do
-		if keepListing(listing.id, listing.ticks) then
-			rolledListings[listing.id] = true
-		elseif dropListing(map, listing.id) then
-			rolledListings[listing.id] = false
-			changed = true
-			print("[BlueCollar] Listing left off this refresh: " .. listing.template)
-		else
-			rolledListings[listing.id] = true
-			print("[BlueCollar] Listing could not be left off: " .. listing.template)
-		end
+	if quest == nil then
+		return false, -1
 	end
-	for id in pairs(rolledListings) do
-		if not seen[id] then
-			rolledListings[id] = nil
+	pcall(function()
+		local history = quest.TodayQuestHistoryData
+		if history == nil then
+			return
 		end
+		for _, row in pairs(history) do
+			local elements = row.HistoryElementMap or row.historyElementMap
+			if elements ~= nil then
+				for missionId, element in pairs(elements) do
+					local name = tostring(missionId):lower()
+					if name:find(needle, 1, true) ~= nil and element ~= nil then
+						local tick = tonumber(element.EndTick or element.endTick) or 0
+						if tick >= bestTick then
+							bestTick = tick
+							success = element.IsSuccess == true or element.isSuccess == true
+						end
+					end
+				end
+			end
+		end
+	end)
+	return success, bestTick
+end
+
+local function giveCleanReview(character, template)
+	local needed = CLEAN_REVIEW[template]
+	if needed == nil or hasBuff(character, "BC_Buff_CleanPleased") or hasBuff(character, "BC_Buff_CleanUnhappy") then
+		return
 	end
-	if changed then
-		pcall(function()
-			freelance:SendOrderSummaryList()
-		end)
+	local level = houseworkLevel(character)
+	print("[BlueCollar] Clean review Housework=" .. tostring(level) .. " needs=" .. tostring(needed))
+	if level == nil then
+		return
+	end
+	if level < needed then
+		addBuffNow(character, "BC_Buff_CleanUnhappy")
+		addCurrency(character, "Mew", -100)
+	else
+		addBuffNow(character, "BC_Buff_CleanPleased")
 	end
 end
 
@@ -770,9 +849,25 @@ local function updateJob(seconds)
 	end
 	local order = activeOrder(character)
 	if order == nil then
-		if heldDoorSite ~= nil and not indoorsAt(character, heldDoorSite) then
-			revokeDoorPass(character)
-			heldDoorSite = nil
+		if heldDoorSite ~= nil then
+			if indoorsAt(character, heldDoorSite) then
+				-- The order removes the pass when it ends. Put it back until they walk outside.
+				doorHoldTimer = doorHoldTimer - seconds
+				if doorHoldTimer <= 0 then
+					setDoorPrivilege(character, true)
+					doorHoldTimer = 2
+				end
+			else
+				revokeDoorPass(character)
+				heldDoorSite = nil
+				doorHoldTimer = 0
+			end
+		end
+		if job ~= nil and job.worked and not job.calledOff and CLEAN_REVIEW[job.template] ~= nil then
+			local succeeded, ended = latestCleanStep(character, job.template)
+			if succeeded and ended > (job.stepTick or -1) then
+				giveCleanReview(character, job.template)
+			end
 		end
 		endJob()
 		return
@@ -783,24 +878,42 @@ local function updateJob(seconds)
 	end
 	local siteId = clientSite(order)
 	if job == nil then
-		job = { key = key, worker = character:GetEntityId(), site = siteId, flagged = false, buffTimer = 0, checked = false, doorGranted = false }
+		local _, stepTick = latestCleanStep(character, tostring(order.TemplateId))
+		job = {
+			key = key,
+			worker = character:GetEntityId(),
+			site = siteId,
+			template = tostring(order.TemplateId),
+			flagged = false,
+			buffTimer = 0,
+			checked = false,
+			doorGranted = false,
+			calledOff = false,
+			worked = false,
+			stepTick = stepTick,
+		}
 		local clientSpawn = order.ClientInfo and order.ClientInfo.SpawnSiteEntityId
 		local recipientSpawn = order.RecipientInfo and order.RecipientInfo.SpawnSiteEntityId
-		print("[BlueCollar] Job " .. tostring(order.TemplateId) .. " using=" .. describe(siteId) .. " clientSite=" .. describe(clientSpawn) .. " recipientSite=" .. describe(recipientSpawn))
-		local homeOk, homeId = pcall(function()
-			return character:GetHomeSiteEntityId(false)
-		end)
-		if not homeOk or not validId(homeId) then
-			homeOk, homeId = pcall(function()
-				return character:GetBoundSiteId()
-			end)
-		end
-		if homeOk and sameId(homeId, siteId) then
+		print("[BlueCollar] Job " .. tostring(order.TemplateId) .. " using=" .. describe(siteId) .. " clientSite=" .. describe(clientSpawn) .. " recipientSite=" .. describe(recipientSpawn) .. " home=" .. describe(playerHome(character)))
+		if ownHomeJob(character, siteId, clientSpawn) then
 			job.checked = true
+			job.calledOff = true
 			callOff(character, "BC_Buff_PrankJob", order)
 		elseif siteId ~= nil then
 			walkToSite(character, siteId)
 		end
+	end
+	if job.calledOff then
+		local freelance = manager("FB2FreelanceManager")
+		if freelance ~= nil then
+			pcall(function()
+				freelance:TryCancelFreelanceOrderByEntityId(character:GetEntityId())
+			end)
+			pcall(function()
+				freelance:TryCancelFreelanceOrderByInstanceId(order.OrderInstanceId)
+			end)
+		end
+		return
 	end
 	markSite(siteId)
 	local spawnId = spawnSite(order.ClientInfo)
@@ -827,6 +940,7 @@ local function updateJob(seconds)
 			job.checked = true
 			job.emptyWait = 0
 			if not requirementsMet(order, activeSite) then
+				job.calledOff = true
 				if blankLot(siteName) then
 					callOff(character, "BC_Buff_WrongAddress", order)
 				else
@@ -836,13 +950,17 @@ local function updateJob(seconds)
 		elseif blankLot(siteName) then
 			-- A blank lot stays at zero objects. A house built on that same id streams objects in.
 			job.emptyWait = (job.emptyWait or 0) + seconds
-			if job.emptyWait >= 5 then
+			if job.emptyWait >= 1 then
 				job.checked = true
+				job.calledOff = true
 				callOff(character, "BC_Buff_WrongAddress", order)
 			end
 		end
 	end
 	local atClient = arrived and (indoorsAt(character, siteId) or indoorsAt(character, spawnId))
+	if atClient then
+		job.worked = true
+	end
 	if atClient and tostring(order.TemplateId):sub(1, 16) == "BC_Order_Cleaner" then
 		prepareCleanHouse(order, character, activeSite)
 	end
@@ -866,10 +984,6 @@ function M.on_tick(self, owner, dt)
 	local ok, problem = pcall(updateJob, dt or 0)
 	if not ok then
 		print("[BlueCollar] Job update failed: " .. tostring(problem))
-	end
-	local listed, listProblem = pcall(thinListings)
-	if not listed then
-		print("[BlueCollar] Listing update failed: " .. tostring(listProblem))
 	end
 end
 
