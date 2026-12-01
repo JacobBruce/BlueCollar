@@ -11,6 +11,7 @@ local heldDoorSite = nil
 local preparedOrders = {}
 local job = nil
 local doorHoldTimer = 0
+local doorAway = 0
 
 local CLEAN_REVIEW = {
 	BC_Order_CleanerQuick = 3,
@@ -230,19 +231,6 @@ local function clearMark()
 		end)
 	end
 	trackedSite = nil
-end
-
-local function walkToSite(character, siteId)
-	local workerId = idValue(character:GetEntityId())
-	local data, problem = runCli("movement.get_site_move_interaction target_entity_id=" .. idValue(siteId) .. " entity_id=" .. workerId)
-	print("[BlueCollar] Walk to " .. describe(siteId) .. ": " .. tostring(data or problem))
-	local bagId = data and data:match('"interaction_bag_id"%s*:%s*"([^"]+)"')
-	local targetId = data and data:match('"target_entity_id"%s*:%s*(%-?%d+)')
-	if bagId == nil or targetId == nil then
-		print("[BlueCollar] Could not plan the walk to the client's home")
-		return
-	end
-	runCli("interaction.execute entity_id=" .. workerId .. " interaction_bag_id=" .. bagId .. " target_entity_id=" .. targetId)
 end
 
 local function markSite(siteId)
@@ -469,13 +457,23 @@ local function callOff(character, buffId, order)
 	print("[BlueCollar] Job called off: " .. buffId)
 end
 
+local REPAIR_TAG = {
+	SinkBowl01 = "BC_Repair_Sink",
+	Bath = "BC_Repair_Bath",
+	Toilet01 = "BC_Repair_Toilet",
+	Fridge = "BC_Repair_Fridge",
+	Computer = "BC_Repair_PC",
+	TV = "BC_Repair_Television",
+	Range = "BC_Repair_Range",
+}
+
 local REPAIRS = {
 	BC_Order_PlumbingSink = { "SinkBowl01" },
 	BC_Order_PlumbingBath = { "Bath" },
 	BC_Order_PlumbingToilet = { "Toilet01" },
 	BC_Order_PlumbingBoth = { "SinkBowl01", "Toilet01" },
 	BC_Order_ElectricalFridge = { "Fridge" },
-	BC_Order_ElectricalPC = { "Computer01" },
+	BC_Order_ElectricalPC = { "Computer" },
 	BC_Order_ElectricalTelevision = { "TV" },
 	BC_Order_ElectricalRange = { "Range" },
 	BC_Order_ElectricalBoth = { "TV", "Fridge" },
@@ -490,6 +488,9 @@ local function selectionMatches(selection, wanted)
 	end
 	if wanted == "Range" then
 		return selection == "KitchenRange01" or selection == "Induction01"
+	end
+	if wanted == "Computer" then
+		return selection:find("Computer", 1, true) ~= nil and selection:find("Desk", 1, true) == nil
 	end
 	if wanted == "Bath" then
 		return selection:find("Bath", 1, true) ~= nil and selection:find("Baby", 1, true) == nil
@@ -551,7 +552,7 @@ local function prepareRepair(order, character, siteId)
 		return
 	end
 	local broken = {}
-	forEachSiteObject(siteId, function(object)
+	forEachSiteObject(siteId, function(object, objectId)
 		local selection = tostring(object:GetObjectSelectionSetId() or "")
 		local matched = nil
 		for _, name in ipairs(needed) do
@@ -563,12 +564,128 @@ local function prepareRepair(order, character, siteId)
 			return
 		end
 		local state = component(object, "State", 12)
-		if state ~= nil then
-			state:ChangeState("Broken", "Broken", character:GetEntityId())
-			broken[matched] = true
+		if state == nil then
+			return
+		end
+		state:ChangeState("Broken", "Broken", character:GetEntityId())
+		local group, stateId = "", ""
+		pcall(function()
+			group = tostring(state:GetCurrentStateGroupId() or "")
+			stateId = tostring(state:GetCurrentStateId() or "")
+		end)
+		if group ~= "Broken" and stateId ~= "Broken" then
+			job.sawRepairTarget = true
+			return
+		end
+		job.brokeTarget = true
+		broken[matched] = true
+		job.brokenObjects = job.brokenObjects or {}
+		job.brokenObjects[#job.brokenObjects + 1] = {
+			id = objectId,
+			tag = REPAIR_TAG[matched],
+			confirmed = false,
+			credited = false,
+		}
+	end)
+	local found = 0
+	for _ in pairs(broken) do
+		found = found + 1
+	end
+	if found >= #needed then
+		preparedOrders[key] = true
+	end
+end
+
+local function missionComponent(character)
+	local mission = component(character, "Mission", 45)
+	local nativeOk, native = pcall(function()
+		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Mission)
+	end)
+	if nativeOk and native ~= nil then
+		return native
+	end
+	return mission
+end
+
+local function creditRepair(character, tag, objectId)
+	local mission = missionComponent(character)
+	if mission == nil or tag == nil then
+		return
+	end
+	pcall(function()
+		mission:OnFinishInteractionBagTag(tag, objectId)
+	end)
+	local quest = component(character, "Quest", 53)
+	local nativeOk, native = pcall(function()
+		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Quest)
+	end)
+	if nativeOk and native ~= nil then
+		quest = native
+	end
+	if quest == nil or quest.ExecutingQuestMap == nil then
+		return
+	end
+	local hint = ({
+		BC_Repair_Fridge = "fridge",
+		BC_Repair_Television = "television",
+		BC_Repair_PC = "pc",
+		BC_Repair_Range = "range",
+		BC_Repair_Sink = "sink",
+		BC_Repair_Bath = "bath",
+		BC_Repair_Toilet = "toilet",
+	})[tag]
+	if hint == nil then
+		return
+	end
+	pcall(function()
+		for missionId, _ in pairs(quest.ExecutingQuestMap) do
+			local name = tostring(missionId):lower()
+			if name:find(hint, 1, true) ~= nil then
+				local state = mission:FindMissionConditionState(missionId, 0)
+				if state == nil then
+					state = mission:FindMissionConditionState(missionId, 1)
+				end
+				if state ~= nil and state.GoalCount ~= nil then
+					state.CurrentCount = state.GoalCount
+				end
+			end
 		end
 	end)
-	preparedOrders[key] = true
+end
+
+local function watchRepairs(character)
+	if job == nil or job.brokenObjects == nil then
+		return
+	end
+	local entities = manager("FB2EntityManager")
+	if entities == nil then
+		return
+	end
+	for _, item in ipairs(job.brokenObjects) do
+		if not item.credited then
+			local object = nil
+			pcall(function()
+				object = entities:FindGameObject(item.id)
+			end)
+			local state = component(object, "State", 12)
+			if state ~= nil then
+				local group, stateId = "", ""
+				pcall(function()
+					group = tostring(state:GetCurrentStateGroupId() or "")
+					stateId = tostring(state:GetCurrentStateId() or "")
+				end)
+				local brokenNow = group == "Broken" or stateId == "Broken"
+				if brokenNow then
+					item.confirmed = true
+				elseif item.confirmed then
+					item.credited = true
+					job.credited = true
+					creditRepair(character, item.tag, item.id)
+					print("[BlueCollar] Repair counted without the follow-up action: " .. tostring(item.tag))
+				end
+			end
+		end
+	end
 end
 
 local function prepareCleanHouse(order, character, siteId)
@@ -829,7 +946,10 @@ local function giveCleanReview(character, template)
 	end
 	local level = houseworkLevel(character)
 	print("[BlueCollar] Clean review Housework=" .. tostring(level) .. " needs=" .. tostring(needed))
+	addBuffNow(character, "BC_Buff_CleanReview_" .. tostring(needed))
 	if level == nil then
+		print("[BlueCollar] Housework level was not readable, so the review used the passing result")
+		addBuffNow(character, "BC_Buff_CleanPleased")
 		return
 	end
 	if level < needed then
@@ -838,6 +958,44 @@ local function giveCleanReview(character, template)
 	else
 		addBuffNow(character, "BC_Buff_CleanPleased")
 	end
+end
+
+local function noteSuccessRating(character)
+	local career = component(character, "Career", 60)
+	local nativeOk, native = pcall(function()
+		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Career)
+	end)
+	if nativeOk and native ~= nil then
+		career = native
+	end
+	if career == nil then
+		return
+	end
+	local ok, stats = pcall(function()
+		return career:GetStatistics()
+	end)
+	if not ok or stats == nil then
+		ok, stats = pcall(function()
+			return career.Statistics
+		end)
+	end
+	if not ok or stats == nil then
+		print("[BlueCollar] Freelance statistics were not readable")
+		return
+	end
+	local completed = tonumber(stats.TotalCompletedOrders) or 0
+	local failed = tonumber(stats.TotalFailedOrders) or 0
+	local count = completed + failed
+	if count < 1 then
+		count = 1
+	end
+	local old = tonumber(stats.AverageRating) or 0
+	local updated = (old * (count - 1) + 1) / count
+	stats.AverageRating = updated
+	pcall(function()
+		career.Statistics.AverageRating = updated
+	end)
+	print(string.format("[BlueCollar] Rating %.2f -> %.2f across %d orders", old, updated, count))
 end
 
 local function updateJob(seconds)
@@ -849,25 +1007,28 @@ local function updateJob(seconds)
 	end
 	local order = activeOrder(character)
 	if order == nil then
-		if heldDoorSite ~= nil then
-			if indoorsAt(character, heldDoorSite) then
-				-- The order removes the pass when it ends. Put it back until they walk outside.
-				doorHoldTimer = doorHoldTimer - seconds
-				if doorHoldTimer <= 0 then
-					setDoorPrivilege(character, true)
-					doorHoldTimer = 2
-				end
-			else
+		local indoorOk, indoor = pcall(function()
+			return character:IsIndoor()
+		end)
+		local stillInside = indoorOk and indoor == true
+		-- Finishing the order clears the pass. Put it back on every tick until they walk outside.
+		if heldDoorSite ~= nil and stillInside then
+			doorAway = 0
+			setDoorPrivilege(character, true)
+		elseif heldDoorSite ~= nil then
+			doorAway = doorAway + seconds
+			if doorAway >= 1 then
 				revokeDoorPass(character)
 				heldDoorSite = nil
-				doorHoldTimer = 0
+				doorAway = 0
 			end
 		end
 		if job ~= nil and job.worked and not job.calledOff and CLEAN_REVIEW[job.template] ~= nil then
-			local succeeded, ended = latestCleanStep(character, job.template)
-			if succeeded and ended > (job.stepTick or -1) then
-				giveCleanReview(character, job.template)
-			end
+			giveCleanReview(character, job.template)
+			job.reviewed = true
+		end
+		if job ~= nil and not job.calledOff and (job.credited or job.reviewed) then
+			noteSuccessRating(character)
 		end
 		endJob()
 		return
@@ -899,8 +1060,6 @@ local function updateJob(seconds)
 			job.checked = true
 			job.calledOff = true
 			callOff(character, "BC_Buff_PrankJob", order)
-		elseif siteId ~= nil then
-			walkToSite(character, siteId)
 		end
 	end
 	if job.calledOff then
@@ -919,54 +1078,82 @@ local function updateJob(seconds)
 	local spawnId = spawnSite(order.ClientInfo)
 	local onSite = standingAt(character, siteId) or standingAt(character, spawnId)
 	local activeSite = standingAt(character, siteId) and siteId or (standingAt(character, spawnId) and spawnId or siteId)
-	-- The pass has to be on before the Zoi reaches the door. Standing on the lot is already too late.
-	if onSite then
+	local indoorOk, indoor = pcall(function()
+		return character:IsIndoor()
+	end)
+	local stillInside = indoorOk and indoor == true
+	if onSite or stillInside then
+		job.away = 0
 		job.doorTimer = (job.doorTimer or 0) - seconds
 		if not job.doorGranted or job.doorTimer <= 0 then
 			setDoorPrivilege(character, true)
 			job.doorGranted = true
-			job.doorTimer = 8
+			job.doorTimer = 2
 			heldDoorSite = activeSite
+		end
+	elseif job.doorGranted then
+		job.away = (job.away or 0) + seconds
+		if job.away >= 3 then
+			revokeDoorPass(character)
+			job.doorGranted = false
+			heldDoorSite = nil
 		end
 	end
 	local arrived = goCompleted(character, order.TemplateId)
-	if onSite and not job.checked then
+	local searchSite = activeSite
+	if stillInside then
+		local locatedOk, located = pcall(function()
+			return character:GetLocatedSiteId()
+		end)
+		if locatedOk and validId(located) then
+			searchSite = located
+		end
+	end
+	-- Break the object as soon as it exists. Waiting made the break happen in front of the player.
+	if onSite or stillInside then
+		if tostring(order.TemplateId):sub(1, 16) == "BC_Order_Cleaner" and stillInside then
+			prepareCleanHouse(order, character, searchSite)
+		end
+		prepareRepair(order, character, searchSite)
+	end
+	if (onSite or stillInside) and not job.checked then
 		local seen = 0
-		forEachSiteObject(activeSite, function()
+		forEachSiteObject(searchSite, function()
 			seen = seen + 1
 		end)
-		local siteName = siteDataId(activeSite)
-		if seen > 0 then
-			job.checked = true
-			job.emptyWait = 0
-			if not requirementsMet(order, activeSite) then
-				job.calledOff = true
-				if blankLot(siteName) then
-					callOff(character, "BC_Buff_WrongAddress", order)
-				else
-					callOff(character, "BC_Buff_ChangedMind", order)
-				end
-			end
-		elseif blankLot(siteName) then
-			-- A blank lot stays at zero objects. A house built on that same id streams objects in.
+		local siteName = siteDataId(searchSite)
+		if seen == 0 and blankLot(siteName) and onSite then
 			job.emptyWait = (job.emptyWait or 0) + seconds
 			if job.emptyWait >= 1 then
 				job.checked = true
 				job.calledOff = true
 				callOff(character, "BC_Buff_WrongAddress", order)
 			end
+		elseif seen > 0 and (not requirementsMet(order, searchSite) or (job.sawRepairTarget and not job.brokeTarget)) then
+			-- The object is absent, or it is there and will not enter the broken state.
+			job.missingWait = (job.missingWait or 0) + seconds
+			if job.missingWait >= 1 then
+				job.checked = true
+				job.calledOff = true
+				print("[BlueCollar] Required object missing at " .. tostring(siteName) .. " after " .. tostring(seen) .. " objects")
+				if blankLot(siteName) then
+					callOff(character, "BC_Buff_WrongAddress", order)
+				else
+					callOff(character, "BC_Buff_ChangedMind", order)
+				end
+			end
+		else
+			job.missingWait = 0
+			if seen > 0 and requirementsMet(order, searchSite) then
+				job.checked = true
+			end
 		end
 	end
-	local atClient = arrived and (indoorsAt(character, siteId) or indoorsAt(character, spawnId))
+	local atClient = arrived and (indoorsAt(character, siteId) or indoorsAt(character, spawnId) or (stillInside and sameId(searchSite, siteId)))
 	if atClient then
 		job.worked = true
 	end
-	if atClient and tostring(order.TemplateId):sub(1, 16) == "BC_Order_Cleaner" then
-		prepareCleanHouse(order, character, activeSite)
-	end
-	if atClient then
-		prepareRepair(order, character, activeSite)
-	end
+	watchRepairs(character)
 	job.buffTimer = job.buffTimer - seconds
 	logPlace(character, siteId, atClient, setAtClient(character, atClient))
 end

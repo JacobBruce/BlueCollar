@@ -1,0 +1,7 @@
+{
+	"TableId": "ST_ConditionFailTooltip_D3DAAAC8",
+	"Entries":
+	{
+		"mod_ConditionFailTooltip_BC_NotAtClient_TooltipTextId": "You can only do this at the client's house."
+	}
+}

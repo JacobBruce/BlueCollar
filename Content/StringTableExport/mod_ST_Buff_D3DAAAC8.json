@@ -1,0 +1,20 @@
+{
+	"TableId": "ST_Buff_D3DAAAC8",
+	"Entries":
+	{
+		"mod_Buff_BC_Buff_ApplyLicense_Plumbing_DisplayTextId": "Plumbing License Under Review",
+		"mod_Buff_BC_Buff_ApplyLicense_Plumbing_ReasonTextId": "Your plumbing license application has been received. Your eligibility is currently under review. Waiting for the results is a bit nerve-wracking. The review results will be sent to your inbox in 2 hr.",
+		"mod_Buff_BC_Buff_GetLicense_Plumbing_DisplayTextId": "Plumbing License Acquired!",
+		"mod_Buff_BC_Buff_GetLicense_Plumbing_ReasonTextId": "Obtained the Plumbing License! You're ready to start taking call-outs. Check for requests in your Smartphone's Freelancer app.",
+		"mod_Buff_BC_Buff_ApplyLicense_Electrical_DisplayTextId": "Electrical License Under Review",
+		"mod_Buff_BC_Buff_ApplyLicense_Electrical_ReasonTextId": "Your electrical license application has been received. Your eligibility is currently under review. Waiting for the results is a bit nerve-wracking. The review results will be sent to your inbox in 2 hr.",
+		"mod_Buff_BC_Buff_GetLicense_Electrical_DisplayTextId": "Electrical License Acquired!",
+		"mod_Buff_BC_Buff_GetLicense_Electrical_ReasonTextId": "Obtained the Electrical License! You're ready to start taking call-outs. Check for requests in your Smartphone's Freelancer app.",
+		"mod_Buff_BC_Buff_WrongAddress_ReasonTextId": "The client gave you the wrong address. The job has been called off.",
+		"mod_Buff_BC_Buff_WrongAddress_DisplayTextId": "Wrong Address",
+		"mod_Buff_BC_Buff_PrankJob_DisplayTextId": "Prank Listing",
+		"mod_Buff_BC_Buff_PrankJob_ReasonTextId": "The job listing was a prank! The job has been called off.",
+		"mod_Buff_BC_Buff_ChangedMind_DisplayTextId": "Job Cancelled",
+		"mod_Buff_BC_Buff_ChangedMind_ReasonTextId": "The client changed their mind. The job has been called off."
+	}
+}

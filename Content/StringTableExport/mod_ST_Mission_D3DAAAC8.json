@@ -1,0 +1,17 @@
+{
+	"TableId": "ST_Mission_D3DAAAC8",
+	"Entries":
+	{
+		"mod_Mission_BC_PlumbingSink_DescTextId": "Fix the broken sink.",
+		"mod_Mission_BC_ElectricalPC_DescTextId": "Fix the broken computer.",
+		"mod_Mission_BC_PlumbingToilet_DescTextId": "Fix the broken toilet.",
+		"mod_Mission_BC_ElectricalTelevision_DescTextId": "Fix the broken television.",
+		"mod_Mission_BC_ElectricalMicrowave_DescTextId": "Fix the broken microwave.",
+		"mod_Mission_BC_ElectricalFridge_DescTextId": "Fix the broken refrigerator.",
+		"mod_Mission_BC_GoToClient_DescTextId": "[{ClientSite}] Go to the client's house.",
+		"mod_Mission_BC_Vacuum_DescTextId": "Clean the floors.",
+		"mod_Mission_BC_CleanChores_DescTextId": "Tidy up the house: clean dirty objects, do the laundry, freshen up beds, and take out the trash.",
+		"mod_Mission_BC_PlumbingBath_DescTextId": "Fix the broken bathtub.",
+		"mod_Mission_BC_ElectricalRange_DescTextId": "Fix the broken range."
+	}
+}
