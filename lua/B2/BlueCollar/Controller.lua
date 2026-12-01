@@ -531,6 +531,16 @@ local function blankLot(siteName)
 		or siteName == "RedCity_Residence_Up5_Empty"
 end
 
+local REPAIR_TAG = {
+	SinkBowl01 = "BC_Repair_Sink",
+	Bath = "BC_Repair_Bath",
+	Toilet01 = "BC_Repair_Toilet",
+	Fridge = "BC_Repair_Fridge",
+	Computer = "BC_Repair_PC",
+	TV = "BC_Repair_Television",
+	Range = "BC_Repair_Range",
+}
+
 local function prepareRepair(order, character, siteId)
 	local needed = REPAIRS[tostring(order.TemplateId)]
 	if needed == nil then
@@ -541,7 +551,7 @@ local function prepareRepair(order, character, siteId)
 		return
 	end
 	local broken = {}
-	forEachSiteObject(siteId, function(object)
+	forEachSiteObject(siteId, function(object, objectId)
 		local selection = tostring(object:GetObjectSelectionSetId() or "")
 		local matched = nil
 		for _, name in ipairs(needed) do
@@ -558,6 +568,23 @@ local function prepareRepair(order, character, siteId)
 		end
 		state:ChangeState("Broken", "Broken", character:GetEntityId())
 		broken[matched] = true
+		job.repairTargets = job.repairTargets or {}
+		local tracked = false
+		for _, item in ipairs(job.repairTargets) do
+			if sameId(item.id, objectId) then
+				tracked = true
+			end
+		end
+		if not tracked then
+			job.repairTargets[#job.repairTargets + 1] = {
+				id = objectId,
+				tag = REPAIR_TAG[matched],
+				age = 0,
+				checkTimer = 0,
+				passes = 0,
+				credited = false,
+			}
+		end
 	end)
 	local found = 0
 	for _ in pairs(broken) do
@@ -565,6 +592,116 @@ local function prepareRepair(order, character, siteId)
 	end
 	if found >= #needed then
 		preparedOrders[key] = true
+	end
+end
+
+local function objectIsBroken(object)
+	local state = component(object, "State", 12)
+	if state == nil then
+		return nil
+	end
+	local group, stateId = "", ""
+	local ok = pcall(function()
+		group = tostring(state:GetCurrentStateGroupId() or "")
+		stateId = tostring(state:GetCurrentStateId() or "")
+	end)
+	if not ok then
+		return nil
+	end
+	return group == "Broken" or stateId == "Broken" or group:find("Broken", 1, true) ~= nil or stateId:find("Broken", 1, true) ~= nil
+end
+
+local function creditRepair(character, tag)
+	local mission = component(character, "Mission", 45)
+	local nativeOk, native = pcall(function()
+		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Mission)
+	end)
+	if nativeOk and native ~= nil then
+		mission = native
+	end
+	if mission == nil or tag == nil then
+		return
+	end
+	pcall(function()
+		mission:OnFinishInteractionBagTag(tag, character:GetEntityId())
+	end)
+	local hint = ({
+		BC_Repair_Fridge = "fridge",
+		BC_Repair_Television = "television",
+		BC_Repair_PC = "pc",
+		BC_Repair_Range = "range",
+		BC_Repair_Sink = "sink",
+		BC_Repair_Bath = "bath",
+		BC_Repair_Toilet = "toilet",
+	})[tag]
+	if hint == nil then
+		return
+	end
+	local quest = component(character, "Quest", 53)
+	nativeOk, native = pcall(function()
+		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Quest)
+	end)
+	if nativeOk and native ~= nil then
+		quest = native
+	end
+	if quest == nil or quest.ExecutingQuestMap == nil then
+		return
+	end
+	pcall(function()
+		for missionId, _ in pairs(quest.ExecutingQuestMap) do
+			local name = tostring(missionId):lower()
+			if name:find(hint, 1, true) ~= nil then
+				local state = mission:FindMissionConditionState(missionId, 0)
+				if state == nil then
+					state = mission:FindMissionConditionState(missionId, 1)
+				end
+				if state ~= nil and state.GoalCount ~= nil and (state.CurrentCount or 0) < state.GoalCount then
+					state.CurrentCount = state.GoalCount
+				end
+			end
+		end
+	end)
+end
+
+-- Wait 10 seconds after the break, then look every 2 seconds. Two repaired results in a row
+-- finish the step. The flicker happens in that first window, so it is not counted.
+local function watchRepairs(character, seconds)
+	if job == nil or job.repairTargets == nil then
+		return
+	end
+	local entities = manager("FB2EntityManager")
+	if entities == nil then
+		return
+	end
+	for _, item in ipairs(job.repairTargets) do
+		if not item.credited then
+			item.age = item.age + seconds
+			if item.age >= 10 then
+				item.checkTimer = item.checkTimer - seconds
+				if item.checkTimer <= 0 then
+					item.checkTimer = 2
+					local object = nil
+					pcall(function()
+						object = entities:FindGameObject(item.id)
+					end)
+					local brokenNow = nil
+					if object ~= nil then
+						brokenNow = objectIsBroken(object)
+					end
+					if brokenNow == false then
+						item.passes = item.passes + 1
+					elseif brokenNow == true then
+						item.passes = 0
+					end
+					if item.passes >= 2 then
+						item.credited = true
+						job.credited = true
+						creditRepair(character, item.tag)
+						print("[BlueCollar] Repair counted after two checks: " .. tostring(item.tag))
+					end
+				end
+			end
+		end
 	end
 end
 
@@ -975,6 +1112,7 @@ local function updateJob(seconds)
 	if atClient then
 		job.worked = true
 	end
+	watchRepairs(character, seconds)
 	job.buffTimer = job.buffTimer - seconds
 	logPlace(character, siteId, atClient, setAtClient(character, atClient))
 end
