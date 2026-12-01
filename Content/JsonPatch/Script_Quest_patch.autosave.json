@@ -103,26 +103,11 @@
 			"Method": "Append",
 			"Query": "Script_Quest",
 			"Value": {
-				"Id": "BC_Script_CleanReview_3",
+				"Id": "BC_Script_CleanVerdict_3",
 				"Comment": "Review a clean when Housework is below 3",
 				"Scripts": [
 					{
 						"IfType": "If",
-						"Conditions": [],
-						"Executes": [
-							{
-								"BaseObject": "Self",
-								"Command": "AddBuff",
-								"S1": "BC_Buff_CleanReview_3",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0,
-								"Prob": 1
-							}
-						]
-					},
-					{
-						"IfType": "If",
 						"Conditions": [
 							{
 								"BaseObject": "Self",
@@ -190,26 +175,11 @@
 			"Method": "Append",
 			"Query": "Script_Quest",
 			"Value": {
-				"Id": "BC_Script_CleanReview_4",
+				"Id": "BC_Script_CleanVerdict_4",
 				"Comment": "Review a clean when Housework is below 4",
 				"Scripts": [
 					{
 						"IfType": "If",
-						"Conditions": [],
-						"Executes": [
-							{
-								"BaseObject": "Self",
-								"Command": "AddBuff",
-								"S1": "BC_Buff_CleanReview_4",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0,
-								"Prob": 1
-							}
-						]
-					},
-					{
-						"IfType": "If",
 						"Conditions": [
 							{
 								"BaseObject": "Self",
@@ -277,26 +247,11 @@
 			"Method": "Append",
 			"Query": "Script_Quest",
 			"Value": {
-				"Id": "BC_Script_CleanReview_5",
+				"Id": "BC_Script_CleanVerdict_5",
 				"Comment": "Review a clean when Housework is below 5",
 				"Scripts": [
 					{
 						"IfType": "If",
-						"Conditions": [],
-						"Executes": [
-							{
-								"BaseObject": "Self",
-								"Command": "AddBuff",
-								"S1": "BC_Buff_CleanReview_5",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0,
-								"Prob": 1
-							}
-						]
-					},
-					{
-						"IfType": "If",
 						"Conditions": [
 							{
 								"BaseObject": "Self",
@@ -364,24 +319,9 @@
 			"Method": "Append",
 			"Query": "Script_Quest",
 			"Value": {
-				"Id": "BC_Script_CleanReview_6",
+				"Id": "BC_Script_CleanVerdict_6",
 				"Comment": "Review a clean when Housework is below 6",
 				"Scripts": [
-					{
-						"IfType": "If",
-						"Conditions": [],
-						"Executes": [
-							{
-								"BaseObject": "Self",
-								"Command": "AddBuff",
-								"S1": "BC_Buff_CleanReview_6",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0,
-								"Prob": 1
-							}
-						]
-					},
 					{
 						"IfType": "If",
 						"Conditions": [

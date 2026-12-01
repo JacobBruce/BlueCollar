@@ -164,9 +164,7 @@
 				],
 				"DecisionFlowId": "None",
 				"StartScriptIds": [],
-				"SuccessScriptIds": [
-					"BC_Script_CleanReview_3"
-				],
+				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
 				"TimeLimitMinutes": 120
@@ -198,9 +196,7 @@
 				],
 				"DecisionFlowId": "None",
 				"StartScriptIds": [],
-				"SuccessScriptIds": [
-					"BC_Script_CleanReview_4"
-				],
+				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
 				"TimeLimitMinutes": 180
@@ -232,9 +228,7 @@
 				],
 				"DecisionFlowId": "None",
 				"StartScriptIds": [],
-				"SuccessScriptIds": [
-					"BC_Script_CleanReview_5"
-				],
+				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
 				"TimeLimitMinutes": 240
@@ -266,9 +260,7 @@
 				],
 				"DecisionFlowId": "None",
 				"StartScriptIds": [],
-				"SuccessScriptIds": [
-					"BC_Script_CleanReview_6"
-				],
+				"SuccessScriptIds": [],
 				"FailScriptIds": [],
 				"CancelScriptIds": [],
 				"TimeLimitMinutes": 300
