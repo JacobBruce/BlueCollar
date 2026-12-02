@@ -539,6 +539,28 @@ local function blankLot(siteName)
 		or siteName == "RedCity_Residence_Up5_Empty"
 end
 
+local function objectIsBroken(object)
+	local state = component(object, "State", 12)
+	if state == nil then
+		return nil
+	end
+	local ok, inside = pcall(function()
+		return state:IsInState("Broken", "Broken") or state:HasState("Broken", "Broken")
+	end)
+	if ok and inside ~= nil then
+		return inside == true
+	end
+	local group, stateId = "", ""
+	ok = pcall(function()
+		group = tostring(state:GetCurrentStateGroupId() or "")
+		stateId = tostring(state:GetCurrentStateId() or "")
+	end)
+	if not ok then
+		return nil
+	end
+	return group == "Broken" or stateId == "Broken"
+end
+
 local REPAIR_TAG = {
 	SinkBowl01 = "BC_Repair_Sink",
 	Bath = "BC_Repair_Bath",
@@ -592,10 +614,11 @@ local function prepareRepair(order, character, siteId)
 		if state == nil then
 			return
 		end
-		state:ChangeState("Broken", "Broken", character:GetEntityId())
-		local group = tostring(state:GetCurrentStateGroupId() or "")
-		local stateId = tostring(state:GetCurrentStateId() or "")
-		if group:find("Broken", 1, true) == nil and stateId:find("Broken", 1, true) == nil then
+		-- A loaded game already restored this. Calling the break again replays the spark effect.
+		if objectIsBroken(object) ~= true then
+			state:ChangeState("Broken", "Broken", character:GetEntityId())
+		end
+		if objectIsBroken(object) ~= true then
 			return
 		end
 		broken[matched] = true
@@ -624,38 +647,6 @@ local function prepareRepair(order, character, siteId)
 	if found >= #needed then
 		preparedOrders[key] = true
 	end
-end
-
-local function objectIsBroken(object)
-	local state = component(object, "State", 12)
-	if state == nil then
-		return nil
-	end
-	local ok, inside = pcall(function()
-		return state:IsInState("Broken", "Broken") or state:HasState("Broken", "Broken")
-	end)
-	if ok and inside ~= nil then
-		return inside == true
-	end
-	local group, stateId = "", ""
-	ok = pcall(function()
-		group = tostring(state:GetCurrentStateGroupId() or "")
-		stateId = tostring(state:GetCurrentStateId() or "")
-	end)
-	if not ok then
-		return nil
-	end
-	return group == "Broken" or stateId == "Broken"
-end
-
-local function clearBrokenState(object)
-	local state = component(object, "State", 12)
-	if state == nil then
-		return
-	end
-	pcall(function()
-		state:RemoveState("Broken", "Broken")
-	end)
 end
 
 local TAG_MISSIONS = {
@@ -808,9 +799,6 @@ local function watchRepairs(character, seconds)
 					if item.passes >= 2 then
 						item.credited = true
 						job.credited = true
-						if object ~= nil then
-							clearBrokenState(object)
-						end
 						creditRepair(character, item.tag)
 						print("[BlueCollar] Repair counted after two checks: " .. tostring(item.tag))
 					end
@@ -1285,7 +1273,6 @@ local function updateJob(seconds)
 				if object ~= nil and objectIsBroken(object) == false then
 					item.credited = true
 					job.credited = true
-					clearBrokenState(object)
 					creditRepair(character, item.tag)
 					creditedOne = true
 					print("[BlueCollar] Repair counted when the repair action finished: " .. tostring(item.tag))

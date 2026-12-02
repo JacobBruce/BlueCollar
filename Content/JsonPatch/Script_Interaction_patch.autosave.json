@@ -15,15 +15,6 @@
 						"Conditions": [],
 						"Executes": [
 							{
-								"BaseObject": "Target",
-								"Command": "RemoveState",
-								"S1": "Broken",
-								"S2": "Broken",
-								"F1": 0,
-								"F2": 0,
-								"Prob": 1
-							},
-							{
 								"BaseObject": "Self",
 								"Command": "AddBuff",
 								"S1": "BC_Buff_RepairDone",
