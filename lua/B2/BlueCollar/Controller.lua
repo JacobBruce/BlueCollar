@@ -7,6 +7,8 @@ local AT_CLIENT_BUFF = "BC_Buff_AtClientHome"
 local BUFF_REFRESH_SECONDS = 10
 
 local trackedSite = nil
+local markerSet = false
+local MARKER_ID = "bluecollar.job"
 local heldDoorSite = nil
 local preparedOrders = {}
 local job = nil
@@ -217,34 +219,56 @@ local function logPlace(character, siteId, inside, buffNote)
 	end
 end
 
+local siteDataId
+
 local function clearMark()
-	if trackedSite == nil then
-		return
+	if trackedSite ~= nil then
+		local minimap = manager("FB2MinimapManager")
+		if minimap ~= nil then
+			pcall(function()
+				minimap:RemoveTrackedEntity(trackedSite)
+			end)
+		end
 	end
-	local minimap = manager("FB2MinimapManager")
-	if minimap ~= nil then
-		pcall(function()
-			minimap:RemoveTrackedEntity(trackedSite)
-		end)
+	if inzoi.cli ~= nil and inzoi.cli.execute_with_params ~= nil then
+		pcall(inzoi.cli.execute_with_params, "map.clear_marker", { id = MARKER_ID })
 	end
 	trackedSite = nil
+	markerSet = false
 end
 
 local function markSite(siteId)
-	if sameId(siteId, trackedSite) then
+	local dataId = siteDataId(siteId)
+	if sameId(siteId, trackedSite) and (markerSet or dataId == nil) then
 		return
 	end
-	clearMark()
-	local minimap = manager("FB2MinimapManager")
-	if minimap == nil then
+	if not sameId(siteId, trackedSite) then
+		clearMark()
+		local minimap = manager("FB2MinimapManager")
+		if minimap ~= nil then
+			local minimapOk = pcall(function()
+				minimap:AddTrackedEntity(siteId, inzoi.EB1MinimapMarkColorType.FreelanceTarget)
+			end)
+			if minimapOk then
+				trackedSite = siteId
+			end
+		end
+	end
+	if dataId == nil or markerSet then
 		return
 	end
-	local ok = pcall(function()
-		minimap:AddTrackedEntity(siteId, inzoi.EB1MinimapMarkColorType.FreelanceTarget)
-	end)
-	if ok then
-		trackedSite = siteId
+	markerSet = true
+	trackedSite = siteId
+	if inzoi.cli == nil or inzoi.cli.execute_with_params == nil then
+		print("[BlueCollar] Map marker command is not available")
+		return
 	end
+	local called, success, message = pcall(inzoi.cli.execute_with_params, "map.set_marker", {
+		id = MARKER_ID,
+		site_id = dataId,
+		world_map = true,
+	})
+	print("[BlueCollar] Map marker " .. tostring(called and success == true) .. " for " .. dataId .. " (" .. tostring(called and message or success) .. ")")
 end
 
 local function goCompleted(character, _templateId)
@@ -292,7 +316,7 @@ local function goCompleted(character, _templateId)
 	return ok and found
 end
 
-local function siteDataId(siteEntityId)
+function siteDataId(siteEntityId)
 	local entities = manager("FB2EntityManager")
 	if entities == nil or not validId(siteEntityId) then
 		return nil
@@ -953,12 +977,12 @@ local function samePlace(left, right)
 	return leftName ~= nil and leftName == rightName
 end
 
-local function ownHomeJob(character, siteId)
+local function ownHomeJob(character, siteId, spawnId)
 	local home = playerHome(character)
 	if home == nil then
 		return false
 	end
-	return samePlace(home, siteId)
+	return samePlace(home, siteId) or samePlace(home, spawnId)
 end
 
 local function buffComponent(character)
@@ -1140,8 +1164,8 @@ local function updateJob(seconds)
 			heldDoorSite = nil
 		end
 		if job ~= nil and not job.calledOff and CLEAN_REVIEW[job.template] ~= nil then
-			local succeeded, stepTick = latestCleanStep(character, job.template)
-			if succeeded and stepTick > (job.stepTick or -1) then
+			local succeeded = latestCleanStep(character, job.template)
+			if job.worked or succeeded then
 				giveCleanReview(character, job.template)
 			end
 		end
@@ -1171,7 +1195,7 @@ local function updateJob(seconds)
 		local clientSpawn = order.ClientInfo and order.ClientInfo.SpawnSiteEntityId
 		local recipientSpawn = order.RecipientInfo and order.RecipientInfo.SpawnSiteEntityId
 		print("[BlueCollar] Job " .. tostring(order.TemplateId) .. " using=" .. describe(siteId) .. " clientSite=" .. describe(clientSpawn) .. " recipientSite=" .. describe(recipientSpawn) .. " home=" .. describe(playerHome(character)))
-		if ownHomeJob(character, siteId) then
+		if ownHomeJob(character, siteId, clientSpawn) then
 			job.checked = true
 			job.calledOff = true
 			callOff(character, "BC_Buff_PrankJob", order)
