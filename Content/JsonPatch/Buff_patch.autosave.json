@@ -649,7 +649,259 @@
 			"Method": "Append",
 			"Query": "Buff",
 			"Value": {
-				"Id": "BC_Buff_RepairDone",
+				"Id": "BC_Buff_RepairDone_Sink",
+				"Comment": "Blue Collar license notice",
+				"BuffBasicInfo": {
+					"IsEssential": true,
+					"Duration": 1,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "Mobile_Icon_Freelance_UIT"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "",
+					"ReasonTextId": "",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_RepairDone_Bath",
+				"Comment": "Blue Collar license notice",
+				"BuffBasicInfo": {
+					"IsEssential": true,
+					"Duration": 1,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "Mobile_Icon_Freelance_UIT"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "",
+					"ReasonTextId": "",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_RepairDone_Toilet",
+				"Comment": "Blue Collar license notice",
+				"BuffBasicInfo": {
+					"IsEssential": true,
+					"Duration": 1,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "Mobile_Icon_Freelance_UIT"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "",
+					"ReasonTextId": "",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_RepairDone_Television",
+				"Comment": "Blue Collar license notice",
+				"BuffBasicInfo": {
+					"IsEssential": true,
+					"Duration": 1,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "Mobile_Icon_Freelance_UIT"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "",
+					"ReasonTextId": "",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_RepairDone_PC",
+				"Comment": "Blue Collar license notice",
+				"BuffBasicInfo": {
+					"IsEssential": true,
+					"Duration": 1,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "Mobile_Icon_Freelance_UIT"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "",
+					"ReasonTextId": "",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_RepairDone_Range",
+				"Comment": "Blue Collar license notice",
+				"BuffBasicInfo": {
+					"IsEssential": true,
+					"Duration": 1,
+					"ExpireTime": {
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "Mobile_Icon_Freelance_UIT"
+				},
+				"BuffDisplayInfo": {
+					"DisplayTextId": "",
+					"ReasonTextId": "",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": true,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value": {
+				"Id": "BC_Buff_RepairDone_Fridge",
 				"Comment": "Blue Collar license notice",
 				"BuffBasicInfo": {
 					"IsEssential": true,

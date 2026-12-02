@@ -15,5 +15,6 @@
 	"IsExperimentalVersion": false,
 	"Installed": false,
 	"ModCode": "D3DAAAC8",
-	"MigrationState": 5
+	"MigrationState": 5,
+	"ContentFlags": 6
 }
