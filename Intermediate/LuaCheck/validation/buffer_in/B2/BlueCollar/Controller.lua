@@ -59,7 +59,7 @@ end
 
 local function validId(entityId)
 	local value = idValue(entityId)
-	return value ~= nil and value ~= 0
+	return value ~= nil and value > 0
 end
 
 local function sameId(left, right)
@@ -221,7 +221,7 @@ end
 
 local siteDataId
 
-local function clearMark()
+local function clearMark(character)
 	if trackedSite ~= nil then
 		local minimap = manager("FB2MinimapManager")
 		if minimap ~= nil then
@@ -230,45 +230,50 @@ local function clearMark()
 			end)
 		end
 	end
-	if inzoi.cli ~= nil and inzoi.cli.execute_with_params ~= nil then
-		pcall(inzoi.cli.execute_with_params, "map.clear_marker", { id = MARKER_ID })
+	if character ~= nil and inzoi.message ~= nil then
+		pcall(function()
+			inzoi.message.send_to_client(character:GetEntityId(), "bc_marker_clear", MARKER_ID)
+		end)
 	end
 	trackedSite = nil
 	markerSet = false
 end
 
-local function markSite(siteId)
+local function markSite(character, siteId)
 	local dataId = siteDataId(siteId)
-	if sameId(siteId, trackedSite) and (markerSet or dataId == nil) then
+	if dataId == nil or (sameId(siteId, trackedSite) and markerSet) then
 		return
 	end
 	if not sameId(siteId, trackedSite) then
-		clearMark()
+		clearMark(character)
 		local minimap = manager("FB2MinimapManager")
 		if minimap ~= nil then
-			local minimapOk = pcall(function()
+			pcall(function()
 				minimap:AddTrackedEntity(siteId, inzoi.EB1MinimapMarkColorType.FreelanceTarget)
 			end)
-			if minimapOk then
-				trackedSite = siteId
-			end
 		end
 	end
-	if dataId == nil or markerSet then
-		return
+	local x, y, z = "", "", ""
+	local entities = manager("FB2EntityManager")
+	if entities ~= nil then
+		pcall(function()
+			local site = entities:FindSite(siteId)
+			local center = site ~= nil and site:GetCenter() or nil
+			if center ~= nil then
+				x = tostring(center.X or center.x or "")
+				y = tostring(center.Y or center.y or "")
+				z = tostring(center.Z or center.z or "")
+			end
+		end)
 	end
 	markerSet = true
 	trackedSite = siteId
-	if inzoi.cli == nil or inzoi.cli.execute_with_params == nil then
-		print("[BlueCollar] Map marker command is not available")
-		return
+	if character ~= nil and inzoi.message ~= nil then
+		pcall(function()
+			inzoi.message.send_to_client(character:GetEntityId(), "bc_marker", table.concat({ dataId, x, y, z }, "|"))
+		end)
 	end
-	local called, success, message = pcall(inzoi.cli.execute_with_params, "map.set_marker", {
-		id = MARKER_ID,
-		site_id = dataId,
-		world_map = true,
-	})
-	print("[BlueCollar] Map marker " .. tostring(called and success == true) .. " for " .. dataId .. " (" .. tostring(called and message or success) .. ")")
+	print("[BlueCollar] Asked the map to mark " .. dataId)
 end
 
 local function goCompleted(character, _templateId)
@@ -336,41 +341,59 @@ function siteDataId(siteEntityId)
 	return nil
 end
 
-local function setDoorPrivilege(character, grant)
+local function outerDoor(siteId)
+	local found = nil
+	forEachSiteObject(siteId, function(object, objectId)
+		if found ~= nil then
+			return
+		end
+		local selection = tostring(object:GetObjectSelectionSetId() or ""):lower()
+		if selection:find("door", 1, true) == nil or selection:find("bell", 1, true) ~= nil then
+			return
+		end
+		local outer = false
+		local ok = pcall(function()
+			outer = object:CheckIsOuterGroundZone() == true
+		end)
+		if ok and outer then
+			found = objectId
+		end
+	end)
+	return found
+end
+
+local report
+
+local function setDoorPrivilege(character, grant, siteId)
 	local buffsOk, buffs = pcall(function()
 		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Buff)
 	end)
 	if buffsOk and buffs ~= nil then
 		pcall(function()
-			if grant then
-				buffs:AddBuff("Ignore_Door_Permission", nil, "None")
-			else
-				buffs:RemoveBuff("Ignore_Door_Permission")
-			end
+			buffs:RemoveBuff("Ignore_Door_Permission")
 		end)
 	end
-	if grant then
-		runCli("buff.add entity_id=" .. idValue(character:GetEntityId()) .. " buff_id=Ignore_Door_Permission")
-	else
-		runCli("buff.remove entity_id=" .. idValue(character:GetEntityId()) .. " buff_id=Ignore_Door_Permission")
+	runCli("buff.remove entity_id=" .. idValue(character:GetEntityId()) .. " buff_id=Ignore_Door_Permission")
+	if not grant then
+		pcall(function()
+			character:RevokeKnockDoorVisitSitePrivilege()
+		end)
+		return true
 	end
-	local selfId = character:GetEntityId()
-	local contextOk, context = pcall(function()
-		return inzoi.FB2ScriptContext(selfId, selfId, inzoi.EB1ScriptReason.Job)
-	end)
-	local executeOk, execute = pcall(function()
-		return inzoi.FB1Execute()
-	end)
-	if not contextOk or not executeOk or context == nil or execute == nil then
-		return
+	if not validId(siteId) then
+		return false
 	end
-	execute.BaseObject = inzoi.EB1BaseObject.Self
-	execute.Command = inzoi.EB1ExecuteType.SetDoorPrivilege
-	execute.F1 = grant and 1 or 0
-	execute.Prob = 1
-	pcall(function()
-		inzoi.FB2Script_Character.Execute_SetDoorPrivilege(context, execute)
+	local doorId = outerDoor(siteId)
+	if not validId(doorId) then
+		return false
+	end
+	local granted = pcall(function()
+		character:GrantKnockDoorVisitSitePrivilege(doorId, siteId)
 	end)
+	if granted then
+		report("guest-on-" .. tostring(idValue(siteId)), "Guest pass granted at the outer door of " .. tostring(siteDataId(siteId)))
+	end
+	return granted
 end
 
 local function revokeDoorPass(character)
@@ -658,7 +681,7 @@ local function prepareRepair(order, character, siteId)
 				id = objectId,
 				tag = REPAIR_TAG[matched],
 				age = 0,
-				checkTimer = 0,
+				checkTimer = 2,
 				passes = 0,
 				credited = false,
 			}
@@ -719,7 +742,7 @@ local function missionComponentOf(character)
 	return mission
 end
 
-local function setRepairCount(character, tag, count)
+local function setRepairCount(character, tag, count, objectId)
 	local mission = missionComponentOf(character)
 	if mission ~= nil then
 		pcall(function()
@@ -742,7 +765,7 @@ local function setRepairCount(character, tag, count)
 		end)
 		if count == "goal" then
 			pcall(function()
-				mission:OnFinishInteractionBagTag(tag, character:GetEntityId())
+				mission:OnFinishInteractionBagTag(tag, objectId or character:GetEntityId())
 			end)
 		end
 	end
@@ -775,13 +798,22 @@ local function setRepairCount(character, tag, count)
 	end)
 end
 
-local function creditRepair(character, tag)
-	setRepairCount(character, tag, "goal")
+local REPAIR_DONE_BUFF = {
+	BC_Repair_Sink = "BC_Buff_RepairDone_Sink",
+	BC_Repair_Bath = "BC_Buff_RepairDone_Bath",
+	BC_Repair_Toilet = "BC_Buff_RepairDone_Toilet",
+	BC_Repair_Television = "BC_Buff_RepairDone_Television",
+	BC_Repair_PC = "BC_Buff_RepairDone_PC",
+	BC_Repair_Range = "BC_Buff_RepairDone_Range",
+	BC_Repair_Fridge = "BC_Buff_RepairDone_Fridge",
+}
+
+local function creditRepair(character, tag, objectId)
+	setRepairCount(character, tag, "goal", objectId)
 	print("[BlueCollar] Repair step finished for " .. tostring(tag))
 end
 
--- Wait 10 seconds after the break, then look every 2 seconds. Two repaired results in a row
--- finish the step. The flicker happens in that first window, so it is not counted.
+-- Two repaired reads, two seconds apart. A one-frame flicker does not count.
 local function watchRepairs(character, seconds)
 	if job == nil or job.repairTargets == nil then
 		return
@@ -802,30 +834,27 @@ local function watchRepairs(character, seconds)
 					item.cleared = true
 				end
 			end
-			item.age = item.age + seconds
-			if item.age >= 10 then
-				item.checkTimer = item.checkTimer - seconds
-				if item.checkTimer <= 0 then
-					item.checkTimer = 2
-					local object = nil
-					pcall(function()
-						object = entities:FindGameObject(item.id)
-					end)
-					local brokenNow = nil
-					if object ~= nil then
-						brokenNow = objectIsBroken(object)
-					end
-					if brokenNow == false then
-						item.passes = item.passes + 1
-					elseif brokenNow == true then
-						item.passes = 0
-					end
-					if item.passes >= 2 then
-						item.credited = true
-						job.credited = true
-						creditRepair(character, item.tag)
-						print("[BlueCollar] Repair counted after two checks: " .. tostring(item.tag))
-					end
+			item.checkTimer = item.checkTimer - seconds
+			if item.checkTimer <= 0 then
+				item.checkTimer = 2
+				local object = nil
+				pcall(function()
+					object = entities:FindGameObject(item.id)
+				end)
+				local brokenNow = nil
+				if object ~= nil then
+					brokenNow = objectIsBroken(object)
+				end
+				if brokenNow == false then
+					item.passes = item.passes + 1
+				elseif brokenNow == true then
+					item.passes = 0
+				end
+				if item.passes >= 2 then
+					item.credited = true
+					job.credited = true
+					creditRepair(character, item.tag, item.id)
+					print("[BlueCollar] Repair counted after two checks: " .. tostring(item.tag))
 				end
 			end
 		end
@@ -910,7 +939,7 @@ end
 
 local reported = {}
 
-local function report(key, message)
+function report(key, message)
 	if reported[key] then
 		return
 	end
@@ -931,7 +960,7 @@ local function endJob()
 			removeBuffNow(character, AT_CLIENT_BUFF)
 		end
 	end
-	clearMark()
+	clearMark(character)
 	job = nil
 end
 
@@ -1158,15 +1187,21 @@ local function updateJob(seconds)
 		end)
 		-- Keep the pass until they walk outside. Taking it at the moment the job ends locks them in.
 		if heldDoorSite ~= nil and indoorOk and indoor == true then
-			setDoorPrivilege(character, true)
+			setDoorPrivilege(character, true, heldDoorSite)
 		elseif heldDoorSite ~= nil then
 			revokeDoorPass(character)
 			heldDoorSite = nil
 		end
-		if job ~= nil and not job.calledOff and CLEAN_REVIEW[job.template] ~= nil then
-			local succeeded = latestCleanStep(character, job.template)
-			if job.worked or succeeded then
+		if job ~= nil and not job.calledOff and CLEAN_REVIEW[job.template] ~= nil and not job.reviewDecided then
+			local succeeded, stepTick = latestCleanStep(character, job.template)
+			if succeeded and stepTick > (job.stepTick or -1) then
 				giveCleanReview(character, job.template)
+				job.reviewDecided = true
+			else
+				job.reviewWait = (job.reviewWait or 0) + seconds
+				if job.reviewWait < 3 then
+					return
+				end
 			end
 		end
 		endJob()
@@ -1213,7 +1248,7 @@ local function updateJob(seconds)
 		end
 		return
 	end
-	markSite(siteId)
+	markSite(character, siteId)
 	local spawnId = spawnSite(order.ClientInfo)
 	local onSite = standingAt(character, siteId) or standingAt(character, spawnId)
 	local activeSite = standingAt(character, siteId) and siteId or (standingAt(character, spawnId) and spawnId or siteId)
@@ -1221,16 +1256,18 @@ local function updateJob(seconds)
 		return character:IsIndoor()
 	end)
 	local stillInside = indoorOk and indoor == true
-	if onSite or (job.doorGranted and stillInside) then
+	local doorSite = onSite and validId(activeSite) and activeSite or (validId(siteId) and siteId or spawnId)
+	if (onSite or goCompleted(character, order.TemplateId)) and validId(doorSite) then
 		job.away = 0
 		job.doorTimer = (job.doorTimer or 0) - seconds
 		if not job.doorGranted or job.doorTimer <= 0 then
-			setDoorPrivilege(character, true)
-			job.doorGranted = true
-			job.doorTimer = 2
-			heldDoorSite = activeSite
+			if setDoorPrivilege(character, true, doorSite) then
+				job.doorGranted = true
+				job.doorTimer = 2
+				heldDoorSite = doorSite
+			end
 		end
-	elseif job.doorGranted then
+	elseif job.doorGranted and not stillInside then
 		revokeDoorPass(character)
 		job.doorGranted = false
 		heldDoorSite = nil
@@ -1249,7 +1286,7 @@ local function updateJob(seconds)
 			seen = seen + 1
 		end)
 		local siteName = siteDataId(activeSite)
-		if seen == 0 and blankLot(siteName) then
+		if seen == 0 then
 			job.emptyWait = (job.emptyWait or 0) + seconds
 			if job.emptyWait >= 1 then
 				job.checked = true
@@ -1285,31 +1322,24 @@ local function updateJob(seconds)
 	if atClient then
 		job.worked = true
 	end
-	if hasBuff(character, "BC_Buff_RepairDone") and job.repairTargets ~= nil then
-		local entities = manager("FB2EntityManager")
-		local creditedOne = false
-		for _, item in ipairs(job.repairTargets) do
-			if not item.credited and entities ~= nil then
-				local object = nil
-				pcall(function()
-					object = entities:FindGameObject(item.id)
-				end)
-				if object ~= nil and objectIsBroken(object) == false then
-					item.credited = true
-					job.credited = true
-					creditRepair(character, item.tag)
-					creditedOne = true
-					print("[BlueCollar] Repair counted when the repair action finished: " .. tostring(item.tag))
-					break
+	if job.repairTargets ~= nil then
+		for tag, buffId in pairs(REPAIR_DONE_BUFF) do
+			if hasBuff(character, buffId) then
+				for _, item in ipairs(job.repairTargets) do
+					if not item.credited and item.tag == tag then
+						item.credited = true
+						job.credited = true
+						creditRepair(character, item.tag, item.id)
+						print("[BlueCollar] Repair counted when the repair action finished: " .. tostring(item.tag))
+						break
+					end
 				end
-			end
-		end
-		if creditedOne then
-			local buffs = buffComponent(character)
-			if buffs ~= nil then
-				pcall(function()
-					buffs:RemoveBuff("BC_Buff_RepairDone")
-				end)
+				local buffs = buffComponent(character)
+				if buffs ~= nil then
+					pcall(function()
+						buffs:RemoveBuff(buffId)
+					end)
+				end
 			end
 		end
 	end

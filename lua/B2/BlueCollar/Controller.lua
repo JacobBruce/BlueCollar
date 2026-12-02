@@ -59,7 +59,7 @@ end
 
 local function validId(entityId)
 	local value = idValue(entityId)
-	return value ~= nil and value ~= 0
+	return value ~= nil and value > 0
 end
 
 local function sameId(left, right)
@@ -341,36 +341,28 @@ function siteDataId(siteEntityId)
 	return nil
 end
 
-local report
-
-local function entranceDoor(siteId)
-	local entities = manager("FB2EntityManager")
-	if entities == nil or not validId(siteId) then
-		return nil
-	end
-	local siteOk, site = pcall(function()
-		return entities:FindSite(siteId)
-	end)
-	if siteOk and site ~= nil then
-		local doorOk, doorId = pcall(function()
-			return site.BuildModeEnterRepresentativeEntranceDoorId
-		end)
-		if doorOk and validId(doorId) then
-			return doorId
-		end
-	end
+local function outerDoor(siteId)
 	local found = nil
 	forEachSiteObject(siteId, function(object, objectId)
 		if found ~= nil then
 			return
 		end
 		local selection = tostring(object:GetObjectSelectionSetId() or ""):lower()
-		if selection:find("door", 1, true) ~= nil and selection:find("bell", 1, true) == nil then
+		if selection:find("door", 1, true) == nil or selection:find("bell", 1, true) ~= nil then
+			return
+		end
+		local outer = false
+		local ok = pcall(function()
+			outer = object:CheckIsOuterGroundZone() == true
+		end)
+		if ok and outer then
 			found = objectId
 		end
 	end)
 	return found
 end
+
+local report
 
 local function setDoorPrivilege(character, grant, siteId)
 	local buffsOk, buffs = pcall(function()
@@ -386,21 +378,22 @@ local function setDoorPrivilege(character, grant, siteId)
 		pcall(function()
 			character:RevokeKnockDoorVisitSitePrivilege()
 		end)
-		return
+		return true
 	end
-	local doorId = entranceDoor(siteId)
+	if not validId(siteId) then
+		return false
+	end
+	local doorId = outerDoor(siteId)
 	if not validId(doorId) then
-		report("guest-door", "No front door was found, so the guest pass was not granted")
-		return
+		return false
 	end
 	local granted = pcall(function()
 		character:GrantKnockDoorVisitSitePrivilege(doorId, siteId)
 	end)
 	if granted then
-		report("guest-on", "Guest pass granted for this house")
-	else
-		report("guest-fail", "Guest pass could not be granted")
+		report("guest-on-" .. tostring(idValue(siteId)), "Guest pass granted at the outer door of " .. tostring(siteDataId(siteId)))
 	end
+	return granted
 end
 
 local function revokeDoorPass(character)
@@ -1199,10 +1192,16 @@ local function updateJob(seconds)
 			revokeDoorPass(character)
 			heldDoorSite = nil
 		end
-		if job ~= nil and not job.calledOff and CLEAN_REVIEW[job.template] ~= nil then
-			local succeeded = latestCleanStep(character, job.template)
-			if job.worked or succeeded then
+		if job ~= nil and not job.calledOff and CLEAN_REVIEW[job.template] ~= nil and not job.reviewDecided then
+			local succeeded, stepTick = latestCleanStep(character, job.template)
+			if succeeded and stepTick > (job.stepTick or -1) then
 				giveCleanReview(character, job.template)
+				job.reviewDecided = true
+			else
+				job.reviewWait = (job.reviewWait or 0) + seconds
+				if job.reviewWait < 3 then
+					return
+				end
 			end
 		end
 		endJob()
@@ -1257,16 +1256,18 @@ local function updateJob(seconds)
 		return character:IsIndoor()
 	end)
 	local stillInside = indoorOk and indoor == true
-	if onSite or (job.doorGranted and stillInside) then
+	local doorSite = onSite and validId(activeSite) and activeSite or (validId(siteId) and siteId or spawnId)
+	if (onSite or goCompleted(character, order.TemplateId)) and validId(doorSite) then
 		job.away = 0
 		job.doorTimer = (job.doorTimer or 0) - seconds
 		if not job.doorGranted or job.doorTimer <= 0 then
-			setDoorPrivilege(character, true, activeSite)
-			job.doorGranted = true
-			job.doorTimer = 2
-			heldDoorSite = activeSite
+			if setDoorPrivilege(character, true, doorSite) then
+				job.doorGranted = true
+				job.doorTimer = 2
+				heldDoorSite = doorSite
+			end
 		end
-	elseif job.doorGranted then
+	elseif job.doorGranted and not stillInside then
 		revokeDoorPass(character)
 		job.doorGranted = false
 		heldDoorSite = nil
@@ -1285,7 +1286,7 @@ local function updateJob(seconds)
 			seen = seen + 1
 		end)
 		local siteName = siteDataId(activeSite)
-		if seen == 0 and blankLot(siteName) then
+		if seen == 0 then
 			job.emptyWait = (job.emptyWait or 0) + seconds
 			if job.emptyWait >= 1 then
 				job.checked = true
