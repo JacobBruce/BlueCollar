@@ -1,0 +1,42 @@
+{
+	"Struct": "Script",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "Script_Interaction",
+			"Value": {
+				"Id": "BC_Script_RepairDone",
+				"Comment": "Mark a repair finished before the celebration",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Target",
+								"Command": "RemoveState",
+								"S1": "Broken",
+								"S2": "Broken",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							},
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_RepairDone",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		}
+	]
+}

@@ -71,6 +71,48 @@
 		},
 		{
 			"Method": "Append",
+			"Query": "InteractionBag[Id=Object_SinkBowl01_Repair].FinishScriptIds",
+			"Value": "BC_Script_RepairDone",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag[Id=Object_Bath01_Repair].FinishScriptIds",
+			"Value": "BC_Script_RepairDone",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag[Id=Object_Toilet01_Repair].FinishScriptIds",
+			"Value": "BC_Script_RepairDone",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag[Id=TV01_Repair].FinishScriptIds",
+			"Value": "BC_Script_RepairDone",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag[Id=Object_PC_Repair_Home].FinishScriptIds",
+			"Value": "BC_Script_RepairDone",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag[Id=Object_KitchenRange_Repair].FinishScriptIds",
+			"Value": "BC_Script_RepairDone",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag[Id=Object_Fridge_Repair].FinishScriptIds",
+			"Value": "BC_Script_RepairDone",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
 			"Query": "InteractionBag",
 			"Value": {
 				"Id": "BC_CleanHome",
