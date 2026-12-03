@@ -1045,7 +1045,7 @@ local function latestCleanStep(character, template)
 	return success, bestTick
 end
 
-local pendingReview = nil
+local reviewQueue = {}
 
 local function gameMinute()
 	local time = manager("FB2TimeManager")
@@ -1104,7 +1104,7 @@ end
 
 local function giveCleanReview(character, template)
 	local needed = CLEAN_REVIEW[template]
-	if needed == nil or pendingReview ~= nil then
+	if needed == nil then
 		return false
 	end
 	local now = gameMinute()
@@ -1113,33 +1113,42 @@ local function giveCleanReview(character, template)
 		print("[BlueCollar] Cleaning review clock was not readable")
 		return false
 	end
-	pendingReview = { at = now + 120, level = needed, worker = character:GetEntityId() }
-	print("[BlueCollar] Cleaning review scheduled in 2 hours. Housework line is " .. tostring(needed))
+	reviewQueue[#reviewQueue + 1] = { at = now + 120, level = needed, worker = character:GetEntityId() }
+	print("[BlueCollar] Cleaning review scheduled in 2 hours. Housework line is " .. tostring(needed) .. ". Queue has " .. tostring(#reviewQueue))
 	return true
 end
 
-local function settleReview(character)
-	if pendingReview == nil then
-		return
-	end
-	local now = gameMinute()
-	if now == nil or now < pendingReview.at then
-		return
-	end
-	local worker = findCharacter(pendingReview.worker) or character
-	if worker == nil or hasBuff(worker, "BC_Buff_CleanPleased") or hasBuff(worker, "BC_Buff_CleanUnhappy") then
-		pendingReview = nil
-		return
+local function deliverReview(character, review)
+	local worker = findCharacter(review.worker) or character
+	if worker == nil then
+		return false
 	end
 	local level = houseworkLevel(worker)
-	print("[BlueCollar] Cleaning review delivered. Housework=" .. tostring(level) .. " needs=" .. tostring(pendingReview.level))
-	if level ~= nil and level < pendingReview.level then
+	print("[BlueCollar] Cleaning review delivered. Housework=" .. tostring(level) .. " needs=" .. tostring(review.level))
+	if level ~= nil and level < review.level then
 		addBuffNow(worker, "BC_Buff_CleanUnhappy")
 		addCurrency(worker, "Mew", -100)
 	else
 		addBuffNow(worker, "BC_Buff_CleanPleased")
 	end
-	pendingReview = nil
+	return true
+end
+
+local function settleReview(character)
+	if #reviewQueue == 0 then
+		return
+	end
+	local now = gameMinute()
+	if now == nil then
+		return
+	end
+	local waiting = {}
+	for _, review in ipairs(reviewQueue) do
+		if now < review.at or not deliverReview(character, review) then
+			waiting[#waiting + 1] = review
+		end
+	end
+	reviewQueue = waiting
 end
 
 local function noteSuccessRating(character)

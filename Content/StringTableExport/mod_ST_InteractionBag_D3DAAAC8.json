@@ -1,9 +1,0 @@
-{
-	"TableId": "ST_InteractionBag_D3DAAAC8",
-	"Entries":
-	{
-		"mod_InteractionBag_DisplayInfo_BC_ApplyElectrical_DisplayTextId": "Apply for Electrical License",
-		"mod_InteractionBag_DisplayInfo_BC_ApplyPlumbing_DisplayTextId": "Apply for Plumbing License",
-		"mod_InteractionBag_DisplayInfo_BC_CleanHome_DisplayTextId": "Clean the Floors"
-	}
-}
