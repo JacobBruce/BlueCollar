@@ -7,8 +7,6 @@ local AT_CLIENT_BUFF = "BC_Buff_AtClientHome"
 local BUFF_REFRESH_SECONDS = 10
 
 local trackedSite = nil
-local markerSet = false
-local MARKER_ID = "bluecollar.job"
 local heldDoorSite = nil
 local preparedOrders = {}
 local job = nil
@@ -18,7 +16,6 @@ local CLEAN_REVIEW = {
 	BC_Order_CleanerDeep = 5,
 	BC_Order_CleanerFull = 6,
 }
-
 local function runCli(command)
 	local ok, success, message, data = pcall(inzoi.cli.execute, command)
 	if not ok or not success then
@@ -230,50 +227,24 @@ local function clearMark(character)
 			end)
 		end
 	end
-	if character ~= nil and inzoi.message ~= nil then
-		pcall(function()
-			inzoi.message.send_to_client(character:GetEntityId(), "bc_marker_clear", MARKER_ID)
-		end)
-	end
 	trackedSite = nil
-	markerSet = false
 end
 
 local function markSite(character, siteId)
-	local dataId = siteDataId(siteId)
-	if dataId == nil or (sameId(siteId, trackedSite) and markerSet) then
+	if sameId(siteId, trackedSite) then
 		return
 	end
-	if not sameId(siteId, trackedSite) then
-		clearMark(character)
-		local minimap = manager("FB2MinimapManager")
-		if minimap ~= nil then
-			pcall(function()
-				minimap:AddTrackedEntity(siteId, inzoi.EB1MinimapMarkColorType.FreelanceTarget)
-			end)
-		end
+	clearMark(character)
+	local minimap = manager("FB2MinimapManager")
+	if minimap == nil then
+		return
 	end
-	local x, y, z = "", "", ""
-	local entities = manager("FB2EntityManager")
-	if entities ~= nil then
-		pcall(function()
-			local site = entities:FindSite(siteId)
-			local center = site ~= nil and site:GetCenter() or nil
-			if center ~= nil then
-				x = tostring(center.X or center.x or "")
-				y = tostring(center.Y or center.y or "")
-				z = tostring(center.Z or center.z or "")
-			end
-		end)
+	local ok = pcall(function()
+		minimap:AddTrackedEntity(siteId, inzoi.EB1MinimapMarkColorType.FreelanceTarget)
+	end)
+	if ok then
+		trackedSite = siteId
 	end
-	markerSet = true
-	trackedSite = siteId
-	if character ~= nil and inzoi.message ~= nil then
-		pcall(function()
-			inzoi.message.send_to_client(character:GetEntityId(), "bc_marker", table.concat({ dataId, x, y, z }, "|"))
-		end)
-	end
-	print("[BlueCollar] Asked the map to mark " .. dataId)
 end
 
 local function goCompleted(character, _templateId)
@@ -576,16 +547,6 @@ local function requirementsMet(order, siteId)
 	return true
 end
 
-local function blankLot(siteName)
-	if siteName == nil then
-		return false
-	end
-	-- These ids have no house. Other lots with Empty in the name are unoccupied houses.
-	return siteName == "RedCity_Residence_Free04"
-		or siteName == "RedCity_Residence_Mid1_Empty"
-		or siteName == "RedCity_Residence_Up5_Empty"
-end
-
 local function objectIsBroken(object)
 	local state = component(object, "State", 12)
 	if state == nil then
@@ -811,54 +772,6 @@ local REPAIR_DONE_BUFF = {
 local function creditRepair(character, tag, objectId)
 	setRepairCount(character, tag, "goal", objectId)
 	print("[BlueCollar] Repair step finished for " .. tostring(tag))
-end
-
--- Two repaired reads, two seconds apart. A one-frame flicker does not count.
-local function watchRepairs(character, seconds)
-	if job == nil or job.repairTargets == nil then
-		return
-	end
-	local entities = manager("FB2EntityManager")
-	if entities == nil then
-		return
-	end
-	for _, item in ipairs(job.repairTargets) do
-		if not item.credited then
-			if not item.cleared then
-				local object = nil
-				pcall(function()
-					object = entities:FindGameObject(item.id)
-				end)
-				if object ~= nil and objectIsBroken(object) == true then
-					setRepairCount(character, item.tag, 0)
-					item.cleared = true
-				end
-			end
-			item.checkTimer = item.checkTimer - seconds
-			if item.checkTimer <= 0 then
-				item.checkTimer = 2
-				local object = nil
-				pcall(function()
-					object = entities:FindGameObject(item.id)
-				end)
-				local brokenNow = nil
-				if object ~= nil then
-					brokenNow = objectIsBroken(object)
-				end
-				if brokenNow == false then
-					item.passes = item.passes + 1
-				elseif brokenNow == true then
-					item.passes = 0
-				end
-				if item.passes >= 2 then
-					item.credited = true
-					job.credited = true
-					creditRepair(character, item.tag, item.id)
-					print("[BlueCollar] Repair counted after two checks: " .. tostring(item.tag))
-				end
-			end
-		end
-	end
 end
 
 local function prepareCleanHouse(order, character, siteId)
@@ -1170,6 +1083,36 @@ local function settleReview(character)
 	pendingReview = nil
 end
 
+local function noteSuccessRating(character)
+	local career = component(character, "Career", 60)
+	local nativeOk, native = pcall(function()
+		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Career)
+	end)
+	if nativeOk and native ~= nil then
+		career = native
+	end
+	if career == nil then
+		return
+	end
+	local ok, stats = pcall(function()
+		return career:GetStatistics()
+	end)
+	if not ok or stats == nil then
+		print("[BlueCollar] Freelance statistics were not readable")
+		return
+	end
+	local completed = tonumber(stats.TotalCompletedOrders) or 0
+	local old = tonumber(stats.AverageRating) or 0
+	local updated = (old * completed + 1) / (completed + 1)
+	pcall(function()
+		stats.AverageRating = updated
+	end)
+	pcall(function()
+		career.Statistics.AverageRating = updated
+	end)
+	print(string.format("[BlueCollar] Rating %.2f -> %.2f across %d completed orders", old, updated, completed + 1))
+end
+
 local function updateJob(seconds)
 	local character = possessedCharacter()
 	if character ~= nil then
@@ -1192,17 +1135,16 @@ local function updateJob(seconds)
 			revokeDoorPass(character)
 			heldDoorSite = nil
 		end
-		if job ~= nil and not job.calledOff and CLEAN_REVIEW[job.template] ~= nil and not job.reviewDecided then
-			local succeeded, stepTick = latestCleanStep(character, job.template)
-			if succeeded and stepTick > (job.stepTick or -1) then
-				giveCleanReview(character, job.template)
-				job.reviewDecided = true
-			else
-				job.reviewWait = (job.reviewWait or 0) + seconds
-				if job.reviewWait < 3 then
-					return
-				end
-			end
+		if job ~= nil and hasBuff(character, "BC_Buff_CleanStepDone") then
+			job.cleanDone = true
+			removeBuffNow(character, "BC_Buff_CleanStepDone")
+		end
+		if job ~= nil and not job.calledOff and job.cleanDone then
+			giveCleanReview(character, job.template)
+			noteSuccessRating(character)
+		end
+		if job ~= nil and not job.calledOff and job.credited then
+			noteSuccessRating(character)
 		end
 		endJob()
 		return
@@ -1305,11 +1247,7 @@ local function updateJob(seconds)
 					end
 				end)
 				print("[BlueCollar] Required object missing at " .. tostring(siteName) .. " after " .. tostring(seen) .. " objects. Sample: " .. table.concat(names, ", "))
-				if blankLot(siteName) then
-					callOff(character, "BC_Buff_WrongAddress", order)
-				else
-					callOff(character, "BC_Buff_ChangedMind", order)
-				end
+				callOff(character, "BC_Buff_ChangedMind", order)
 			end
 		else
 			job.missingWait = 0
@@ -1319,10 +1257,17 @@ local function updateJob(seconds)
 		end
 	end
 	local atClient = arrived and (indoorsAt(character, siteId) or indoorsAt(character, spawnId))
-	if atClient then
-		job.worked = true
+	if hasBuff(character, "BC_Buff_CleanStepDone") then
+		job.cleanDone = true
+		removeBuffNow(character, "BC_Buff_CleanStepDone")
 	end
 	if job.repairTargets ~= nil then
+		for _, item in ipairs(job.repairTargets) do
+			if not item.cleared then
+				setRepairCount(character, item.tag, 0)
+				item.cleared = true
+			end
+		end
 		for tag, buffId in pairs(REPAIR_DONE_BUFF) do
 			if hasBuff(character, buffId) then
 				for _, item in ipairs(job.repairTargets) do
@@ -1343,7 +1288,6 @@ local function updateJob(seconds)
 			end
 		end
 	end
-	watchRepairs(character, seconds)
 	job.buffTimer = job.buffTimer - seconds
 	logPlace(character, siteId, atClient, setAtClient(character, atClient))
 end

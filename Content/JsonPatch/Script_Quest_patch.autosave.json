@@ -103,6 +103,32 @@
 			"Method": "Append",
 			"Query": "Script_Quest",
 			"Value": {
+				"Id": "BC_Script_CleanStepDone",
+				"Comment": "The final cleaning task is finished",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "AddBuff",
+								"S1": "BC_Buff_CleanStepDone",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_Quest",
+			"Value": {
 				"Id": "BC_Script_CleanVerdict_3",
 				"Comment": "Review a clean when Housework is below 3",
 				"Scripts": [
