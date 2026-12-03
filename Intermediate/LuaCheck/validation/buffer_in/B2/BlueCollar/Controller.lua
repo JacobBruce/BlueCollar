@@ -335,20 +335,67 @@ end
 
 local report
 
-local function setDoorPrivilege(character, grant, siteId)
+local doorMode = nil
+
+local function legacyDoorPass(character, grant)
 	local buffsOk, buffs = pcall(function()
 		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Buff)
 	end)
 	if buffsOk and buffs ~= nil then
 		pcall(function()
-			buffs:RemoveBuff("Ignore_Door_Permission")
+			if grant then
+				buffs:AddBuff("Ignore_Door_Permission", nil, "None")
+			else
+				buffs:RemoveBuff("Ignore_Door_Permission")
+			end
 		end)
 	end
-	runCli("buff.remove entity_id=" .. idValue(character:GetEntityId()) .. " buff_id=Ignore_Door_Permission")
+	if grant then
+		runCli("buff.add entity_id=" .. idValue(character:GetEntityId()) .. " buff_id=Ignore_Door_Permission")
+	else
+		runCli("buff.remove entity_id=" .. idValue(character:GetEntityId()) .. " buff_id=Ignore_Door_Permission")
+	end
+	local selfId = character:GetEntityId()
+	local contextOk, context = pcall(function()
+		return inzoi.FB2ScriptContext(selfId, selfId, inzoi.EB1ScriptReason.Job)
+	end)
+	local executeOk, execute = pcall(function()
+		return inzoi.FB1Execute()
+	end)
+	if not contextOk or not executeOk or context == nil or execute == nil then
+		return
+	end
+	execute.BaseObject = inzoi.EB1BaseObject.Self
+	execute.Command = inzoi.EB1ExecuteType.SetDoorPrivilege
+	execute.F1 = grant and 1 or 0
+	execute.Prob = 1
+	pcall(function()
+		inzoi.FB2Script_Character.Execute_SetDoorPrivilege(context, execute)
+	end)
+end
+
+local function doorAllows(character, doorId)
+	local entities = manager("FB2EntityManager")
+	if entities == nil or not validId(doorId) then
+		return false
+	end
+	local allowed = false
+	local ok = pcall(function()
+		local door = entities:FindGameObject(doorId)
+		if door ~= nil then
+			allowed = door:CheckPermission(character:GetEntityId(), false) == true
+		end
+	end)
+	return ok and allowed
+end
+
+local function setDoorPrivilege(character, grant, siteId)
 	if not grant then
 		pcall(function()
 			character:RevokeKnockDoorVisitSitePrivilege()
 		end)
+		legacyDoorPass(character, false)
+		doorMode = nil
 		return true
 	end
 	if not validId(siteId) then
@@ -358,13 +405,25 @@ local function setDoorPrivilege(character, grant, siteId)
 	if not validId(doorId) then
 		return false
 	end
-	local granted = pcall(function()
-		character:GrantKnockDoorVisitSitePrivilege(doorId, siteId)
-	end)
-	if granted then
-		report("guest-on-" .. tostring(idValue(siteId)), "Guest pass granted at the outer door of " .. tostring(siteDataId(siteId)))
+	if doorMode ~= "legacy" then
+		local granted = pcall(function()
+			character:GrantKnockDoorVisitSitePrivilege(doorId, siteId)
+		end)
+		if granted and doorAllows(character, doorId) then
+			doorMode = "guest"
+			report("guest-on-" .. tostring(idValue(siteId)), "Guest pass granted at the outer door of " .. tostring(siteDataId(siteId)))
+			return true
+		end
+		pcall(function()
+			character:RevokeKnockDoorVisitSitePrivilege()
+		end)
 	end
-	return granted
+	legacyDoorPass(character, true)
+	if doorMode ~= "legacy" then
+		report("door-legacy-" .. tostring(idValue(siteId)), "Guest pass was not accepted at " .. tostring(siteDataId(siteId)) .. ", so the door unlock is being used")
+	end
+	doorMode = "legacy"
+	return true
 end
 
 local function revokeDoorPass(character)
@@ -1113,6 +1172,26 @@ local function noteSuccessRating(character)
 	print(string.format("[BlueCollar] Rating %.2f -> %.2f across %d completed orders", old, updated, completed + 1))
 end
 
+local cleanVisit = nil
+
+local function noteCleanSignal(character)
+	if job ~= nil and CLEAN_REVIEW[job.template] ~= nil then
+		if cleanVisit == nil or cleanVisit.template ~= job.template or cleanVisit.key ~= job.key then
+			removeBuffNow(character, "BC_Buff_CleanStepDone")
+			cleanVisit = {key = job.key, template = job.template, calledOff = false, finished = false, left = 5}
+		end
+		cleanVisit.calledOff = job.calledOff == true
+	end
+	if not hasBuff(character, "BC_Buff_CleanStepDone") then
+		return
+	end
+	removeBuffNow(character, "BC_Buff_CleanStepDone")
+	if cleanVisit ~= nil and not cleanVisit.calledOff then
+		cleanVisit.finished = true
+		print("[BlueCollar] Final cleaning task finished")
+	end
+end
+
 local function updateJob(seconds)
 	local character = possessedCharacter()
 	if character ~= nil then
@@ -1135,13 +1214,18 @@ local function updateJob(seconds)
 			revokeDoorPass(character)
 			heldDoorSite = nil
 		end
-		if job ~= nil and hasBuff(character, "BC_Buff_CleanStepDone") then
-			job.cleanDone = true
-			removeBuffNow(character, "BC_Buff_CleanStepDone")
-		end
-		if job ~= nil and not job.calledOff and job.cleanDone then
-			giveCleanReview(character, job.template)
-			noteSuccessRating(character)
+		noteCleanSignal(character)
+		if cleanVisit ~= nil then
+			if cleanVisit.finished and not cleanVisit.calledOff then
+				giveCleanReview(character, cleanVisit.template)
+				noteSuccessRating(character)
+				cleanVisit = nil
+			else
+				cleanVisit.left = cleanVisit.left - seconds
+				if cleanVisit.left <= 0 or cleanVisit.calledOff then
+					cleanVisit = nil
+				end
+			end
 		end
 		if job ~= nil and not job.calledOff and job.credited then
 			noteSuccessRating(character)
@@ -1257,10 +1341,7 @@ local function updateJob(seconds)
 		end
 	end
 	local atClient = arrived and (indoorsAt(character, siteId) or indoorsAt(character, spawnId))
-	if hasBuff(character, "BC_Buff_CleanStepDone") then
-		job.cleanDone = true
-		removeBuffNow(character, "BC_Buff_CleanStepDone")
-	end
+	noteCleanSignal(character)
 	if job.repairTargets ~= nil then
 		for _, item in ipairs(job.repairTargets) do
 			if not item.cleared then
