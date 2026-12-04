@@ -7,7 +7,8 @@ local AT_CLIENT_BUFF = "BC_Buff_AtClientHome"
 local BUFF_REFRESH_SECONDS = 10
 
 local trackedSite = nil
-local heldDoorSite = nil
+-- The door pass kept after a job ends so the worker is not locked in: { site, worker, timer }.
+local heldDoor = nil
 local preparedOrders = {}
 local job = nil
 local CLEAN_REVIEW = {
@@ -173,9 +174,15 @@ local function spawnSite(info)
 	return nil
 end
 
+-- The job house. The listing's client is a random Zoi placed on a random home lot
+-- (ClientInfo S2 = TPO_Site_Home), so SpawnSiteEntityId is the address on the listing and the
+-- lot the "go to the client" step checks. The client's own home can be anywhere else, so it is
+-- only a fallback for when no spawn lot was recorded.
 local function clientSite(order)
-	-- The address on the card is the client's home. SpawnSiteEntityId is only
-	-- where the client was standing, which can be a different lot.
+	local listed = spawnSite(order.ClientInfo)
+	if listed ~= nil then
+		return listed
+	end
 	local person = order.ClientInfo
 	if person ~= nil then
 		local character = findCharacter(person.EntityId)
@@ -188,7 +195,7 @@ local function clientSite(order)
 			end
 		end
 	end
-	return spawnSite(order.ClientInfo)
+	return nil
 end
 
 local lastPlaceLog = ""
@@ -247,7 +254,28 @@ local function markSite(character, siteId)
 	end
 end
 
-local function goCompleted(character, _templateId)
+-- The mission the order is on now, e.g. "BC_Mission_PlumbingSink_Step1". Empty when unreadable.
+local function currentMission(order)
+	local ok, value = pcall(function()
+		return order.CurrentMissionDtId
+	end)
+	if ok and value ~= nil then
+		local name = tostring(value)
+		if name ~= "None" then
+			return name
+		end
+	end
+	return ""
+end
+
+-- True once this order's "go to the client" step is done.
+-- Only this order counts: today's history also holds earlier Blue Collar jobs.
+local function goCompleted(character, order)
+	local prefix = ("bc_mission_" .. tostring(order.TemplateId):sub(10) .. "_"):lower()
+	local current = currentMission(order):lower()
+	if current:find(prefix, 1, true) == 1 then
+		return current:sub(-3) ~= "_go"
+	end
 	local quest = component(character, "Quest", 53)
 	local nativeOk, native = pcall(function()
 		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Quest)
@@ -258,34 +286,33 @@ local function goCompleted(character, _templateId)
 	if quest == nil then
 		return false
 	end
+	local startedOk, started = pcall(function()
+		return tonumber(order.StartedTimeTicks)
+	end)
+	started = startedOk and started or nil
 	local found = false
-	local function consider(id, element)
-		local name = tostring(id):lower()
-		if name:find("bc_mission_", 1, true) == nil then
-			return
-		end
-		if name:sub(-3) ~= "_go" then
-			found = true
-		elseif element ~= nil and (element.IsSuccess or element.isSuccess) then
-			found = true
-		end
-	end
 	local ok = pcall(function()
 		local history = quest.TodayQuestHistoryData
-		if history ~= nil then
-			for _, row in pairs(history) do
-				local elements = row.HistoryElementMap or row.historyElementMap
-				if elements ~= nil then
-					for missionId, element in pairs(elements) do
-						consider(missionId, element)
+		if history == nil then
+			return
+		end
+		for _, row in pairs(history) do
+			local elements = row.HistoryElementMap or row.historyElementMap
+			if elements ~= nil then
+				for missionId, element in pairs(elements) do
+					local name = tostring(missionId):lower()
+					if element ~= nil and name:find(prefix, 1, true) == 1 then
+						local tick = tonumber(element.EndTick or element.endTick) or 0
+						local thisOrder = started == nil or started < 0 or tick >= started
+						if name:sub(-3) == "_go" then
+							if thisOrder and (element.IsSuccess or element.isSuccess) then
+								found = true
+							end
+						elseif element.IsActive or element.isActive then
+							found = true
+						end
 					end
 				end
-			end
-		end
-		local executing = quest.ExecutingQuestMap
-		if executing ~= nil then
-			for missionId, _ in pairs(executing) do
-				consider(missionId, nil)
 			end
 		end
 	end)
@@ -544,30 +571,30 @@ local REPAIRS = {
 	BC_Order_ElectricalBoth = { "TV", "Fridge" },
 }
 
+-- The exact selection sets that have a Broken state offering the repair interaction this mod
+-- counts (see REPAIR_TAGS in build_data.py). Catalogue variants share these: all 8 kitchen
+-- ranges use KitchenRange01, every TV and wall TV uses TV01, the three LG OLED TVs use
+-- LGOLEDFlex, and so on. Tested in game by breaking every variant (2026-12-04).
+-- Matching by name also caught objects that cannot break, such as FootBathBasket01,
+-- WineFridge01, Toilet04 and the D_Sink01 counter units, which left the job impossible.
+-- PCCafeComputer is left out because its repair is Object_PC_Repair, which is not counted.
+-- There is no runtime check for this: StateComponent:HasState("Broken", "Broken") returned
+-- false even for objects that break.
+local FIXTURE_SETS = {
+	-- "My sink will not stop dripping": a kitchen sink bowl or a bathroom washstand.
+	SinkBowl01 = { SinkBowl01 = true, Washstand01 = true },
+	Bath = { Bath01 = true },
+	Toilet01 = { Toilet01 = true },
+	Fridge = { Fridge01 = true, Fridge02 = true, Fridge04 = true },
+	TV = { TV01 = true, LGOLEDFlex = true },
+	Computer = { Computer01 = true },
+	Range = { KitchenRange01 = true, Induction01 = true },
+}
+
 local function selectionMatches(selection, wanted)
-	if wanted == "Fridge" then
-		return selection:find("Fridge", 1, true) ~= nil and selection:find("IceCream", 1, true) == nil
-	end
-	if wanted == "TV" then
-		local name = selection:lower()
-		if name:find("tvtable", 1, true) ~= nil or name:find("tvstand", 1, true) ~= nil then
-			return false
-		end
-		if name:find("stanby", 1, true) ~= nil then
-			return false
-		end
-		return name:find("tv", 1, true) ~= nil
-			or name:find("oled", 1, true) ~= nil
-			or name:find("television", 1, true) ~= nil
-	end
-	if wanted == "Range" then
-		return selection == "KitchenRange01" or selection == "Induction01"
-	end
-	if wanted == "Computer" then
-		return selection:find("Computer", 1, true) ~= nil and selection:find("Desk", 1, true) == nil
-	end
-	if wanted == "Bath" then
-		return selection:find("Bath", 1, true) ~= nil and selection:find("Baby", 1, true) == nil
+	local sets = FIXTURE_SETS[wanted]
+	if sets ~= nil then
+		return sets[selection] == true
 	end
 	if wanted == "CleanTool" then
 		-- Clean Surroundings plays a different animation for a vacuum, a broom, or a mop.
@@ -654,8 +681,11 @@ local function prepareRepair(order, character, siteId)
 			held[item.tag] = true
 		end
 	end
-	for _, name in ipairs(needed) do
-		if held[REPAIR_TAG[name]] then
+	-- REPAIRS lists fixtures in step order. Steps before the current one are already
+	-- repaired (a loaded game forgets what was tracked), so they must not be broken again.
+	local currentStep = tonumber(currentMission(order):match("_Step(%d+)$"))
+	for index, name in ipairs(needed) do
+		if held[REPAIR_TAG[name]] or (currentStep ~= nil and index < currentStep) then
 			broken[name] = true
 		end
 	end
@@ -818,6 +848,51 @@ local function setRepairCount(character, tag, count, objectId)
 	end)
 end
 
+-- true when a mission for this repair is the active step, false when it is not,
+-- nil when neither mission list could be read.
+local function repairStepActive(character, tag)
+	local readable, active = false, false
+	local mission = missionComponentOf(character)
+	if mission ~= nil then
+		pcall(function()
+			local map = mission:GetMissionMap()
+			if map == nil then
+				return
+			end
+			readable = true
+			for _, state in pairs(map) do
+				if state ~= nil and missionListed(tag, state.MissionDtId) and state.bIsActive and not state.bIsFinished then
+					active = true
+				end
+			end
+		end)
+	end
+	local quest = questComponent(character)
+	if quest ~= nil then
+		pcall(function()
+			local history = quest.TodayQuestHistoryData
+			if history == nil then
+				return
+			end
+			readable = true
+			for _, row in pairs(history) do
+				local elements = row.HistoryElementMap or row.historyElementMap
+				if elements ~= nil then
+					for missionId, element in pairs(elements) do
+						if element ~= nil and (element.IsActive or element.isActive) and missionListed(tag, missionId) then
+							active = true
+						end
+					end
+				end
+			end
+		end)
+	end
+	if not readable then
+		return nil
+	end
+	return active
+end
+
 local REPAIR_DONE_BUFF = {
 	BC_Repair_Sink = "BC_Buff_RepairDone_Sink",
 	BC_Repair_Bath = "BC_Buff_RepairDone_Bath",
@@ -898,9 +973,10 @@ local function setAtClient(character, inside)
 			local problem = addBuffNow(character, AT_CLIENT_BUFF)
 			job.buffTimer = BUFF_REFRESH_SECONDS
 			job.flagged = true
-			return problem or "added"
+			return problem or "inside"
 		end
-		return "holding"
+		-- Same note as a refresh, so the place log only prints when something changes.
+		return "inside"
 	elseif job.flagged then
 		removeBuffNow(character, AT_CLIENT_BUFF)
 		job.flagged = false
@@ -925,9 +1001,6 @@ local function endJob()
 	end
 	local character = findCharacter(job.worker)
 	if character ~= nil then
-		if job.site ~= nil then
-			heldDoorSite = job.site
-		end
 		if job.flagged then
 			removeBuffNow(character, AT_CLIENT_BUFF)
 		end
@@ -978,12 +1051,12 @@ local function samePlace(left, right)
 	return leftName ~= nil and leftName == rightName
 end
 
-local function ownHomeJob(character, siteId, spawnId)
+local function ownHomeJob(character, siteId)
 	local home = playerHome(character)
 	if home == nil then
 		return false
 	end
-	return samePlace(home, siteId) or samePlace(home, spawnId)
+	return samePlace(home, siteId)
 end
 
 local function buffComponent(character)
@@ -1005,44 +1078,6 @@ local function hasBuff(character, buffId)
 		return buffs:HasBuff(buffId)
 	end)
 	return ok and has == true
-end
-
-local function latestCleanStep(character, template)
-	local needle = ("bc_mission_" .. template:sub(10) .. "_step"):lower()
-	local bestTick = -1
-	local success = false
-	local quest = component(character, "Quest", 53)
-	local nativeOk, native = pcall(function()
-		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Quest)
-	end)
-	if nativeOk and native ~= nil then
-		quest = native
-	end
-	if quest == nil then
-		return false, -1
-	end
-	pcall(function()
-		local history = quest.TodayQuestHistoryData
-		if history == nil then
-			return
-		end
-		for _, row in pairs(history) do
-			local elements = row.HistoryElementMap or row.historyElementMap
-			if elements ~= nil then
-				for missionId, element in pairs(elements) do
-					local name = tostring(missionId):lower()
-					if name:find(needle, 1, true) ~= nil and element ~= nil then
-						local tick = tonumber(element.EndTick or element.endTick) or 0
-						if tick >= bestTick then
-							bestTick = tick
-							success = element.IsSuccess == true or element.isSuccess == true
-						end
-					end
-				end
-			end
-		end
-	end)
-	return success, bestTick
 end
 
 local reviewQueue = {}
@@ -1102,20 +1137,52 @@ local function addCurrency(character, currencyId, amount)
 	end)
 end
 
+local REVIEW_BUFF_PREFIX = "BC_Buff_CleanReview_"
+
+-- Posts a buff's activity notice. Adding a buff that is already active does not post the notice
+-- again, so an active one is taken off first.
+local function postNotice(character, buffId)
+	if hasBuff(character, buffId) then
+		removeBuffNow(character, buffId)
+	end
+	addBuffNow(character, buffId)
+end
+
+-- Every finished clean gets its own review two hours later, even when jobs overlap. This queue
+-- delivers the verdict. The review buff is only the "cleaning finished" notice: its own finish
+-- script never delivered anything in testing (2026-12-04). It does survive a save though, so after
+-- a reload an active review buff is turned back into a queued review (see restoreReviews).
 local function giveCleanReview(character, template)
 	local needed = CLEAN_REVIEW[template]
 	if needed == nil then
 		return false
 	end
+	local reviewBuff = REVIEW_BUFF_PREFIX .. tostring(needed)
+	postNotice(character, reviewBuff)
 	local now = gameMinute()
-	addBuffNow(character, "BC_Buff_CleanReview_" .. tostring(needed))
-	if now == nil then
-		print("[BlueCollar] Cleaning review clock was not readable")
-		return false
+	local review = { level = needed, worker = character:GetEntityId(), buff = reviewBuff }
+	if now ~= nil then
+		review.at = now + 120
+	else
+		-- No clock: deliver when the two-hour review buff runs out instead.
+		review.whenBuffEnds = true
 	end
-	reviewQueue[#reviewQueue + 1] = { at = now + 120, level = needed, worker = character:GetEntityId() }
+	reviewQueue[#reviewQueue + 1] = review
 	print("[BlueCollar] Cleaning review scheduled in 2 hours. Housework line is " .. tostring(needed) .. ". Queue has " .. tostring(#reviewQueue))
 	return true
+end
+
+-- Lua state does not survive loading a save, but the review buffs do. Each one still running
+-- becomes a review delivered when it runs out. Overlapping reviews of the same level share one
+-- buff, so only the newest of those can be restored.
+local function restoreReviews(character)
+	for level = 3, 6 do
+		local reviewBuff = REVIEW_BUFF_PREFIX .. tostring(level)
+		if hasBuff(character, reviewBuff) then
+			reviewQueue[#reviewQueue + 1] = { level = level, worker = character:GetEntityId(), buff = reviewBuff, whenBuffEnds = true }
+			print("[BlueCollar] Restored a pending cleaning review from the save. Housework line is " .. tostring(level))
+		end
+	end
 end
 
 local function deliverReview(character, review)
@@ -1126,12 +1193,20 @@ local function deliverReview(character, review)
 	local level = houseworkLevel(worker)
 	print("[BlueCollar] Cleaning review delivered. Housework=" .. tostring(level) .. " needs=" .. tostring(review.level))
 	if level ~= nil and level < review.level then
-		addBuffNow(worker, "BC_Buff_CleanUnhappy")
+		postNotice(worker, "BC_Buff_CleanUnhappy")
 		addCurrency(worker, "Mew", -100)
 	else
-		addBuffNow(worker, "BC_Buff_CleanPleased")
+		postNotice(worker, "BC_Buff_CleanPleased")
 	end
 	return true
+end
+
+local function reviewDue(character, review, now)
+	if review.whenBuffEnds then
+		local worker = findCharacter(review.worker) or character
+		return worker ~= nil and not hasBuff(worker, review.buff)
+	end
+	return now ~= nil and now >= review.at
 end
 
 local function settleReview(character)
@@ -1139,19 +1214,16 @@ local function settleReview(character)
 		return
 	end
 	local now = gameMinute()
-	if now == nil then
-		return
-	end
 	local waiting = {}
 	for _, review in ipairs(reviewQueue) do
-		if now < review.at or not deliverReview(character, review) then
+		if not reviewDue(character, review, now) or not deliverReview(character, review) then
 			waiting[#waiting + 1] = review
 		end
 	end
 	reviewQueue = waiting
 end
 
-local function noteSuccessRating(character)
+local function careerComponent(character)
 	local career = component(character, "Career", 60)
 	local nativeOk, native = pcall(function()
 		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Career)
@@ -1159,26 +1231,74 @@ local function noteSuccessRating(character)
 	if nativeOk and native ~= nil then
 		career = native
 	end
+	return career
+end
+
+-- Freelance totals as plain numbers, so a snapshot taken at the start of a job stays fixed.
+local function freelanceStats(character)
+	local career = careerComponent(character)
 	if career == nil then
-		return
+		return nil
 	end
 	local ok, stats = pcall(function()
 		return career:GetStatistics()
 	end)
 	if not ok or stats == nil then
+		return nil
+	end
+	return {
+		completed = tonumber(stats.TotalCompletedOrders) or 0,
+		failed = tonumber(stats.TotalFailedOrders) or 0,
+		rating = tonumber(stats.AverageRating) or 0,
+	}
+end
+
+local function writeStat(character, field, value)
+	local career = careerComponent(character)
+	if career == nil then
+		return
+	end
+	pcall(function()
+		career:GetStatistics()[field] = value
+	end)
+	pcall(function()
+		career.Statistics[field] = value
+	end)
+end
+
+-- The game averages every finished order into the rating, completed and failed alike, using
+-- its own client satisfaction. Blue Collar replaces that per job:
+--   completed: the order counts once, as a perfect rating.
+--   called off (wrong address, prank, changed mind): not the player's fault, so the rating and
+--     the failed total go back to what they were before the job.
+--   failed any other way (ran out of time): left as the game scored it.
+local function settleRating(character, before, calledOff)
+	if before == nil then
+		print("[BlueCollar] Freelance statistics were not readable when the job started")
+		return
+	end
+	local after = freelanceStats(character)
+	if after == nil then
 		print("[BlueCollar] Freelance statistics were not readable")
 		return
 	end
-	local completed = tonumber(stats.TotalCompletedOrders) or 0
-	local old = tonumber(stats.AverageRating) or 0
-	local updated = (old * completed + 1) / (completed + 1)
-	pcall(function()
-		stats.AverageRating = updated
-	end)
-	pcall(function()
-		career.Statistics.AverageRating = updated
-	end)
-	print(string.format("[BlueCollar] Rating %.2f -> %.2f across %d completed orders", old, updated, completed + 1))
+	if calledOff then
+		if after.failed > before.failed then
+			writeStat(character, "TotalFailedOrders", before.failed)
+		end
+		if after.rating ~= before.rating then
+			writeStat(character, "AverageRating", before.rating)
+		end
+		print(string.format("[BlueCollar] Called-off job left out of the rating (%.2f kept)", before.rating))
+		return
+	end
+	if after.completed <= before.completed then
+		return
+	end
+	local previous = before.completed + before.failed
+	local updated = math.min(1, (before.rating * previous + 1) / (previous + 1))
+	writeStat(character, "AverageRating", updated)
+	print(string.format("[BlueCollar] Rating %.2f -> %.2f across %d orders", after.rating, updated, previous + 1))
 end
 
 local cleanVisit = nil
@@ -1201,6 +1321,45 @@ local function noteCleanSignal(character)
 	end
 end
 
+-- After a job ends the pass stays while the worker is still on that lot, so they can walk out.
+-- It is refreshed every couple of seconds rather than every tick, and taken from the Zoi
+-- who held it even if the player has switched to someone else.
+local function updateHeldDoor(seconds)
+	if heldDoor == nil then
+		return
+	end
+	local holder = findCharacter(heldDoor.worker)
+	if holder ~= nil and standingAt(holder, heldDoor.site) then
+		heldDoor.timer = (heldDoor.timer or 0) - seconds
+		if heldDoor.timer <= 0 then
+			setDoorPrivilege(holder, true, heldDoor.site)
+			heldDoor.timer = 2
+		end
+		return
+	end
+	if holder ~= nil then
+		revokeDoorPass(holder)
+	end
+	heldDoor = nil
+end
+
+local startupChecked = false
+
+-- Runs once after a game loads. Pending cleaning reviews come back from their buffs, and a game
+-- saved during a job can come back with the vanilla door bypass buff (a full day long) and
+-- nothing left in this script to take it away.
+local function startupChecks(character, order)
+	if startupChecked then
+		return
+	end
+	startupChecked = true
+	restoreReviews(character)
+	if order == nil and hasBuff(character, "Ignore_Door_Permission") then
+		print("[BlueCollar] Removing a door pass left over from a saved job")
+		revokeDoorPass(character)
+	end
+end
+
 local function updateJob(seconds)
 	local character = possessedCharacter()
 	if character ~= nil then
@@ -1212,22 +1371,13 @@ local function updateJob(seconds)
 		return
 	end
 	local order = activeOrder(character)
+	startupChecks(character, order)
 	if order == nil then
-		local indoorOk, indoor = pcall(function()
-			return character:IsIndoor()
-		end)
-		-- Keep the pass until they walk outside. Taking it at the moment the job ends locks them in.
-		if heldDoorSite ~= nil and indoorOk and indoor == true then
-			setDoorPrivilege(character, true, heldDoorSite)
-		elseif heldDoorSite ~= nil then
-			revokeDoorPass(character)
-			heldDoorSite = nil
-		end
+		updateHeldDoor(seconds)
 		noteCleanSignal(character)
 		if cleanVisit ~= nil then
 			if cleanVisit.finished and not cleanVisit.calledOff then
 				giveCleanReview(character, cleanVisit.template)
-				noteSuccessRating(character)
 				cleanVisit = nil
 			else
 				cleanVisit.left = cleanVisit.left - seconds
@@ -1236,8 +1386,8 @@ local function updateJob(seconds)
 				end
 			end
 		end
-		if job ~= nil and not job.calledOff and job.credited then
-			noteSuccessRating(character)
+		if job ~= nil then
+			settleRating(findCharacter(job.worker) or character, job.statsBefore, job.calledOff)
 		end
 		endJob()
 		return
@@ -1248,24 +1398,20 @@ local function updateJob(seconds)
 	end
 	local siteId = clientSite(order)
 	if job == nil then
-		local _, stepTick = latestCleanStep(character, tostring(order.TemplateId))
 		job = {
 			key = key,
 			worker = character:GetEntityId(),
-			site = siteId,
 			template = tostring(order.TemplateId),
 			flagged = false,
 			buffTimer = 0,
 			checked = false,
 			doorGranted = false,
 			calledOff = false,
-			worked = false,
-			stepTick = stepTick,
+			statsBefore = freelanceStats(character),
 		}
 		local clientSpawn = order.ClientInfo and order.ClientInfo.SpawnSiteEntityId
-		local recipientSpawn = order.RecipientInfo and order.RecipientInfo.SpawnSiteEntityId
-		print("[BlueCollar] Job " .. tostring(order.TemplateId) .. " using=" .. describe(siteId) .. " clientSite=" .. describe(clientSpawn) .. " recipientSite=" .. describe(recipientSpawn) .. " home=" .. describe(playerHome(character)))
-		if ownHomeJob(character, siteId, clientSpawn) then
+		print("[BlueCollar] Job " .. tostring(order.TemplateId) .. " using=" .. describe(siteId) .. " listed=" .. describe(clientSpawn) .. " home=" .. describe(playerHome(character)))
+		if ownHomeJob(character, siteId) then
 			job.checked = true
 			job.calledOff = true
 			callOff(character, "BC_Buff_PrankJob", order)
@@ -1284,36 +1430,29 @@ local function updateJob(seconds)
 		return
 	end
 	markSite(character, siteId)
-	local spawnId = spawnSite(order.ClientInfo)
-	local onSite = standingAt(character, siteId) or standingAt(character, spawnId)
-	local activeSite = standingAt(character, siteId) and siteId or (standingAt(character, spawnId) and spawnId or siteId)
+	-- One job house: the lot on the listing. Nothing else is checked, broken or unlocked.
+	local onSite = standingAt(character, siteId)
+	local activeSite = siteId
 	local indoorOk, indoor = pcall(function()
 		return character:IsIndoor()
 	end)
 	local stillInside = indoorOk and indoor == true
-	local doorSite = onSite and validId(activeSite) and activeSite or (validId(siteId) and siteId or spawnId)
-	if (onSite or goCompleted(character, order.TemplateId)) and validId(doorSite) then
-		job.away = 0
+	local arrived = goCompleted(character, order)
+	local doorSite = siteId
+	if (onSite or arrived) and validId(doorSite) then
 		job.doorTimer = (job.doorTimer or 0) - seconds
 		if not job.doorGranted or job.doorTimer <= 0 then
 			if setDoorPrivilege(character, true, doorSite) then
 				job.doorGranted = true
 				job.doorTimer = 2
-				heldDoorSite = doorSite
+				heldDoor = { site = doorSite, worker = job.worker, timer = 0 }
 			end
 		end
-	elseif job.doorGranted and not stillInside then
-		revokeDoorPass(character)
+	elseif (job.doorGranted or heldDoor ~= nil) and not stillInside then
+		local holder = heldDoor and findCharacter(heldDoor.worker) or nil
+		revokeDoorPass(holder or character)
 		job.doorGranted = false
-		heldDoorSite = nil
-	end
-	local arrived = goCompleted(character, order.TemplateId)
-	-- Only the job house. Being indoors somewhere else, including at home, is not this site.
-	if onSite then
-		if tostring(order.TemplateId):sub(1, 16) == "BC_Order_Cleaner" and stillInside then
-			prepareCleanHouse(order, character, activeSite)
-		end
-		prepareRepair(order, character, activeSite)
+		heldDoor = nil
 	end
 	if onSite and not job.checked then
 		local seen = 0
@@ -1328,7 +1467,7 @@ local function updateJob(seconds)
 				job.calledOff = true
 				callOff(character, "BC_Buff_WrongAddress", order)
 			end
-		elseif seen > 0 and not requirementsMet(order, activeSite) then
+		elseif not requirementsMet(order, activeSite) then
 			job.missingWait = (job.missingWait or 0) + seconds
 			if job.missingWait >= 1 then
 				job.checked = true
@@ -1344,12 +1483,22 @@ local function updateJob(seconds)
 			end
 		else
 			job.missingWait = 0
-			if seen > 0 and requirementsMet(order, activeSite) then
-				job.checked = true
-			end
+			job.checked = true
+		end
+		if job.calledOff then
+			return
 		end
 	end
-	local atClient = arrived and (indoorsAt(character, siteId) or indoorsAt(character, spawnId))
+	-- Only once the house has passed the checks above, so a job that is called off does not
+	-- leave the client with a fixture that was broken for nothing.
+	if onSite and job.checked then
+		if tostring(order.TemplateId):sub(1, 16) == "BC_Order_Cleaner" and stillInside then
+			prepareCleanHouse(order, character, activeSite)
+		end
+		prepareRepair(order, character, activeSite)
+	end
+	-- Only the job house. Being indoors somewhere else, including at home, is not this site.
+	local atClient = arrived and indoorsAt(character, siteId)
 	noteCleanSignal(character)
 	if job.repairTargets ~= nil then
 		for _, item in ipairs(job.repairTargets) do
@@ -1361,11 +1510,9 @@ local function updateJob(seconds)
 		for tag, buffId in pairs(REPAIR_DONE_BUFF) do
 			if hasBuff(character, buffId) then
 				for _, item in ipairs(job.repairTargets) do
-					if not item.credited and item.tag == tag then
-						item.credited = true
-						job.credited = true
-						creditRepair(character, item.tag, item.id)
-						print("[BlueCollar] Repair counted when the repair action finished: " .. tostring(item.tag))
+					if not item.repaired and item.tag == tag then
+						item.repaired = true
+						print("[BlueCollar] Repair action finished: " .. tostring(item.tag))
 						break
 					end
 				end
@@ -1377,14 +1524,42 @@ local function updateJob(seconds)
 				end
 			end
 		end
+		-- In a two-fixture job the second fixture can be repaired first. Its step is not active
+		-- yet, so the credit waits until it is instead of being spent on nothing.
+		for _, item in ipairs(job.repairTargets) do
+			if item.repaired and not item.credited and repairStepActive(character, item.tag) ~= false then
+				item.credited = true
+				creditRepair(character, item.tag, item.id)
+			end
+		end
 	end
 	job.buffTimer = job.buffTimer - seconds
 	logPlace(character, siteId, atClient, setAtClient(character, atClient))
 end
 
+-- The job only needs checking a few times a second. Each check walks lot objects and quest
+-- history, so running it every simulation tick is wasted work.
+local UPDATE_SECONDS = 0.2
+local pendingSeconds = 0
+
+-- Everything here belongs to one loaded game. Loading another save must not carry it over,
+-- or entity ids from the old game would be used against Zois in the new one.
+local function resetState()
+	job = nil
+	heldDoor = nil
+	doorMode = nil
+	trackedSite = nil
+	cleanVisit = nil
+	preparedOrders = {}
+	reviewQueue = {}
+	startupChecked = false
+	pendingSeconds = 0
+end
+
 ---@param self table
 ---@param owner FB2TimeManager
 function M.on_begin(self, owner)
+	resetState()
 	print("[BlueCollar] Job controller ready")
 end
 
@@ -1392,7 +1567,17 @@ end
 ---@param owner FB2TimeManager
 ---@param dt number
 function M.on_tick(self, owner, dt)
-	local ok, problem = pcall(updateJob, dt or 0)
+	local seconds = tonumber(dt) or 0
+	-- Without a usable dt (zero or missing), fall back to updating on every tick.
+	if seconds > 0 then
+		pendingSeconds = pendingSeconds + seconds
+		if pendingSeconds < UPDATE_SECONDS then
+			return
+		end
+		seconds = pendingSeconds
+		pendingSeconds = 0
+	end
+	local ok, problem = pcall(updateJob, seconds)
 	if not ok then
 		print("[BlueCollar] Job update failed: " .. tostring(problem))
 	end
@@ -1401,7 +1586,8 @@ end
 ---@param self table
 ---@param owner FB2TimeManager
 function M.on_end(self, owner)
-	endJob()
+	pcall(endJob)
+	resetState()
 end
 
 return M

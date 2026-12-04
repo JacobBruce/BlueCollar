@@ -7,13 +7,6 @@
 				"key": "Time",
 				"script": "BlueCollar.Controller"
 			}
-		],
-		"B1": [
-			{
-				"type": "Zoi",
-				"key": "*",
-				"script": "BlueCollar.Notify"
-			}
 		]
 	}
 }

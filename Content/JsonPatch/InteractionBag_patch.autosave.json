@@ -17,6 +17,12 @@
 		},
 		{
 			"Method": "Append",
+			"Query": "InteractionBag[Id=Object_Washstand01_Repair].InteractionBagTags",
+			"Value": "BC_Repair_Sink",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
 			"Query": "InteractionBag[Id=Object_Bath01_Repair].InteractionBagTags",
 			"Value": "BC_Repair_Bath",
 			"Enabled": true
@@ -72,6 +78,12 @@
 		{
 			"Method": "Append",
 			"Query": "InteractionBag[Id=Object_SinkBowl01_Repair].FinishScriptIds",
+			"Value": "BC_Script_RepairDone_Sink",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag[Id=Object_Washstand01_Repair].FinishScriptIds",
 			"Value": "BC_Script_RepairDone_Sink",
 			"Enabled": true
 		},

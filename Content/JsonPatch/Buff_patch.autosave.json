@@ -337,9 +337,7 @@
 				},
 				"AddScriptIdList": [],
 				"CancelScriptIdList": [],
-				"FinishScriptIdList": [
-					"BC_Script_CleanVerdict_3"
-				],
+				"FinishScriptIdList": [],
 				"TickScriptIdList": [],
 				"IntervalScriptIdList": []
 			},
@@ -381,9 +379,7 @@
 				},
 				"AddScriptIdList": [],
 				"CancelScriptIdList": [],
-				"FinishScriptIdList": [
-					"BC_Script_CleanVerdict_4"
-				],
+				"FinishScriptIdList": [],
 				"TickScriptIdList": [],
 				"IntervalScriptIdList": []
 			},
@@ -425,9 +421,7 @@
 				},
 				"AddScriptIdList": [],
 				"CancelScriptIdList": [],
-				"FinishScriptIdList": [
-					"BC_Script_CleanVerdict_5"
-				],
+				"FinishScriptIdList": [],
 				"TickScriptIdList": [],
 				"IntervalScriptIdList": []
 			},
@@ -469,9 +463,7 @@
 				},
 				"AddScriptIdList": [],
 				"CancelScriptIdList": [],
-				"FinishScriptIdList": [
-					"BC_Script_CleanVerdict_6"
-				],
+				"FinishScriptIdList": [],
 				"TickScriptIdList": [],
 				"IntervalScriptIdList": []
 			},
