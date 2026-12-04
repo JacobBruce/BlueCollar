@@ -12,7 +12,7 @@
 			{
 				"type": "Zoi",
 				"key": "*",
-				"script": "BlueCollar.MapMarker"
+				"script": "BlueCollar.Client"
 			}
 		]
 	}

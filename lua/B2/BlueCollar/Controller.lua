@@ -254,8 +254,8 @@ local siteDataId
 local MARKER_REFRESH_SECONDS = 3
 local markerTimer = 0
 
--- The world map marker is a client command, run by B1/BlueCollar/MapMarker.lua.
-local function sendMarker(character, messageType, content)
+-- Client commands (the world map marker, the listing hours) are run by B1/BlueCollar/Client.lua.
+local function sendToClient(character, messageType, content)
 	if character == nil then
 		return
 	end
@@ -272,7 +272,7 @@ local function clearMark(character)
 				minimap:RemoveTrackedEntity(trackedSite)
 			end)
 		end
-		sendMarker(character, "bc_marker_clear")
+		sendToClient(character, "bc_marker_clear")
 	end
 	trackedSite = nil
 	markerTimer = 0
@@ -297,7 +297,7 @@ local function markSite(character, siteId, seconds)
 	markerTimer = MARKER_REFRESH_SECONDS
 	local name = siteDataId(siteId)
 	if name ~= nil then
-		sendMarker(character, "bc_marker", name)
+		sendToClient(character, "bc_marker", name)
 	end
 end
 
@@ -745,8 +745,11 @@ local function prepareRepair(order, character, siteId)
 		-- A loaded game keeps the break, so a fixture that is already broken is the one to repair.
 		-- Breaking another would also replay the spark effect.
 		local pick = found.broken[1]
+		local note = "already broken"
 		if pick == nil and #found.working > 0 then
-			pick = found.working[math.random(#found.working)]
+			local index = math.random(#found.working)
+			pick = found.working[index]
+			note = "picked " .. tostring(index) .. " of " .. tostring(#found.working)
 			pcall(function()
 				component(pick.object, "State", 12):ChangeState("Broken", "Broken", character:GetEntityId())
 			end)
@@ -755,7 +758,7 @@ local function prepareRepair(order, character, siteId)
 			remaining[name] = nil
 			-- A plain number: the id from the lot's object list must not be kept past this update.
 			job.brokenIds[#job.brokenIds + 1] = idValue(pick.id)
-			print("[BlueCollar] " .. pick.selection .. " is broken for the job (one of " .. tostring(#found.broken + #found.working) .. ")")
+			print("[BlueCollar] " .. pick.selection .. " is broken for the job (" .. note .. ")")
 		end
 	end
 	if next(remaining) == nil then
@@ -1257,6 +1260,77 @@ local function updateHeldDoor(seconds)
 	heldDoor = nil
 end
 
+-- Job listings. Every Blue Collar template used to be open 8:00-17:00, so all of them were listed
+-- all day. Each game day now gives every job a random window, or none, and the client sets the
+-- templates' hours to match. The game's hourly freelance refresh re-reads those hours, so it lists
+-- a job when its window opens and removes it when it closes.
+local SCHEDULED_ORDERS = {
+	"BC_Order_PlumbingSink", "BC_Order_PlumbingBath", "BC_Order_PlumbingToilet", "BC_Order_PlumbingBoth",
+	"BC_Order_CleanerQuick", "BC_Order_CleanerStandard", "BC_Order_CleanerDeep", "BC_Order_CleanerFull",
+	"BC_Order_ElectricalFridge", "BC_Order_ElectricalPC", "BC_Order_ElectricalTelevision",
+	"BC_Order_ElectricalRange", "BC_Order_ElectricalBoth",
+}
+local LISTING_OFF_PERCENT = 25     -- chance a job is not listed at all that day
+local LISTING_FIRST_HOUR = 8       -- earliest opening hour
+local LISTING_LAST_START = 15      -- latest opening hour
+local LISTING_MIN_HOURS = 3
+local LISTING_MAX_HOURS = 6
+local LISTING_CLOSE_HOUR = 18      -- nothing stays listed past this hour
+local LISTING_CLOSED_START = 0     -- the hours of a job that is not listed today
+local LISTING_CLOSED_END = 0
+local SCHEDULE_RESEND_SECONDS = 5  -- the client ignores repeats, so a resend is only a message
+local scheduleDay = nil
+local scheduleText = nil
+local scheduleTimer = 0
+
+-- The same day always gives the same listings, so reloading a save does not reshuffle them.
+-- A small generator of its own keeps this apart from math.random.
+local function daySchedule(day)
+	local state = (day * 7919 + 104729) % 2147483647
+	local function roll(count)
+		state = (state * 48271) % 2147483647
+		return state % count
+	end
+	local parts = {}
+	local listed = 0
+	for _, orderId in ipairs(SCHEDULED_ORDERS) do
+		local startHour, endHour = LISTING_CLOSED_START, LISTING_CLOSED_END
+		if roll(100) >= LISTING_OFF_PERCENT then
+			startHour = LISTING_FIRST_HOUR + roll(LISTING_LAST_START - LISTING_FIRST_HOUR + 1)
+			local length = LISTING_MIN_HOURS + roll(LISTING_MAX_HOURS - LISTING_MIN_HOURS + 1)
+			endHour = math.min(startHour + length, LISTING_CLOSE_HOUR)
+			listed = listed + 1
+		end
+		parts[#parts + 1] = orderId .. ":" .. tostring(startHour) .. ":" .. tostring(endHour)
+	end
+	return table.concat(parts, ";"), listed
+end
+
+local function updateSchedule(character, seconds)
+	scheduleTimer = scheduleTimer - seconds
+	if scheduleTimer > 0 then
+		return
+	end
+	scheduleTimer = SCHEDULE_RESEND_SECONDS
+	local time = manager("FB2TimeManager")
+	if time == nil then
+		return
+	end
+	local ok, day = pcall(function()
+		return tonumber(time:GetDay())
+	end)
+	if not ok or day == nil then
+		return
+	end
+	if day ~= scheduleDay then
+		local listed
+		scheduleText, listed = daySchedule(day)
+		scheduleDay = day
+		print("[BlueCollar] Listings for day " .. tostring(day) .. ": " .. tostring(listed) .. " of " .. tostring(#SCHEDULED_ORDERS) .. " jobs open today. " .. scheduleText)
+	end
+	sendToClient(character, "bc_schedule", scheduleText)
+end
+
 local startupChecked = false
 
 -- Runs once after a game loads. Pending cleaning reviews come back from their buffs, and a game
@@ -1284,6 +1358,7 @@ local function updateJob(seconds)
 		endJob()
 		return
 	end
+	updateSchedule(character, seconds)
 	local order = activeOrder(character)
 	startupChecks(character, order)
 	if order == nil then
@@ -1457,6 +1532,9 @@ local function resetState()
 	reviewQueue = {}
 	startupChecked = false
 	pendingSeconds = 0
+	scheduleDay = nil
+	scheduleText = nil
+	scheduleTimer = 0
 end
 
 ---@param self table
