@@ -174,20 +174,6 @@
 							}
 						],
 						"Conditions": []
-					},
-					{
-						"StartTime": 0,
-						"EndTime": 0,
-						"ExpireTime": 270,
-						"QuestTask": [
-							{
-								"MissionDtId": "BC_Mission_PlumbingBoth_Step2",
-								"SuccessScriptId": "None",
-								"FailScriptId": "None",
-								"TargetFilterId": "None"
-							}
-						],
-						"Conditions": []
 					}
 				]
 			},
@@ -620,20 +606,6 @@
 						"QuestTask": [
 							{
 								"MissionDtId": "BC_Mission_ElectricalBoth_Step1",
-								"SuccessScriptId": "None",
-								"FailScriptId": "None",
-								"TargetFilterId": "None"
-							}
-						],
-						"Conditions": []
-					},
-					{
-						"StartTime": 0,
-						"EndTime": 0,
-						"ExpireTime": 270,
-						"QuestTask": [
-							{
-								"MissionDtId": "BC_Mission_ElectricalBoth_Step2",
 								"SuccessScriptId": "None",
 								"FailScriptId": "None",
 								"TargetFilterId": "None"

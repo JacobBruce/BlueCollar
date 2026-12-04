@@ -5,183 +5,31 @@
 	"PatchList": [
 		{
 			"Method": "Append",
-			"Query": "Script_Interaction",
+			"Query": "Script_Interaction[Id=Notify_LifeTrigger_ElectricShock].Scripts[IfType=If].Conditions",
 			"Value": {
-				"Id": "BC_Script_RepairDone_Sink",
-				"Comment": "Count a finished BC_Repair_Sink repair before the celebration",
-				"Scripts": [
-					{
-						"IfType": "If",
-						"Conditions": [],
-						"Executes": [
-							{
-								"BaseObject": "Self",
-								"Command": "AddBuff",
-								"S1": "BC_Buff_RepairDone_Sink",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0,
-								"Prob": 1
-							}
-						]
-					}
-				]
+				"BaseObject": "Self",
+				"Command": "HasFreelanceLicense",
+				"CompareType": "NotEqual",
+				"UseHand": "Default",
+				"S1": "BC_License_Electrical",
+				"S2": "None",
+				"F1": 0,
+				"F2": 0
 			},
 			"Enabled": true
 		},
 		{
 			"Method": "Append",
-			"Query": "Script_Interaction",
+			"Query": "Script_Interaction[Id=Notify_LifeTrigger_ElectricShock].Scripts[IfType=Elif].Conditions",
 			"Value": {
-				"Id": "BC_Script_RepairDone_Bath",
-				"Comment": "Count a finished BC_Repair_Bath repair before the celebration",
-				"Scripts": [
-					{
-						"IfType": "If",
-						"Conditions": [],
-						"Executes": [
-							{
-								"BaseObject": "Self",
-								"Command": "AddBuff",
-								"S1": "BC_Buff_RepairDone_Bath",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0,
-								"Prob": 1
-							}
-						]
-					}
-				]
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Script_Interaction",
-			"Value": {
-				"Id": "BC_Script_RepairDone_Toilet",
-				"Comment": "Count a finished BC_Repair_Toilet repair before the celebration",
-				"Scripts": [
-					{
-						"IfType": "If",
-						"Conditions": [],
-						"Executes": [
-							{
-								"BaseObject": "Self",
-								"Command": "AddBuff",
-								"S1": "BC_Buff_RepairDone_Toilet",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0,
-								"Prob": 1
-							}
-						]
-					}
-				]
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Script_Interaction",
-			"Value": {
-				"Id": "BC_Script_RepairDone_Television",
-				"Comment": "Count a finished BC_Repair_Television repair before the celebration",
-				"Scripts": [
-					{
-						"IfType": "If",
-						"Conditions": [],
-						"Executes": [
-							{
-								"BaseObject": "Self",
-								"Command": "AddBuff",
-								"S1": "BC_Buff_RepairDone_Television",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0,
-								"Prob": 1
-							}
-						]
-					}
-				]
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Script_Interaction",
-			"Value": {
-				"Id": "BC_Script_RepairDone_PC",
-				"Comment": "Count a finished BC_Repair_PC repair before the celebration",
-				"Scripts": [
-					{
-						"IfType": "If",
-						"Conditions": [],
-						"Executes": [
-							{
-								"BaseObject": "Self",
-								"Command": "AddBuff",
-								"S1": "BC_Buff_RepairDone_PC",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0,
-								"Prob": 1
-							}
-						]
-					}
-				]
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Script_Interaction",
-			"Value": {
-				"Id": "BC_Script_RepairDone_Range",
-				"Comment": "Count a finished BC_Repair_Range repair before the celebration",
-				"Scripts": [
-					{
-						"IfType": "If",
-						"Conditions": [],
-						"Executes": [
-							{
-								"BaseObject": "Self",
-								"Command": "AddBuff",
-								"S1": "BC_Buff_RepairDone_Range",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0,
-								"Prob": 1
-							}
-						]
-					}
-				]
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Script_Interaction",
-			"Value": {
-				"Id": "BC_Script_RepairDone_Fridge",
-				"Comment": "Count a finished BC_Repair_Fridge repair before the celebration",
-				"Scripts": [
-					{
-						"IfType": "If",
-						"Conditions": [],
-						"Executes": [
-							{
-								"BaseObject": "Self",
-								"Command": "AddBuff",
-								"S1": "BC_Buff_RepairDone_Fridge",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0,
-								"Prob": 1
-							}
-						]
-					}
-				]
+				"BaseObject": "Self",
+				"Command": "HasFreelanceLicense",
+				"CompareType": "NotEqual",
+				"UseHand": "Default",
+				"S1": "BC_License_Electrical",
+				"S2": "None",
+				"F1": 0,
+				"F2": 0
 			},
 			"Enabled": true
 		}

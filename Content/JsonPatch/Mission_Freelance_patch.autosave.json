@@ -33,7 +33,7 @@
 				"Conditions": [
 					{
 						"listkey": "1",
-						"ConditionType": "InteractionBagCount",
+						"ConditionType": "InteractionCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_Repair_Sink",
 						"ConditionId2": "None",
@@ -75,7 +75,7 @@
 				"Conditions": [
 					{
 						"listkey": "1",
-						"ConditionType": "InteractionBagCount",
+						"ConditionType": "InteractionCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_Repair_Bath",
 						"ConditionId2": "None",
@@ -117,7 +117,7 @@
 				"Conditions": [
 					{
 						"listkey": "1",
-						"ConditionType": "InteractionBagCount",
+						"ConditionType": "InteractionCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_Repair_Toilet",
 						"ConditionId2": "None",
@@ -159,28 +159,16 @@
 				"Conditions": [
 					{
 						"listkey": "1",
-						"ConditionType": "InteractionBagCount",
+						"ConditionType": "InteractionCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_Repair_Sink",
 						"ConditionId2": "None",
 						"ConditionInt": 0,
 						"DescTextId": "mod_Mission_BC_PlumbingSink_DescTextId"
-					}
-				],
-				"IsTargetEntityMission": false
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Mission_Freelance",
-			"Value": {
-				"Id": "BC_Mission_PlumbingBoth_Step2",
-				"Comment": "Blue Collar freelance objective",
-				"Conditions": [
+					},
 					{
-						"listkey": "1",
-						"ConditionType": "InteractionBagCount",
+						"listkey": "2",
+						"ConditionType": "InteractionCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_Repair_Toilet",
 						"ConditionId2": "None",
@@ -453,7 +441,7 @@
 				"Conditions": [
 					{
 						"listkey": "1",
-						"ConditionType": "InteractionBagCount",
+						"ConditionType": "InteractionCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_Repair_Fridge",
 						"ConditionId2": "None",
@@ -495,7 +483,7 @@
 				"Conditions": [
 					{
 						"listkey": "1",
-						"ConditionType": "InteractionBagCount",
+						"ConditionType": "InteractionCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_Repair_PC",
 						"ConditionId2": "None",
@@ -537,7 +525,7 @@
 				"Conditions": [
 					{
 						"listkey": "1",
-						"ConditionType": "InteractionBagCount",
+						"ConditionType": "InteractionCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_Repair_Television",
 						"ConditionId2": "None",
@@ -579,7 +567,7 @@
 				"Conditions": [
 					{
 						"listkey": "1",
-						"ConditionType": "InteractionBagCount",
+						"ConditionType": "InteractionCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_Repair_Range",
 						"ConditionId2": "None",
@@ -621,28 +609,16 @@
 				"Conditions": [
 					{
 						"listkey": "1",
-						"ConditionType": "InteractionBagCount",
+						"ConditionType": "InteractionCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_Repair_Television",
 						"ConditionId2": "None",
 						"ConditionInt": 0,
 						"DescTextId": "mod_Mission_BC_ElectricalTelevision_DescTextId"
-					}
-				],
-				"IsTargetEntityMission": false
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Mission_Freelance",
-			"Value": {
-				"Id": "BC_Mission_ElectricalBoth_Step2",
-				"Comment": "Blue Collar freelance objective",
-				"Conditions": [
+					},
 					{
-						"listkey": "1",
-						"ConditionType": "InteractionBagCount",
+						"listkey": "2",
+						"ConditionType": "InteractionCount",
 						"GoalCount": 1,
 						"ConditionId1": "BC_Repair_Fridge",
 						"ConditionId2": "None",

@@ -167,6 +167,29 @@ local function forEachSiteObject(siteId, visit)
 	return site
 end
 
+-- Entity ids handed to Lua are often references into native memory: an order's fields, or a lot's
+-- object list (GetObjects returns a reference to the array). Kept past the current update they can
+-- point at freed memory once the order ends or the list changes, and the game crashes reading
+-- them. A site's own id lives as long as the site, which is the whole game, so job sites are kept
+-- as that. Object ids are kept as plain numbers and looked up again when needed.
+local function stableSiteId(siteId)
+	if not validId(siteId) then
+		return nil
+	end
+	local entities = manager("FB2EntityManager")
+	if entities == nil then
+		return nil
+	end
+	local ok, stable = pcall(function()
+		local site = entities:FindSite(siteId)
+		return site and site:GetEntityId() or nil
+	end)
+	if ok and validId(stable) then
+		return stable
+	end
+	return nil
+end
+
 local function spawnSite(info)
 	if info ~= nil and validId(info.SpawnSiteEntityId) then
 		return info.SpawnSiteEntityId
@@ -179,7 +202,8 @@ end
 -- lot the "go to the client" step checks. The client's own home can be anywhere else, so it is
 -- only a fallback for when no spawn lot was recorded.
 local function clientSite(order)
-	local listed = spawnSite(order.ClientInfo)
+	local spawned = spawnSite(order.ClientInfo)
+	local listed = stableSiteId(spawned) or spawned
 	if listed ~= nil then
 		return listed
 	end
@@ -191,7 +215,7 @@ local function clientSite(order)
 				return character:GetHomeSiteEntityId(false)
 			end)
 			if ok and validId(home) then
-				return home
+				return stableSiteId(home) or home
 			end
 		end
 	end
@@ -225,6 +249,21 @@ end
 
 local siteDataId
 
+-- How often the world map marker is resent while a job runs. The map has one freelance marker
+-- slot, and the game's own freelance handling can take it back.
+local MARKER_REFRESH_SECONDS = 3
+local markerTimer = 0
+
+-- The world map marker is a client command, run by B1/BlueCollar/MapMarker.lua.
+local function sendMarker(character, messageType, content)
+	if character == nil then
+		return
+	end
+	pcall(function()
+		inzoi.message.send_to_client(character:GetEntityId(), messageType, content or "")
+	end)
+end
+
 local function clearMark(character)
 	if trackedSite ~= nil then
 		local minimap = manager("FB2MinimapManager")
@@ -233,24 +272,32 @@ local function clearMark(character)
 				minimap:RemoveTrackedEntity(trackedSite)
 			end)
 		end
+		sendMarker(character, "bc_marker_clear")
 	end
 	trackedSite = nil
+	markerTimer = 0
 end
 
-local function markSite(character, siteId)
-	if sameId(siteId, trackedSite) then
-		return
-	end
-	clearMark(character)
-	local minimap = manager("FB2MinimapManager")
-	if minimap == nil then
-		return
-	end
-	local ok = pcall(function()
-		minimap:AddTrackedEntity(siteId, inzoi.EB1MinimapMarkColorType.FreelanceTarget)
-	end)
-	if ok then
+local function markSite(character, siteId, seconds)
+	if not sameId(siteId, trackedSite) then
+		clearMark(character)
+		local minimap = manager("FB2MinimapManager")
+		if minimap ~= nil then
+			pcall(function()
+				minimap:AddTrackedEntity(siteId, inzoi.EB1MinimapMarkColorType.FreelanceTarget)
+			end)
+		end
 		trackedSite = siteId
+		markerTimer = 0
+	end
+	markerTimer = markerTimer - (seconds or 0)
+	if markerTimer > 0 then
+		return
+	end
+	markerTimer = MARKER_REFRESH_SECONDS
+	local name = siteDataId(siteId)
+	if name ~= nil then
+		sendMarker(character, "bc_marker", name)
 	end
 end
 
@@ -655,257 +702,123 @@ local function objectIsBroken(object)
 	return group == "Broken" or stateId == "Broken"
 end
 
-local REPAIR_TAG = {
-	SinkBowl01 = "BC_Repair_Sink",
-	Bath = "BC_Repair_Bath",
-	Toilet01 = "BC_Repair_Toilet",
-	Fridge = "BC_Repair_Fridge",
-	Computer = "BC_Repair_PC",
-	TV = "BC_Repair_Television",
-	Range = "BC_Repair_Range",
-}
-
+-- Breaks every fixture the job needs once the worker has arrived, and remembers which objects it
+-- broke. The game counts each repair itself, the moment the repair animation ends (mission
+-- condition InteractionCount on the repair interaction, see REPAIR_INTERACTIONS in
+-- build_data.py), so the celebration a repair-loving Zoi plays afterwards cannot lose it. A
+-- two-fixture job has one step with a condition per fixture, so they can be fixed in any order.
 local function prepareRepair(order, character, siteId)
 	local needed = REPAIRS[tostring(order.TemplateId)]
 	if needed == nil then
+		return
+	end
+	local current = currentMission(order)
+	if current ~= "" and current:match("_Step%d+$") == nil then
+		-- Still on the "go to the client" step.
 		return
 	end
 	local key = tostring(idValue(order.OrderInstanceId) or order.TemplateId) .. ":repair"
 	if preparedOrders[key] then
 		return
 	end
-	local broken = {}
-	local held = {}
-	if job.repairTargets ~= nil then
-		for _, item in ipairs(job.repairTargets) do
-			held[item.tag] = true
-		end
+	local remaining = {}
+	for _, name in ipairs(needed) do
+		remaining[name] = true
 	end
-	-- REPAIRS lists fixtures in step order. Steps before the current one are already
-	-- repaired (a loaded game forgets what was tracked), so they must not be broken again.
-	local currentStep = tonumber(currentMission(order):match("_Step(%d+)$"))
-	for index, name in ipairs(needed) do
-		if held[REPAIR_TAG[name]] or (currentStep ~= nil and index < currentStep) then
-			broken[name] = true
-		end
-	end
+	job.brokenIds = job.brokenIds or {}
+	-- Every matching fixture on the lot, so the broken one can be picked at random. Taking the
+	-- first match always chose the same one, because a lot's objects load in the same order.
+	local candidates = {}
 	forEachSiteObject(siteId, function(object, objectId)
 		local selection = tostring(object:GetObjectSelectionSetId() or "")
-		local matched = nil
-		for _, name in ipairs(needed) do
-			if selectionMatches(selection, name) and not broken[name] then
-				matched = name
+		for name in pairs(remaining) do
+			if selectionMatches(selection, name) and component(object, "State", 12) ~= nil then
+				candidates[name] = candidates[name] or { broken = {}, working = {} }
+				local entry = { object = object, id = objectId, selection = selection }
+				local group = objectIsBroken(object) == true and "broken" or "working"
+				table.insert(candidates[name][group], entry)
+				return
 			end
-		end
-		if matched == nil then
-			return
-		end
-		if job.repairTargets ~= nil then
-			for _, item in ipairs(job.repairTargets) do
-				if sameId(item.id, objectId) then
-					return
-				end
-			end
-		end
-		local state = component(object, "State", 12)
-		if state == nil then
-			return
-		end
-		-- A loaded game already restored this. Calling the break again replays the spark effect.
-		if objectIsBroken(object) ~= true then
-			state:ChangeState("Broken", "Broken", character:GetEntityId())
-		end
-		if objectIsBroken(object) ~= true then
-			return
-		end
-		broken[matched] = true
-		job.repairTargets = job.repairTargets or {}
-		local tracked = false
-		for _, item in ipairs(job.repairTargets) do
-			if sameId(item.id, objectId) then
-				tracked = true
-			end
-		end
-		if not tracked then
-			job.repairTargets[#job.repairTargets + 1] = {
-				id = objectId,
-				tag = REPAIR_TAG[matched],
-				age = 0,
-				checkTimer = 2,
-				passes = 0,
-				credited = false,
-			}
 		end
 	end)
-	local found = 0
-	for _ in pairs(broken) do
-		found = found + 1
+	for name, found in pairs(candidates) do
+		-- A loaded game keeps the break, so a fixture that is already broken is the one to repair.
+		-- Breaking another would also replay the spark effect.
+		local pick = found.broken[1]
+		if pick == nil and #found.working > 0 then
+			pick = found.working[math.random(#found.working)]
+			pcall(function()
+				component(pick.object, "State", 12):ChangeState("Broken", "Broken", character:GetEntityId())
+			end)
+		end
+		if pick ~= nil and objectIsBroken(pick.object) == true then
+			remaining[name] = nil
+			-- A plain number: the id from the lot's object list must not be kept past this update.
+			job.brokenIds[#job.brokenIds + 1] = idValue(pick.id)
+			print("[BlueCollar] " .. pick.selection .. " is broken for the job (one of " .. tostring(#found.broken + #found.working) .. ")")
+		end
 	end
-	if found >= #needed then
+	if next(remaining) == nil then
 		preparedOrders[key] = true
 	end
 end
 
-local TAG_MISSIONS = {
-	BC_Repair_Fridge = { "BC_Mission_ElectricalFridge_Step1", "BC_Mission_ElectricalBoth_Step2" },
-	BC_Repair_Television = { "BC_Mission_ElectricalTelevision_Step1", "BC_Mission_ElectricalBoth_Step1" },
-	BC_Repair_PC = { "BC_Mission_ElectricalPC_Step1" },
-	BC_Repair_Range = { "BC_Mission_ElectricalRange_Step1" },
-	BC_Repair_Sink = { "BC_Mission_PlumbingSink_Step1", "BC_Mission_PlumbingBoth_Step1" },
-	BC_Repair_Bath = { "BC_Mission_PlumbingBath_Step1" },
-	BC_Repair_Toilet = { "BC_Mission_PlumbingToilet_Step1", "BC_Mission_PlumbingBoth_Step2" },
-}
-
-local function missionListed(tag, missionId)
-	local missions = TAG_MISSIONS[tag]
-	if missions == nil then
+local function inState(object, stateId)
+	local state = component(object, "State", 12)
+	if state == nil then
 		return false
 	end
-	local name = tostring(missionId)
-	for _, missionDtId in ipairs(missions) do
-		if name == missionDtId or name:find(missionDtId, 1, true) ~= nil then
-			return true
-		end
-	end
-	return false
-end
-
-local function questComponent(character)
-	local quest = component(character, "Quest", 53)
-	local nativeOk, native = pcall(function()
-		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Quest)
+	local ok, inside = pcall(function()
+		return state:IsInState(stateId, stateId)
 	end)
-	if nativeOk and native ~= nil then
-		return native
-	end
-	return quest
+	return ok and inside == true
 end
 
-local function missionComponentOf(character)
-	local mission = component(character, "Mission", 45)
-	local nativeOk, native = pcall(function()
-		return inzoi.FB2Entity.GetComponent(character, inzoi.EB2ComponentType.Mission)
-	end)
-	if nativeOk and native ~= nil then
-		return native
-	end
-	return mission
-end
-
-local function setRepairCount(character, tag, count, objectId)
-	local mission = missionComponentOf(character)
-	if mission ~= nil then
-		pcall(function()
-			local map = mission:GetMissionMap()
-			if map == nil then
-				return
-			end
-			for _, state in pairs(map) do
-				if state ~= nil and missionListed(tag, state.MissionDtId) and state.bIsActive and not state.bIsFinished then
-					local conditions = state.ConditionStates
-					if conditions ~= nil then
-						for _, conditionState in pairs(conditions) do
-							if conditionState ~= nil and conditionState.GoalCount ~= nil then
-								conditionState.CurrentCount = count == "goal" and conditionState.GoalCount or 0
-							end
-						end
-					end
-				end
-			end
-		end)
-		if count == "goal" then
-			pcall(function()
-				mission:OnFinishInteractionBagTag(tag, objectId or character:GetEntityId())
-			end)
-		end
-	end
-	local quest = questComponent(character)
-	if quest == nil then
+-- Calls visit(object) for each object this job broke, found again on the lot by number.
+local function forEachBrokenFixture(siteId, brokenIds, visit)
+	if siteId == nil or brokenIds == nil or #brokenIds == 0 then
 		return
 	end
-	pcall(function()
-		local history = quest.TodayQuestHistoryData
-		if history == nil then
-			return
-		end
-		for _, row in pairs(history) do
-			local elements = row.HistoryElementMap or row.historyElementMap
-			if elements ~= nil then
-				for missionId, element in pairs(elements) do
-					if element ~= nil and (element.IsActive or element.isActive) and missionListed(tag, missionId) then
-						local conditions = element.ConditionDatas or element.conditionDatas
-						if conditions ~= nil then
-							for _, conditionState in pairs(conditions) do
-								if conditionState ~= nil and conditionState.GoalCount ~= nil then
-									conditionState.CurrentCount = count == "goal" and conditionState.GoalCount or 0
-								end
-							end
-						end
-					end
-				end
-			end
+	local wanted = {}
+	for _, number in ipairs(brokenIds) do
+		wanted[number] = true
+	end
+	forEachSiteObject(siteId, function(object, objectId)
+		if wanted[idValue(objectId)] then
+			visit(object)
 		end
 	end)
 end
 
--- true when a mission for this repair is the active step, false when it is not,
--- nil when neither mission list could be read.
-local function repairStepActive(character, tag)
-	local readable, active = false, false
-	local mission = missionComponentOf(character)
-	if mission ~= nil then
-		pcall(function()
-			local map = mission:GetMissionMap()
-			if map == nil then
-				return
-			end
-			readable = true
-			for _, state in pairs(map) do
-				if state ~= nil and missionListed(tag, state.MissionDtId) and state.bIsActive and not state.bIsFinished then
-					active = true
-				end
-			end
-		end)
+-- A failed TV, PC or fridge repair (Housework below 8) turns the appliance to Garbage.
+-- Checked once a second: it walks the lot's objects.
+local function ruinedFixture(seconds)
+	if job == nil or job.brokenIds == nil or #job.brokenIds == 0 then
+		return false
 	end
-	local quest = questComponent(character)
-	if quest ~= nil then
-		pcall(function()
-			local history = quest.TodayQuestHistoryData
-			if history == nil then
-				return
-			end
-			readable = true
-			for _, row in pairs(history) do
-				local elements = row.HistoryElementMap or row.historyElementMap
-				if elements ~= nil then
-					for missionId, element in pairs(elements) do
-						if element ~= nil and (element.IsActive or element.isActive) and missionListed(tag, missionId) then
-							active = true
-						end
-					end
-				end
-			end
-		end)
+	job.ruinTimer = (job.ruinTimer or 0) - (seconds or 0)
+	if job.ruinTimer > 0 then
+		return false
 	end
-	if not readable then
-		return nil
-	end
-	return active
+	job.ruinTimer = 1
+	local ruined = false
+	forEachBrokenFixture(job.site, job.brokenIds, function(object)
+		if inState(object, "Garbage") then
+			ruined = true
+		end
+	end)
+	return ruined
 end
 
-local REPAIR_DONE_BUFF = {
-	BC_Repair_Sink = "BC_Buff_RepairDone_Sink",
-	BC_Repair_Bath = "BC_Buff_RepairDone_Bath",
-	BC_Repair_Toilet = "BC_Buff_RepairDone_Toilet",
-	BC_Repair_Television = "BC_Buff_RepairDone_Television",
-	BC_Repair_PC = "BC_Buff_RepairDone_PC",
-	BC_Repair_Range = "BC_Buff_RepairDone_Range",
-	BC_Repair_Fridge = "BC_Buff_RepairDone_Fridge",
-}
-
-local function creditRepair(character, tag, objectId)
-	setRepairCount(character, tag, "goal", objectId)
-	print("[BlueCollar] Repair step finished for " .. tostring(tag))
+-- The vanilla repair sometimes leaves a fixture showing as broken although the job counted it.
+-- After a successful job, anything this job broke is put right.
+local function restoreFixtures(siteId, brokenIds, character)
+	forEachBrokenFixture(siteId, brokenIds, function(object)
+		if objectIsBroken(object) == true and not inState(object, "Garbage") then
+			component(object, "State", 12):ChangeState("Normal", "Normal", character:GetEntityId())
+			print("[BlueCollar] A repaired fixture was still broken, so it was put right")
+		end
+	end)
 end
 
 local function prepareCleanHouse(order, character, siteId)
@@ -1299,6 +1212,7 @@ local function settleRating(character, before, calledOff)
 	local updated = math.min(1, (before.rating * previous + 1) / (previous + 1))
 	writeStat(character, "AverageRating", updated)
 	print(string.format("[BlueCollar] Rating %.2f -> %.2f across %d orders", after.rating, updated, previous + 1))
+	return true
 end
 
 local cleanVisit = nil
@@ -1387,7 +1301,10 @@ local function updateJob(seconds)
 			end
 		end
 		if job ~= nil then
-			settleRating(findCharacter(job.worker) or character, job.statsBefore, job.calledOff)
+			local worker = findCharacter(job.worker) or character
+			if settleRating(worker, job.statsBefore, job.calledOff) then
+				restoreFixtures(job.site, job.brokenIds, worker)
+			end
 		end
 		endJob()
 		return
@@ -1401,6 +1318,7 @@ local function updateJob(seconds)
 		job = {
 			key = key,
 			worker = character:GetEntityId(),
+			site = siteId,
 			template = tostring(order.TemplateId),
 			flagged = false,
 			buffTimer = 0,
@@ -1429,7 +1347,11 @@ local function updateJob(seconds)
 		end
 		return
 	end
-	markSite(character, siteId)
+	if job.ruined then
+		-- The order was failed when the appliance was ruined. The game closes it on its next update.
+		return
+	end
+	markSite(character, siteId, seconds)
 	-- One job house: the lot on the listing. Nothing else is checked, broken or unlocked.
 	local onSite = standingAt(character, siteId)
 	local activeSite = siteId
@@ -1497,42 +1419,22 @@ local function updateJob(seconds)
 		end
 		prepareRepair(order, character, activeSite)
 	end
+	-- A botched repair ruined the client's appliance: the job fails on the spot, as if it had run
+	-- out of time, and the client charges a fee like an unhappy cleaning review.
+	if ruinedFixture(seconds) then
+		job.ruined = true
+		postNotice(character, "BC_Buff_RepairRuined")
+		addCurrency(character, "Mew", -100)
+		local freelance = manager("FB2FreelanceManager")
+		local failed = freelance ~= nil and pcall(function()
+			freelance:OnOrderExpired(order.OrderInstanceId)
+		end)
+		print("[BlueCollar] The repair ruined the appliance. Job failed: " .. tostring(failed))
+		return
+	end
 	-- Only the job house. Being indoors somewhere else, including at home, is not this site.
 	local atClient = arrived and indoorsAt(character, siteId)
 	noteCleanSignal(character)
-	if job.repairTargets ~= nil then
-		for _, item in ipairs(job.repairTargets) do
-			if not item.cleared then
-				setRepairCount(character, item.tag, 0)
-				item.cleared = true
-			end
-		end
-		for tag, buffId in pairs(REPAIR_DONE_BUFF) do
-			if hasBuff(character, buffId) then
-				for _, item in ipairs(job.repairTargets) do
-					if not item.repaired and item.tag == tag then
-						item.repaired = true
-						print("[BlueCollar] Repair action finished: " .. tostring(item.tag))
-						break
-					end
-				end
-				local buffs = buffComponent(character)
-				if buffs ~= nil then
-					pcall(function()
-						buffs:RemoveBuff(buffId)
-					end)
-				end
-			end
-		end
-		-- In a two-fixture job the second fixture can be repaired first. Its step is not active
-		-- yet, so the credit waits until it is instead of being spent on nothing.
-		for _, item in ipairs(job.repairTargets) do
-			if item.repaired and not item.credited and repairStepActive(character, item.tag) ~= false then
-				item.credited = true
-				creditRepair(character, item.tag, item.id)
-			end
-		end
-	end
 	job.buffTimer = job.buffTimer - seconds
 	logPlace(character, siteId, atClient, setAtClient(character, atClient))
 end
@@ -1549,6 +1451,7 @@ local function resetState()
 	heldDoor = nil
 	doorMode = nil
 	trackedSite = nil
+	markerTimer = 0
 	cleanVisit = nil
 	preparedOrders = {}
 	reviewQueue = {}
@@ -1560,6 +1463,8 @@ end
 ---@param owner FB2TimeManager
 function M.on_begin(self, owner)
 	resetState()
+	-- Varies which fixture breaks between sessions as well as between jobs.
+	math.randomseed(os.time())
 	print("[BlueCollar] Job controller ready")
 end
 

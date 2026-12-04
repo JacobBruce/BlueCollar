@@ -5,60 +5,6 @@
 	"PatchList": [
 		{
 			"Method": "Append",
-			"Query": "InteractionBag[Id=DeathByElectricShock].InteractionEnableConditionIds",
-			"Value": "BC_C_ElectricalShockRisk",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag[Id=Object_SinkBowl01_Repair].InteractionBagTags",
-			"Value": "BC_Repair_Sink",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag[Id=Object_Washstand01_Repair].InteractionBagTags",
-			"Value": "BC_Repair_Sink",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag[Id=Object_Bath01_Repair].InteractionBagTags",
-			"Value": "BC_Repair_Bath",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag[Id=Object_Toilet01_Repair].InteractionBagTags",
-			"Value": "BC_Repair_Toilet",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag[Id=TV01_Repair].InteractionBagTags",
-			"Value": "BC_Repair_Television",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag[Id=Object_PC_Repair_Home].InteractionBagTags",
-			"Value": "BC_Repair_PC",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag[Id=Object_KitchenRange_Repair].InteractionBagTags",
-			"Value": "BC_Repair_Range",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag[Id=Object_Fridge_Repair].InteractionBagTags",
-			"Value": "BC_Repair_Fridge",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
 			"Query": "InteractionBag[Id=Clean_Shower03].InteractionBagTags",
 			"Value": "BC_CleanChore",
 			"Enabled": true
@@ -73,54 +19,6 @@
 			"Method": "Append",
 			"Query": "InteractionBag[Id=Clean_Bath01].InteractionBagTags",
 			"Value": "BC_CleanChore",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag[Id=Object_SinkBowl01_Repair].FinishScriptIds",
-			"Value": "BC_Script_RepairDone_Sink",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag[Id=Object_Washstand01_Repair].FinishScriptIds",
-			"Value": "BC_Script_RepairDone_Sink",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag[Id=Object_Bath01_Repair].FinishScriptIds",
-			"Value": "BC_Script_RepairDone_Bath",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag[Id=Object_Toilet01_Repair].FinishScriptIds",
-			"Value": "BC_Script_RepairDone_Toilet",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag[Id=TV01_Repair].FinishScriptIds",
-			"Value": "BC_Script_RepairDone_Television",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag[Id=Object_PC_Repair_Home].FinishScriptIds",
-			"Value": "BC_Script_RepairDone_PC",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag[Id=Object_KitchenRange_Repair].FinishScriptIds",
-			"Value": "BC_Script_RepairDone_Range",
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "InteractionBag[Id=Object_Fridge_Repair].FinishScriptIds",
-			"Value": "BC_Script_RepairDone_Fridge",
 			"Enabled": true
 		},
 		{

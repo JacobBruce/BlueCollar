@@ -1,0 +1,151 @@
+{
+	"Struct": "Interaction",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_SinkBowl01_Repair].InteractionTags",
+			"Value": "BC_Repair_Sink",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_SinkBowl01_Repair_Spd1].InteractionTags",
+			"Value": "BC_Repair_Sink",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_SinkBowl01_Repair_Spd2].InteractionTags",
+			"Value": "BC_Repair_Sink",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_Washstand01_Repair].InteractionTags",
+			"Value": "BC_Repair_Sink",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_Washstand01_Repair_Spd1].InteractionTags",
+			"Value": "BC_Repair_Sink",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_Washstand01_Repair_Spd2].InteractionTags",
+			"Value": "BC_Repair_Sink",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_Bath01_Repair].InteractionTags",
+			"Value": "BC_Repair_Bath",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_Bath01_Repair_Spd1].InteractionTags",
+			"Value": "BC_Repair_Bath",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_Bath01_Repair_Spd2].InteractionTags",
+			"Value": "BC_Repair_Bath",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_Toilet01_Repair].InteractionTags",
+			"Value": "BC_Repair_Toilet",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_Toilet01_Repair_Spd1].InteractionTags",
+			"Value": "BC_Repair_Toilet",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_Toilet01_Repair_Spd2].InteractionTags",
+			"Value": "BC_Repair_Toilet",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_TV01_Repair].InteractionTags",
+			"Value": "BC_Repair_Television",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_TV01_Repair_Spd1].InteractionTags",
+			"Value": "BC_Repair_Television",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_TV01_Repair_Spd2].InteractionTags",
+			"Value": "BC_Repair_Television",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_PC_Repair].InteractionTags",
+			"Value": "BC_Repair_PC",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_PC_Repair_Spd1].InteractionTags",
+			"Value": "BC_Repair_PC",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_PC_Repair_Spd2].InteractionTags",
+			"Value": "BC_Repair_PC",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_KitchenRange_Repair].InteractionTags",
+			"Value": "BC_Repair_Range",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_KitchenRange_Repair_Spd1].InteractionTags",
+			"Value": "BC_Repair_Range",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_KitchenRange_Repair_Spd2].InteractionTags",
+			"Value": "BC_Repair_Range",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_Fridge_Repair].InteractionTags",
+			"Value": "BC_Repair_Fridge",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_Fridge_Repair_Spd1].InteractionTags",
+			"Value": "BC_Repair_Fridge",
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Interaction[Id=Object_Fridge_Repair_Spd2].InteractionTags",
+			"Value": "BC_Repair_Fridge",
+			"Enabled": true
+		}
+	]
+}

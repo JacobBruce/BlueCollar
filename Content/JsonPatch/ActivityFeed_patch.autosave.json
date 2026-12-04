@@ -228,6 +228,23 @@
 			"Method": "Append",
 			"Query": "ActivityFeed",
 			"Value": {
+				"Id": "BC_Buff_RepairRuined",
+				"Comment": "Blue Collar status update",
+				"Trigger": "Buff",
+				"Category": "Category_Personal",
+				"Type": "IconAndReceiver",
+				"IconId": "Mobile_Icon_Freelance_UIT",
+				"TitleTextId": "mod_ActivityFeed_BC_CleanUnhappy_TitleTextId",
+				"DescriptionTextId": "mod_ActivityFeed_BC_RepairRuined_DescriptionTextId",
+				"SpeechBubbleTextId": "",
+				"ButtonId": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ActivityFeed",
+			"Value": {
 				"Id": "BC_Buff_TradeSuccess",
 				"Comment": "Blue Collar status update",
 				"Trigger": "Buff",

@@ -111,32 +111,6 @@
 			"Method": "Append",
 			"Query": "Condition_Interaction",
 			"Value": {
-				"Id": "BC_C_ElectricalShockRisk",
-				"Comment": "No electrical license, so a shock can be fatal",
-				"AndConditionsList": [
-					{
-						"Conditions": [
-							{
-								"BaseObject": "Self",
-								"Command": "HasFreelanceLicense",
-								"CompareType": "NotEqual",
-								"UseHand": "Default",
-								"S1": "BC_License_Electrical",
-								"S2": "None",
-								"F1": 0,
-								"F2": 0
-							}
-						]
-					}
-				],
-				"OrConditionsList": []
-			},
-			"Enabled": true
-		},
-		{
-			"Method": "Append",
-			"Query": "Condition_Interaction",
-			"Value": {
 				"Id": "BC_C_AtClientHome",
 				"Comment": "Inside the client's home during a Blue Collar job",
 				"AndConditionsList": [
