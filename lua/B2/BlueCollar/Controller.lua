@@ -26,6 +26,8 @@ local REVIEW_DELAY_MINUTES = 120
 local REVIEW_FEE = -100
 local RUINED_FEE = -100
 local CURRENCY = "Mew"
+-- The game's "first freelance job" milestone, also given for a first delivery or creative job.
+local FIRST_JOB_MILESTONE = "Milestone_Career_FirstFreelanceComplete"
 
 -- Housework level the client expects, per cleaning job.
 local CLEAN_REVIEW = {
@@ -35,6 +37,8 @@ local CLEAN_REVIEW = {
 	BC_Order_CleanerFull = 6,
 }
 local REVIEW_BUFF_PREFIX = "BC_Buff_CleanReview_"
+local CLEAN_SIGNAL_BUFF = "BC_Buff_CleanStepDone"
+local CLEAN_SIGNAL_WAIT_SECONDS = 30 -- how long after a cleaning job ends its signal is awaited
 
 -- Fixtures each repair job breaks, in the order of the job's text.
 local REPAIRS = {
@@ -102,8 +106,8 @@ local heldDoor = nil         -- door pass kept after a job so the worker can wal
 local doorMode = nil         -- "guest" or "legacy", see grantDoorPass
 local markedSite = nil       -- the job house marked on the maps
 local markerTimer = 0
-local cleanVisit = nil       -- the cleaning job waiting for its final-task signal
-local preparedOrders = {}    -- order keys whose house has been prepared
+local cleanVisit = nil       -- the latest cleaning job, until its final-task signal is read
+local preparedOrders = {}    -- order keys whose house has been prepared (repairs: the fixtures broken)
 local reviewQueue = {}       -- cleaning reviews waiting to be delivered
 local reported = {}          -- one-time log lines already printed
 local lastPlaceLog = ""
@@ -223,7 +227,7 @@ local function possessedCharacter()
 	return cachedOk and cached or nil
 end
 
-local COMPONENT_INDEX = { State = 12, Skill = 34, Dusty = 38, Quest = 53, Career = 60 }
+local COMPONENT_INDEX = { State = 12, Skill = 34, Dusty = 38, Quest = 53, Career = 60, Memory = 62 }
 
 local function componentType(name)
 	local types = inzoi.EB2ComponentType
@@ -401,6 +405,7 @@ local function postNotice(character, buffId)
 end
 
 -- Runs one data-script command on the Zoi, the way a Script table row would.
+-- Returns true, or false and the error.
 local function executeOnSelf(character, command, fill, run)
 	local selfId = character:GetEntityId()
 	local contextOk, context = pcall(function()
@@ -410,13 +415,13 @@ local function executeOnSelf(character, command, fill, run)
 		return inzoi.FB1Execute()
 	end)
 	if not contextOk or not executeOk or context == nil or execute == nil then
-		return
+		return false, "script context could not be made"
 	end
 	execute.BaseObject = inzoi.EB1BaseObject.Self
 	execute.Command = inzoi.EB1ExecuteType[command]
 	execute.Prob = 1
 	fill(execute)
-	pcall(run, context, execute)
+	return pcall(run, context, execute)
 end
 
 local function addCurrency(character, amount)
@@ -878,6 +883,9 @@ local function prepareRepair(order, character, siteId)
 	end
 	local key = job.key .. ":repair"
 	if preparedOrders[key] then
+		-- Already broken for this order. Switching to another Zoi and back starts a new job record,
+		-- so the fixtures it broke are kept with the order.
+		job.brokenIds = job.brokenIds or preparedOrders[key]
 		return
 	end
 	local remaining = {}
@@ -915,7 +923,7 @@ local function prepareRepair(order, character, siteId)
 		end
 	end
 	if next(remaining) == nil then
-		preparedOrders[key] = true
+		preparedOrders[key] = job.brokenIds
 	end
 end
 
@@ -1093,39 +1101,31 @@ local function settleReviews(character)
 	reviewQueue = waiting
 end
 
--- The final cleaning task's success script adds BC_Buff_CleanStepDone. The order may end a moment
--- before or after that, so the signal is remembered per cleaning job.
-local function noteCleanSignal(character)
+-- The final cleaning task's success script adds BC_Buff_CleanStepDone, usually a moment after the
+-- order has ended, so the cleaning job is remembered for a while after it ends. The review is
+-- given as soon as the signal arrives, whatever the worker is doing by then: waiting for no job
+-- to be active held the review back when another job was taken straight away, and a new
+-- cleaning job replaced the old one before its signal was read.
+local function noteCleanSignal(character, seconds)
+	if hasBuff(character, CLEAN_SIGNAL_BUFF) then
+		removeBuff(character, CLEAN_SIGNAL_BUFF)
+		if cleanVisit ~= nil and not cleanVisit.calledOff and not cleanVisit.reviewed then
+			cleanVisit.reviewed = true
+			print("[BlueCollar] Final cleaning task finished")
+			giveCleanReview(character, cleanVisit.template)
+		end
+	end
 	if job ~= nil and isCleaningJob(job.template) then
 		if cleanVisit == nil or cleanVisit.key ~= job.key then
-			removeBuff(character, "BC_Buff_CleanStepDone")
-			cleanVisit = { key = job.key, template = job.template, finished = false, wait = 5 }
+			cleanVisit = { key = job.key, template = job.template }
 		end
 		cleanVisit.calledOff = job.calledOff
-	end
-	if not hasBuff(character, "BC_Buff_CleanStepDone") then
-		return
-	end
-	removeBuff(character, "BC_Buff_CleanStepDone")
-	if cleanVisit ~= nil and not cleanVisit.calledOff then
-		cleanVisit.finished = true
-		print("[BlueCollar] Final cleaning task finished")
-	end
-end
-
--- After the order has ended: review a finished clean, or give up waiting for the signal.
-local function settleCleanVisit(character, seconds)
-	if cleanVisit == nil then
-		return
-	end
-	if cleanVisit.finished and not cleanVisit.calledOff then
-		giveCleanReview(character, cleanVisit.template)
-		cleanVisit = nil
-		return
-	end
-	cleanVisit.wait = cleanVisit.wait - seconds
-	if cleanVisit.wait <= 0 or cleanVisit.calledOff then
-		cleanVisit = nil
+		cleanVisit.wait = CLEAN_SIGNAL_WAIT_SECONDS
+	elseif cleanVisit ~= nil then
+		cleanVisit.wait = cleanVisit.wait - seconds
+		if cleanVisit.wait <= 0 then
+			cleanVisit = nil
+		end
 	end
 end
 
@@ -1200,6 +1200,43 @@ local function settleRating(character, before, calledOff)
 	writeStat(character, "AverageRating", updated)
 	print(string.format("[BlueCollar] Rating %.2f -> %.2f across %d orders", after.rating, updated, previous + 1))
 	return true
+end
+
+-- A first completed Blue Collar job earns the same milestone as a first delivery, unless the Zoi
+-- already has it from another freelance job.
+local function grantFirstJobMilestone(character)
+	local memory = characterComponent(character, "Memory")
+	if memory == nil then
+		return
+	end
+	local ok, has = pcall(function()
+		return memory:HasMilestone(FIRST_JOB_MILESTONE)
+	end)
+	if not ok or has == true then
+		return
+	end
+	-- The supported way is the data-script command (Command AddMilestone, S1 = milestone id),
+	-- which is what the game's own scripts use. Calling the component directly is the fallback.
+	local added, problem = executeOnSelf(character, "AddMilestone", function(execute)
+		execute.S1 = FIRST_JOB_MILESTONE
+	end, function(context, execute)
+		inzoi.B2Script_Memory.Execute_AddMilestone(context, execute)
+	end)
+	if not added then
+		local direct, directProblem = pcall(function()
+			memory:AddMilestone(FIRST_JOB_MILESTONE, character:GetEntityId(), "None")
+		end)
+		if direct then
+			added = true
+		else
+			problem = tostring(problem) .. " / " .. tostring(directProblem)
+		end
+	end
+	local confirmed = false
+	pcall(function()
+		confirmed = memory:HasMilestone(FIRST_JOB_MILESTONE) == true
+	end)
+	print("[BlueCollar] First freelance job milestone given: " .. tostring(added) .. ", now held: " .. tostring(confirmed) .. (added and "" or (" (" .. tostring(problem) .. ")")))
 end
 
 -------------------------------------------------------------------------------
@@ -1323,12 +1360,12 @@ end
 -- The order has ended (completed, failed or cancelled).
 local function finishJob(character, seconds)
 	updateHeldDoor(seconds)
-	noteCleanSignal(character)
-	settleCleanVisit(character, seconds)
+	noteCleanSignal(character, seconds)
 	if job ~= nil then
 		local worker = findCharacter(job.worker) or character
 		if settleRating(worker, job.statsBefore, job.calledOff) then
 			restoreFixtures(job, worker)
+			grantFirstJobMilestone(worker)
 		end
 	end
 	endJob(character)
@@ -1380,6 +1417,7 @@ local function updateActiveJob(character, order, seconds)
 	if job == nil then
 		startJob(character, order, key, siteId)
 	end
+	noteCleanSignal(character, seconds)
 	if job.calledOff then
 		cancelOrder(character, order) -- keep trying until the order is gone
 		return
@@ -1409,7 +1447,6 @@ local function updateActiveJob(character, order, seconds)
 		failRuinedRepair(character, order)
 		return
 	end
-	noteCleanSignal(character)
 	local atClient = arrived and indoorsAt(character, siteId)
 	logPlace(character, siteId, atClient, setAtClient(character, atClient, seconds))
 end

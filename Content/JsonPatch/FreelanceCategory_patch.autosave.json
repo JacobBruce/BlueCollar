@@ -1,13 +1,12 @@
 {
 	"Struct": "FreelanceCategory",
 	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
-	"SaveVersion": "20261126.17532.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
 	"PatchList": [
 		{
 			"Method": "Append",
 			"Query": "FreelanceCategory",
-			"Value":
-			{
+			"Value": {
 				"Id": "BC_BlueCollar",
 				"Comment": "Blue Collar freelance tab",
 				"NameTextId": "mod_FreelanceCategory_BC_BlueCollar_NameTextId",
@@ -18,13 +17,11 @@
 				"DifficultyRules": [
 					{
 						"Difficulty": "Easy",
-						"RewardRule":
-						{
+						"RewardRule": {
 							"BaseCurrencyMin": 150,
 							"BaseCurrencyMax": 260
 						},
-						"TrustRule":
-						{
+						"TrustRule": {
 							"SuccessTrust": 5,
 							"FailureTrust": -10
 						},
@@ -32,13 +29,11 @@
 					},
 					{
 						"Difficulty": "Normal",
-						"RewardRule":
-						{
+						"RewardRule": {
 							"BaseCurrencyMin": 320,
 							"BaseCurrencyMax": 420
 						},
-						"TrustRule":
-						{
+						"TrustRule": {
 							"SuccessTrust": 5,
 							"FailureTrust": -10
 						},
@@ -46,13 +41,11 @@
 					},
 					{
 						"Difficulty": "Hard",
-						"RewardRule":
-						{
+						"RewardRule": {
 							"BaseCurrencyMin": 420,
 							"BaseCurrencyMax": 560
 						},
-						"TrustRule":
-						{
+						"TrustRule": {
 							"SuccessTrust": 5,
 							"FailureTrust": -10
 						},
@@ -60,52 +53,75 @@
 					},
 					{
 						"Difficulty": "Expert",
-						"RewardRule":
-						{
+						"RewardRule": {
 							"BaseCurrencyMin": 640,
 							"BaseCurrencyMax": 780
 						},
-						"TrustRule":
-						{
+						"TrustRule": {
 							"SuccessTrust": 5,
 							"FailureTrust": -10
 						},
 						"PenaltyPriceMultiplier": 1
 					}
 				],
-				"PerformanceData":
-				{
-					"FastCompletionTiers": [],
+				"PerformanceData": {
+					"FastCompletionTiers": [
+						{
+							"TimeRatio": 0.6,
+							"CurrencyBonus": 0.1,
+							"TrustBonus": 2
+						},
+						{
+							"TimeRatio": 0.7,
+							"CurrencyBonus": 0.09,
+							"TrustBonus": 2
+						},
+						{
+							"TimeRatio": 0.8,
+							"CurrencyBonus": 0.08,
+							"TrustBonus": 1
+						},
+						{
+							"TimeRatio": 0.9,
+							"CurrencyBonus": 0.07,
+							"TrustBonus": 1
+						},
+						{
+							"TimeRatio": 1,
+							"CurrencyBonus": 0,
+							"TrustBonus": 0
+						}
+					],
 					"CancellationTrustPenalty": 0,
 					"QualityScoreDatas": [
 						{
 							"Quality": "Superb",
 							"Score": 1,
-							"CurrencyBonus": 0.14999999999999999,
+							"CurrencyBonus": 0.15,
 							"TrustBonus": 2
 						},
 						{
 							"Quality": "High",
-							"Score": 0.80000000000000004,
-							"CurrencyBonus": 0.14000000000000001,
+							"Score": 0.8,
+							"CurrencyBonus": 0.14,
 							"TrustBonus": 2
 						},
 						{
 							"Quality": "Good",
-							"Score": 0.59999999999999998,
+							"Score": 0.6,
 							"CurrencyBonus": 0.13,
 							"TrustBonus": 2
 						},
 						{
 							"Quality": "Fair",
-							"Score": 0.40000000000000002,
+							"Score": 0.4,
 							"CurrencyBonus": 0.12,
 							"TrustBonus": 1
 						},
 						{
 							"Quality": "Bad",
-							"Score": 0.20000000000000001,
-							"CurrencyBonus": 0.10000000000000001,
+							"Score": 0.2,
+							"CurrencyBonus": 0.1,
 							"TrustBonus": 1
 						}
 					]

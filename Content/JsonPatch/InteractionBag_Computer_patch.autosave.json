@@ -42,7 +42,7 @@
 					"BC_C_CanPlumbingLicense"
 				],
 				"AutonomyTimeRanges": [],
-				"AgingConditionFlags": 480,
+				"AgingConditionFlags": 504,
 				"AutonomyAgingConditionFlags": 0,
 				"ZoiGroupFlags": 0,
 				"ZoiGroupRotationCoopId": "None",
@@ -152,7 +152,7 @@
 					"BC_C_CanElectricalLicense"
 				],
 				"AutonomyTimeRanges": [],
-				"AgingConditionFlags": 480,
+				"AgingConditionFlags": 504,
 				"AutonomyAgingConditionFlags": 0,
 				"ZoiGroupFlags": 0,
 				"ZoiGroupRotationCoopId": "None",
@@ -218,7 +218,7 @@
 				"ActionsPerformedInThePastHourText": "None",
 				"ActionHintText": "None",
 				"CurrentStateHintText": "None",
-				"ActionHintTextForSLM": "Applying for a electrical license",
+				"ActionHintTextForSLM": "Applying for an electrical license",
 				"ActionHintTextList": "None"
 			},
 			"Enabled": true
@@ -262,7 +262,7 @@
 					"BC_C_CanPlumbingLicense"
 				],
 				"AutonomyTimeRanges": [],
-				"AgingConditionFlags": 480,
+				"AgingConditionFlags": 504,
 				"AutonomyAgingConditionFlags": 0,
 				"ZoiGroupFlags": 0,
 				"ZoiGroupRotationCoopId": "None",
@@ -372,7 +372,7 @@
 					"BC_C_CanElectricalLicense"
 				],
 				"AutonomyTimeRanges": [],
-				"AgingConditionFlags": 480,
+				"AgingConditionFlags": 504,
 				"AutonomyAgingConditionFlags": 0,
 				"ZoiGroupFlags": 0,
 				"ZoiGroupRotationCoopId": "None",
@@ -438,7 +438,7 @@
 				"ActionsPerformedInThePastHourText": "None",
 				"ActionHintText": "None",
 				"CurrentStateHintText": "None",
-				"ActionHintTextForSLM": "Applying for a electrical license",
+				"ActionHintTextForSLM": "Applying for an electrical license",
 				"ActionHintTextList": "None"
 			},
 			"Enabled": true
