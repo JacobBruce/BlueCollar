@@ -72,6 +72,17 @@ local FIXTURE_SETS = {
 	Range = { KitchenRange01 = true, Induction01 = true },
 }
 
+-- Selection set names are compared in lower case. They are FNames, which ignore case and keep
+-- whichever spelling the game created first, so the same TV can report "TV01" in one session
+-- and "Tv01" in another (seen 2026-12-05; a case-sensitive match called the job off).
+for name, set in pairs(FIXTURE_SETS) do
+	local lower = {}
+	for selection in pairs(set) do
+		lower[selection:lower()] = true
+	end
+	FIXTURE_SETS[name] = lower
+end
+
 -- Job listings. Each game day every job gets a random window, or none, and the client sets the
 -- templates' hours to match. The game's hourly freelance refresh re-reads those hours (tested
 -- 2026-12-05), so it lists a job when its window opens and removes it when it closes.
@@ -828,7 +839,7 @@ end
 -------------------------------------------------------------------------------
 
 local function selectionOf(object)
-	return tostring(object:GetObjectSelectionSetId() or "")
+	return tostring(object:GetObjectSelectionSetId() or ""):lower()
 end
 
 local function selectionMatches(selection, wanted)
@@ -838,11 +849,11 @@ local function selectionMatches(selection, wanted)
 	end
 	if wanted == "CleanTool" then
 		-- Clean Surroundings plays a different animation for a vacuum, a broom, or a mop.
-		return selection:find("Vacuum", 1, true) ~= nil
-			or selection:find("Broom", 1, true) ~= nil
-			or selection:find("Mop", 1, true) ~= nil
+		return selection:find("vacuum", 1, true) ~= nil
+			or selection:find("broom", 1, true) ~= nil
+			or selection:find("mop", 1, true) ~= nil
 	end
-	return selection == wanted
+	return selection == wanted:lower()
 end
 
 local function siteHas(siteId, wanted)
@@ -878,7 +889,7 @@ local function prepareRepair(order, character, siteId)
 		return
 	end
 	local current = currentMission(order)
-	if current ~= "" and current:match("_Step%d+$") == nil then
+	if current ~= "" and current:lower():match("_step%d+$") == nil then
 		return -- still on the "go to the client" step
 	end
 	local key = job.key .. ":repair"
@@ -982,12 +993,12 @@ local function prepareCleanHouse(character, siteId)
 	local site = forEachSiteObject(siteId, function(object)
 		seen = seen + 1
 		local selection = selectionOf(object)
-		if selection == "Shower03" then
+		if selection == "shower03" then
 			local dusty = objectComponent(object, "Dusty")
 			if dusty ~= nil then
 				dusty:SetDustyValue(1, true)
 			end
-		elseif selection == "TrashCan02" then
+		elseif selection == "trashcan02" then
 			changeState(object, "Broken", character)
 		end
 	end)
@@ -1023,6 +1034,13 @@ end
 local function callOff(character, buffId, order)
 	job.checked = true
 	job.calledOff = true
+	-- No reason to go in any more. A worker already indoors keeps the pass to walk out.
+	if (job.doorGranted or heldDoor ~= nil) and not isIndoors(character) then
+		local holder = heldDoor and findCharacter(heldDoor.worker) or nil
+		revokeDoorPass(holder or character)
+		job.doorGranted = false
+		heldDoor = nil
+	end
 	postNotice(character, buffId)
 	cancelOrder(character, order)
 	print("[BlueCollar] Job called off: " .. buffId)
@@ -1428,13 +1446,15 @@ local function updateActiveJob(character, order, seconds)
 	markSite(character, siteId, seconds)
 	local onSite = standingAt(character, siteId)
 	local arrived = goCompleted(character, order)
-	updateJobDoor(character, siteId, onSite or arrived, seconds)
 	if onSite and not job.checked then
 		checkHouse(character, order, siteId, seconds)
 		if job.calledOff then
 			return
 		end
 	end
+	-- The doors open only once the house has passed the checks, so a called-off job never lets
+	-- the worker into a stranger's home.
+	updateJobDoor(character, siteId, (onSite or arrived) and job.checked, seconds)
 	-- Only once the house has passed the checks, so a job that is called off does not leave the
 	-- client with a fixture that was broken for nothing.
 	if onSite and job.checked then

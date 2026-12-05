@@ -13,6 +13,11 @@
 				"type": "Zoi",
 				"key": "*",
 				"script": "BlueCollar.Client"
+			},
+			{
+				"type": "Zoi",
+				"key": "ResidenceFamily",
+				"script": "BlueCollar.Client"
 			}
 		]
 	}
