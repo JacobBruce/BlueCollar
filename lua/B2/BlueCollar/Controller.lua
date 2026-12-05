@@ -112,7 +112,6 @@ local LISTING_CLOSE_HOUR = 17      -- 5 pm, the app's "8 to 5" for Blue Collar j
 local LISTING_CLOSED_START = 0     -- 0:0 = not listed (tested 2026-12-05)
 local LISTING_CLOSED_END = 0
 local SCHEDULE_RESEND_SECONDS = 5  -- the client ignores repeats, so a resend is only a message
-
 -------------------------------------------------------------------------------
 -- State. Everything here belongs to one loaded game; resetState clears it.
 --
@@ -131,6 +130,7 @@ local markerTimer = 0
 local cleanVisit = nil       -- the latest cleaning job, until its final-task signal is read
 local preparedOrders = {}    -- order keys whose house has been prepared (repairs: the fixtures broken)
 local reviewQueue = {}       -- cleaning reviews waiting to be delivered
+local reviewsRestored = {}   -- Zois (entity number) whose saved reviews were restored, see restoreReviews
 local reported = {}          -- one-time log lines already printed
 local lastPlaceLog = ""
 local startupChecked = false
@@ -870,10 +870,11 @@ local function selectionMatches(selection, wanted)
 	return selection == wanted:lower()
 end
 
+-- A ruined (Garbage) appliance cannot be broken or repaired, so it does not count.
 local function siteHas(siteId, wanted)
 	local found = false
 	forEachSiteObject(siteId, function(object)
-		if not found and selectionMatches(selectionOf(object), wanted) then
+		if not found and selectionMatches(selectionOf(object), wanted) and not inState(object, "Garbage") then
 			found = true
 		end
 	end)
@@ -924,7 +925,7 @@ local function prepareRepair(order, character, siteId)
 	forEachSiteObject(siteId, function(object, objectId)
 		local selection = selectionOf(object)
 		for fixture in pairs(remaining) do
-			if selectionMatches(selection, fixture) and objectComponent(object, "State") ~= nil then
+			if selectionMatches(selection, fixture) and objectComponent(object, "State") ~= nil and not inState(object, "Garbage") then
 				candidates[fixture] = candidates[fixture] or { broken = {}, working = {} }
 				local group = inState(object, "Broken") and "broken" or "working"
 				table.insert(candidates[fixture][group], { object = object, id = idValue(objectId), selection = selection })
@@ -1026,7 +1027,8 @@ local function checkBrokenFixtures(seconds)
 end
 
 -- The vanilla repair sometimes leaves a fixture showing as broken although the job counted it.
--- After a successful job, anything the job broke is put right.
+-- After a successful job, anything the job broke is put right. A failed job leaves the client's
+-- fixture broken.
 local function restoreFixtures(finished, character)
 	forEachBrokenFixture(finished.site, finished.brokenIds, function(object)
 		if inState(object, "Broken") and not inState(object, "Garbage") then
@@ -1125,13 +1127,28 @@ local function giveCleanReview(character, template)
 	print("[BlueCollar] Cleaning review scheduled in 2 hours. Housework line is " .. needed .. ". Queue has " .. #reviewQueue)
 end
 
+local function reviewQueued(workerId, reviewBuff)
+	for _, review in ipairs(reviewQueue) do
+		if review.buff == reviewBuff and sameId(review.worker, workerId) then
+			return true
+		end
+	end
+	return false
+end
+
 -- Lua state does not survive loading a save, but the review buffs do. Each one still running
 -- becomes a review delivered when it runs out. Overlapping reviews of the same level share one
--- buff, so only the newest of those can be restored.
+-- buff, so only the newest of those can be restored. Each Zoi in the household is checked the
+-- first time they are played after a load.
 local function restoreReviews(character)
+	local workerId = idValue(character:GetEntityId())
+	if workerId == nil or reviewsRestored[workerId] then
+		return
+	end
+	reviewsRestored[workerId] = true
 	for _, level in pairs(CLEAN_REVIEW) do
 		local reviewBuff = REVIEW_BUFF_PREFIX .. level
-		if hasBuff(character, reviewBuff) then
+		if hasBuff(character, reviewBuff) and not reviewQueued(workerId, reviewBuff) then
 			reviewQueue[#reviewQueue + 1] = { level = level, worker = character:GetEntityId(), buff = reviewBuff, whenBuffEnds = true }
 			print("[BlueCollar] Restored a pending cleaning review from the save. Housework line is " .. level)
 		end
@@ -1177,18 +1194,29 @@ end
 -- given as soon as the signal arrives, whatever the worker is doing by then: waiting for no job
 -- to be active held the review back when another job was taken straight away, and a new
 -- cleaning job replaced the old one before its signal was read.
-local function noteCleanSignal(character, seconds)
-	if hasBuff(character, CLEAN_SIGNAL_BUFF) then
+local function takeCleanSignal(character)
+	if character ~= nil and hasBuff(character, CLEAN_SIGNAL_BUFF) then
 		removeBuff(character, CLEAN_SIGNAL_BUFF)
-		if cleanVisit ~= nil and not cleanVisit.calledOff and not cleanVisit.reviewed then
-			cleanVisit.reviewed = true
-			print("[BlueCollar] Final cleaning task finished")
-			giveCleanReview(character, cleanVisit.template)
-		end
+		return true
+	end
+	return false
+end
+
+local function noteCleanSignal(character, seconds)
+	-- The signal lands on the worker, who may no longer be the Zoi being played.
+	local worker = cleanVisit ~= nil and findCharacter(cleanVisit.worker) or nil
+	local signalled = takeCleanSignal(character)
+	if worker ~= nil and not sameId(worker:GetEntityId(), character:GetEntityId()) then
+		signalled = takeCleanSignal(worker) or signalled
+	end
+	if signalled and cleanVisit ~= nil and not cleanVisit.calledOff and not cleanVisit.reviewed then
+		cleanVisit.reviewed = true
+		print("[BlueCollar] Final cleaning task finished")
+		giveCleanReview(worker or character, cleanVisit.template)
 	end
 	if job ~= nil and isCleaningJob(job.template) then
 		if cleanVisit == nil or cleanVisit.key ~= job.key then
-			cleanVisit = { key = job.key, template = job.template }
+			cleanVisit = { key = job.key, template = job.template, worker = job.worker }
 		end
 		cleanVisit.calledOff = job.calledOff
 		cleanVisit.wait = CLEAN_SIGNAL_WAIT_SECONDS
@@ -1524,15 +1552,13 @@ local function updateActiveJob(character, order, seconds)
 	logPlace(character, siteId, atClient, setAtClient(character, atClient, seconds))
 end
 
--- Runs once after a game loads. Pending cleaning reviews come back from their buffs, and a game
--- saved during a job can come back with the vanilla door bypass buff (a full day long) and
--- nothing left in this script to take it away.
+-- Runs once after a game loads: a game saved during a job can come back with the vanilla door
+-- bypass buff (a full day long) and nothing left in this script to take it away.
 local function startupChecks(character, order)
 	if startupChecked then
 		return
 	end
 	startupChecked = true
-	restoreReviews(character)
 	if order == nil and hasBuff(character, "Ignore_Door_Permission") then
 		print("[BlueCollar] Removing a door pass left over from a saved job")
 		revokeDoorPass(character)
@@ -1550,6 +1576,19 @@ local function update(seconds)
 	updateSchedule(character, seconds)
 	local order = activeOrder(character)
 	startupChecks(character, order)
+	restoreReviews(character)
+	if order == nil and job ~= nil and not sameId(job.worker, character:GetEntityId()) then
+		-- The player switched to another Zoi in the household while the worker's job is still
+		-- running. The job is kept, so it carries on (with its rating snapshot) when the player
+		-- switches back, and is settled properly if it ends in the meantime.
+		local worker = findCharacter(job.worker)
+		if worker ~= nil and activeOrder(worker) ~= nil then
+			clearMark(character)
+			updateHeldDoor(seconds)
+			noteCleanSignal(character, seconds)
+			return
+		end
+	end
 	if order == nil then
 		finishJob(character, seconds)
 	else
@@ -1572,6 +1611,7 @@ local function resetState()
 	cleanVisit = nil
 	preparedOrders = {}
 	reviewQueue = {}
+	reviewsRestored = {}
 	lastPlaceLog = ""
 	startupChecked = false
 	pendingSeconds = 0
