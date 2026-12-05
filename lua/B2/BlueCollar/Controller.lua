@@ -715,6 +715,8 @@ end
 -- Doors. A guest pass works at occupied houses; unoccupied ones need the vanilla door bypass.
 -------------------------------------------------------------------------------
 
+-- The way in from the street. Usually the front door, but on a walled lot only the yard gates
+-- count as outer (seen 2026-12-05 at RedCity_Residence_Up1_Empty, where every house door was inner).
 local function outerDoor(siteId)
 	local found = nil
 	forEachSiteObject(siteId, function(object, objectId)
@@ -722,7 +724,8 @@ local function outerDoor(siteId)
 			return
 		end
 		local selection = tostring(object:GetObjectSelectionSetId() or ""):lower()
-		if selection:find("door", 1, true) == nil or selection:find("bell", 1, true) ~= nil then
+		local entrance = selection:find("door", 1, true) ~= nil or selection:find("gate", 1, true) ~= nil
+		if not entrance or selection:find("bell", 1, true) ~= nil then
 			return
 		end
 		local ok, outer = pcall(function()
