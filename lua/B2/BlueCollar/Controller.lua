@@ -53,6 +53,17 @@ local REPAIRS = {
 	BC_Order_ElectricalBoth = { "TV", "Fridge" },
 }
 
+-- The interaction tag each repair step counts (REPAIR_INTERACTIONS in build_data.py).
+local REPAIR_TAGS = {
+	Sink = "BC_Repair_Sink",
+	Bath = "BC_Repair_Bath",
+	Toilet = "BC_Repair_Toilet",
+	Fridge = "BC_Repair_Fridge",
+	Computer = "BC_Repair_PC",
+	TV = "BC_Repair_Television",
+	Range = "BC_Repair_Range",
+}
+
 -- The exact selection sets that have a Broken state offering the repair interaction the job
 -- counts. Catalogue variants share them: all 8 kitchen ranges use KitchenRange01, every TV and
 -- wall TV uses TV01, the three LG OLED TVs use LGOLEDFlex, and so on. Tested in game by breaking
@@ -94,10 +105,10 @@ local SCHEDULED_ORDERS = {
 }
 local LISTING_OFF_PERCENT = 25     -- chance a job is not listed at all that day
 local LISTING_FIRST_HOUR = 8       -- earliest opening hour
-local LISTING_LAST_START = 15      -- latest opening hour
+local LISTING_LAST_START = 14      -- latest opening hour (still open 3 hours before closing)
 local LISTING_MIN_HOURS = 3
 local LISTING_MAX_HOURS = 6
-local LISTING_CLOSE_HOUR = 18      -- nothing stays listed past this hour
+local LISTING_CLOSE_HOUR = 17      -- 5 pm, the app's "8 to 5" for Blue Collar jobs
 local LISTING_CLOSED_START = 0     -- 0:0 = not listed (tested 2026-12-05)
 local LISTING_CLOSED_END = 0
 local SCHEDULE_RESEND_SECONDS = 5  -- the client ignores repeats, so a resend is only a message
@@ -238,7 +249,7 @@ local function possessedCharacter()
 	return cachedOk and cached or nil
 end
 
-local COMPONENT_INDEX = { State = 12, Skill = 34, Dusty = 38, Quest = 53, Career = 60, Memory = 62 }
+local COMPONENT_INDEX = { State = 12, Skill = 34, Dusty = 38, Mission = 45, Quest = 53, Career = 60, Memory = 62 }
 
 local function componentType(name)
 	local types = inzoi.EB2ComponentType
@@ -957,20 +968,59 @@ local function forEachBrokenFixture(siteId, brokenIds, visit)
 	end)
 end
 
--- A failed TV, PC or fridge repair (Housework below 8) turns the appliance to Garbage.
--- Checked once a second: it walks the lot's objects.
-local function ruinedFixture(seconds)
+-- The job's fixture a broken object stands for, e.g. "TV".
+local function fixtureOf(object)
+	local selection = selectionOf(object)
+	for _, fixture in ipairs(REPAIRS[job.template] or {}) do
+		if selectionMatches(selection, fixture) then
+			return fixture
+		end
+	end
+	return nil
+end
+
+-- The repair step counts the worker's own repair interaction. A fixture someone else put right
+-- (another household Zoi, or a resident) is reported to the worker's missions the same way, so
+-- the job still counts it. Reporting the worker's own repair a second time changes nothing.
+local function creditRepair(object, fixture)
+	local tag = REPAIR_TAGS[fixture]
+	local worker = findCharacter(job.worker)
+	local missions = characterComponent(worker, "Mission")
+	if tag == nil or missions == nil then
+		return false
+	end
+	local ok = pcall(function()
+		missions:OnFinishInteractionTag(tag, object:GetEntityId())
+	end)
+	print("[BlueCollar] " .. fixture .. " repaired, counted for the job: " .. tostring(ok))
+	return ok
+end
+
+-- Checks the fixtures this job broke, once a second (it walks the lot's objects). Returns true
+-- when one was ruined: a failed TV, PC or fridge repair (Housework below 8) turns it to Garbage.
+local function checkBrokenFixtures(seconds)
 	if job.brokenIds == nil or #job.brokenIds == 0 then
 		return false
 	end
-	job.ruinTimer = (job.ruinTimer or 0) - seconds
-	if job.ruinTimer > 0 then
+	job.fixtureTimer = (job.fixtureTimer or 0) - seconds
+	if job.fixtureTimer > 0 then
 		return false
 	end
-	job.ruinTimer = 1
+	job.fixtureTimer = 1
+	job.credited = job.credited or {}
 	local ruined = false
 	forEachBrokenFixture(job.site, job.brokenIds, function(object)
-		ruined = ruined or inState(object, "Garbage")
+		if inState(object, "Garbage") then
+			ruined = true
+			return
+		end
+		local number = idValue(object:GetEntityId())
+		if number ~= nil and not job.credited[number] and not inState(object, "Broken") then
+			local fixture = fixtureOf(object)
+			if fixture ~= nil and creditRepair(object, fixture) then
+				job.credited[number] = true
+			end
+		end
 	end)
 	return ruined
 end
@@ -1466,7 +1516,7 @@ local function updateActiveJob(character, order, seconds)
 		end
 		prepareRepair(order, character, siteId)
 	end
-	if ruinedFixture(seconds) then
+	if checkBrokenFixtures(seconds) then
 		failRuinedRepair(character, order)
 		return
 	end

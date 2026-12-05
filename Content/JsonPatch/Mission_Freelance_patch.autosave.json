@@ -164,7 +164,7 @@
 						"ConditionId1": "BC_Repair_Sink",
 						"ConditionId2": "None",
 						"ConditionInt": 0,
-						"DescTextId": "mod_Mission_BC_PlumbingSink_DescTextId"
+						"DescTextId": "mod_Mission_BC_PlumbingBoth_DescTextId"
 					},
 					{
 						"listkey": "2",
@@ -173,7 +173,7 @@
 						"ConditionId1": "BC_Repair_Toilet",
 						"ConditionId2": "None",
 						"ConditionInt": 0,
-						"DescTextId": "mod_Mission_BC_PlumbingToilet_DescTextId"
+						"DescTextId": "mod_Mission_BC_PlumbingBoth_DescTextId"
 					}
 				],
 				"IsTargetEntityMission": false
@@ -614,7 +614,7 @@
 						"ConditionId1": "BC_Repair_Television",
 						"ConditionId2": "None",
 						"ConditionInt": 0,
-						"DescTextId": "mod_Mission_BC_ElectricalTelevision_DescTextId"
+						"DescTextId": "mod_Mission_BC_ElectricalBoth_DescTextId"
 					},
 					{
 						"listkey": "2",
@@ -623,7 +623,7 @@
 						"ConditionId1": "BC_Repair_Fridge",
 						"ConditionId2": "None",
 						"ConditionInt": 0,
-						"DescTextId": "mod_Mission_BC_ElectricalFridge_DescTextId"
+						"DescTextId": "mod_Mission_BC_ElectricalBoth_DescTextId"
 					}
 				],
 				"IsTargetEntityMission": false
