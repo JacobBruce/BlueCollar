@@ -112,6 +112,7 @@ local LISTING_CLOSE_HOUR = 17      -- 5 pm, the app's "8 to 5" for Blue Collar j
 local LISTING_CLOSED_START = 0     -- 0:0 = not listed (tested 2026-12-05)
 local LISTING_CLOSED_END = 0
 local SCHEDULE_RESEND_SECONDS = 5  -- the client ignores repeats, so a resend is only a message
+
 -------------------------------------------------------------------------------
 -- State. Everything here belongs to one loaded game; resetState clears it.
 --
