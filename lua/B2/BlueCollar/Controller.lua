@@ -26,8 +26,10 @@ local REVIEW_DELAY_MINUTES = 120
 local REVIEW_FEE = -100
 local RUINED_FEE = -100
 local CURRENCY = "Mew"
--- The game's "first freelance job" milestone, also given for a first delivery or creative job.
 local FIRST_JOB_MILESTONE = "Milestone_Career_FirstFreelanceComplete"
+local REVIEW_BUFF_PREFIX = "BC_Buff_CleanReview_"
+local CLEAN_SIGNAL_BUFF = "BC_Buff_CleanStepDone"
+local CLEAN_SIGNAL_WAIT_SECONDS = 30 -- how long after a cleaning job ends its signal is awaited
 
 -- Housework level the client expects, per cleaning job.
 local CLEAN_REVIEW = {
@@ -36,9 +38,6 @@ local CLEAN_REVIEW = {
 	BC_Order_CleanerDeep = 5,
 	BC_Order_CleanerFull = 6,
 }
-local REVIEW_BUFF_PREFIX = "BC_Buff_CleanReview_"
-local CLEAN_SIGNAL_BUFF = "BC_Buff_CleanStepDone"
-local CLEAN_SIGNAL_WAIT_SECONDS = 30 -- how long after a cleaning job ends its signal is awaited
 
 -- Fixtures each repair job breaks, in the order of the job's text.
 local REPAIRS = {
