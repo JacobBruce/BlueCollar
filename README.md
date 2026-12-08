@@ -18,11 +18,11 @@ Blue Collar turns your Zoi into a licensed tradesperson. Accept call-out jobs us
 
 ## Getting started
 
-- **Raise your Zoi's Housework skill to level 3.** Both licenses require it.
-- **Use a computer or laptop and choose "Apply for Plumbing License" or "Apply for Electrical License".** Your application is reviewed, and the result arrives about 2 hours later.
-- **Open the Freelancer app on your smartphone and go to the Blue Collar tab.** Accept a job you're qualified for.
-- **Travel to the client's house.** It's marked on the world map. You'll be let in when you arrive, even if no one is home.
-- **Do the work,** then head home or straight to the next call.
+1. **Raise your Zoi's Housework skill to level 3.** Both licenses require it.
+2. **Use a computer or laptop and choose "Apply for Plumbing License" or "Apply for Electrical License".** Your application is reviewed, and the result arrives about 2 hours later.
+3. **Open the Freelancer app on your smartphone and go to the Blue Collar tab.** Accept a job you're qualified for.
+4. **Travel to the client's house.** It's marked on the world map. You'll be let in when you arrive, even if no one is home.
+5. **Do the work**, then head home or straight to the next call.
 
 Cleaning jobs don't need a license, so you can start earning right away.
 
@@ -30,9 +30,9 @@ Cleaning jobs don't need a license, so you can start earning right away.
 
 Pay depends on difficulty. Plumbing and electrical jobs need the matching license, and harder ones unlock as your license grade rises with completed jobs and trust. Cleaning jobs need no license, so any of them can be taken at any time. Just make sure your Housework is up to the client's standards (see below). Every job has a time limit, and finishing well inside it earns a bonus.
 
-**Repairs.** The fixture you were called about breaks when you arrive. Find it and use its Repair action. Expert jobs require two repairs, and you can do them in either order. A "sink" can be a kitchen sink or a bathroom washstand.
+**Repairs:** The fixture you were called about breaks when you arrive. Find it and use its Repair action. Expert jobs require two repairs, and you can do them in either order. A "sink" can be a kitchen sink or a bathroom washstand.
 
-**Cleaning.** Once you're inside the client's home the "Clean the Floors" action becomes available on your Zoi. Bigger cleans also need chores done around the house: clean dirty objects, do the laundry, freshen up beds, and take out the trash. You'll need a vacuum, broom, or mop on the lot. Two hours after you finish, the client reviews your work against the Housework level they expect, from 3 for a quick clean up to 6 for a full house clean.
+**Cleaning:** Once you're inside the client's home the "Clean the Floors" action becomes available on your Zoi. Bigger cleans also need chores done around the house: clean dirty objects, do the laundry, freshen up beds, and take out the trash. You'll need a vacuum, broom, or mop on the lot. Two hours after you finish, the client reviews your work against the Housework level they expect, from 3 for a quick clean up to 6 for a full house clean.
 
 ## When things go wrong
 
@@ -46,7 +46,7 @@ Pay depends on difficulty. Plumbing and electrical jobs need the matching licens
 
 ## Known issues/limitations
 
-Unfortunately it doesn't appear to be possible to ensure the client lives at the location specified on a job listing. The client can be any Zoi in the city and the job site can be any house or empty lot on the map, the prank listings and wrong addresses are used to get around that. However, it does add a bit of extra realism to the gameplay.
+Unfortunately it doesn't appear to be possible to ensure the client lives at the location specified on a job listing. The client can be any Zoi in the city and the job site can be any house or empty lot on the map. The prank listings and wrong addresses are used to get around that, but it does add a bit of extra realism to the gameplay.
 
 ## Tips
 
