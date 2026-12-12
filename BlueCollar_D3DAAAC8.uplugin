@@ -1,14 +1,14 @@
 {
 	"FileVersion": 3,
 	"Version": 1,
-	"VersionName": "1.0",
+	"VersionName": "FB7B1D5641B5A58B8C516DA0D055E602",
 	"FriendlyName": "BlueCollar",
 	"Description": "The electrician, plumber, and cleaner simulator.",
-	"Category": "Other",
+	"Category": "UGC",
 	"CreatedBy": "Bitfreak Software",
 	"CreatedByURL": "",
 	"DocsURL": "",
-	"MarketplaceURL": "",
+	"MarketplaceURL": "https://legacy.curseforge.com/inzoi/script-mod/bluecollar-d3daaac8",
 	"SupportURL": "",
 	"CanContainContent": true,
 	"IsBetaVersion": false,
@@ -16,5 +16,7 @@
 	"Installed": false,
 	"ModCode": "D3DAAAC8",
 	"MigrationState": 5,
-	"ContentFlags": 6
+	"ContentFlags": 6,
+	"CfUgcId": 1853881,
+	"AutoCookingType": "PCOnly"
 }
